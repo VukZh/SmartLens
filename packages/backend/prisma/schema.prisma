@@ -1,0 +1,101 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider        = "prisma-client"
+  output          = "../generated/prisma"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  extensions = [pgvector(map: "vector")]
+}
+
+model User {
+  id        String     @id @default(uuid())
+  email     String     @unique
+  password  String
+  favorites Favorite[]
+  alerts    Alert[]
+  createdAt DateTime   @default(now())
+}
+
+model Coin {
+  id          String                       @id
+  symbol      String                       @unique
+  name        String
+  description String?
+  image       String?
+  embeddings  Unsupported("vector(1536)")?
+  favorites   Favorite[]
+  alerts      Alert[]
+  createdAt   DateTime                     @default(now())
+  updatedAt   DateTime                     @updatedAt
+  ohlcvs      Ohlcv[]
+  marketDatas MarketData[]
+}
+
+model Favorite {
+  userId String
+  coinId String
+  user   User   @relation(fields: [userId], references: [id])
+  coin   Coin   @relation(fields: [coinId], references: [id])
+
+  @@id([userId, coinId])
+}
+
+model Alert {
+  id        String   @id @default(uuid())
+  userId    String?
+  symbol    String
+  condition String
+  value     Float
+  user      User?    @relation(fields: [userId], references: [id])
+  coin      Coin?    @relation(fields: [coinId], references: [id])
+  coinId    String?
+  createdAt DateTime @default(now())
+}
+
+model News {
+  id          String                       @id @default(uuid())
+  title       String
+  content     String
+  url         String                       @unique
+  source      String
+  publishedAt DateTime
+  embeddings  Unsupported("vector(1536)")?
+}
+
+model Ohlcv {
+  id       String   @id @default(uuid())
+  coinId   String
+  coin     Coin?    @relation(fields: [coinId], references: [id], onDelete: Cascade)
+  time     DateTime
+  interval String
+  open     Float
+  high     Float
+  low      Float
+  close    Float
+  volume   Float
+
+  @@unique([coinId, time, interval])
+  @@index([time])
+}
+
+model MarketData {
+  id           String   @id @default(uuid())
+  coinId       String
+  coin         Coin?    @relation(fields: [coinId], references: [id], onDelete: Cascade)
+  price        Float
+  marketCap    Float?
+  volume24h    Float?
+  openInterest Float?
+  buyVolume    Float?
+  sellVolume   Float?
+  timestamp    DateTime @default(now())
+
+  @@index([coinId, timestamp])
+}

@@ -1,0 +1,13 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Coin {
+  id: ID!
+  name: String!
+  symbol: String!
+}
+
+type Query {
+  getCoins: [Coin!]!
+}

@@ -3,9 +3,29 @@
 # ------------------------------------------------------
 
 type Coin {
+  ath: Float
+  atl: Float
+  circulatingSupply: Float
   id: ID!
+  image: String
+  latestMarketData: MarketData
   name: String!
   symbol: String!
+  totalSupply: Float
+}
+
+type MarketData {
+  buyVolume: Float
+  high24h: Float
+  low24h: Float
+  marketCap: Float
+  marketCapRank: Int
+  openInterest: Float
+  price: Float
+  priceChange24h: Float
+  priceChangePercentage24h: Float
+  sellVolume: Float
+  volume24h: Float
 }
 
 type Query {

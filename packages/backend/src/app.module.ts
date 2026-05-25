@@ -6,20 +6,22 @@ import { GraphQLModule } from "@nestjs/graphql";
 import { ApolloDriver, ApolloDriverConfig } from "@nestjs/apollo";
 import { join } from "node:path";
 import { CoinResolver } from "./coin/coin.resolver";
+import { CryptoModule } from "./crypto/crypto.module";
 
 @Module({
-  imports: [DbModule,
-  GraphQLModule.forRoot<ApolloDriverConfig>({
-    driver: ApolloDriver,
-    autoSchemaFile: join('src/schema.gql'),
-    sortSchema: true,
-    playground: true,
-    subscriptions: {
-      'graphql-ws': true,
-    },
-  }),
+  imports: [DbModule, CryptoModule,
+    GraphQLModule.forRoot<ApolloDriverConfig>({
+      driver: ApolloDriver,
+      autoSchemaFile: join('src/schema.gql'),
+      sortSchema: true,
+      playground: true,
+      subscriptions: {
+        'graphql-ws': true,
+      },
+    }),
   ],
   controllers: [AppController],
   providers: [AppService, CoinResolver],
 })
-export class AppModule {}
+export class AppModule {
+}

@@ -1,5 +1,17 @@
-# dependencies
-/node_modules
+node_modules/
 
-# JetBrains IDE files
-.idea
+dist/
+.next/
+out/
+
+*.log
+.eslintcache
+.tsbuildinfo
+
+.env
+.env.*
+!.env.example
+
+.idea/
+.vscode/
+*.swp

@@ -8,7 +8,7 @@
   ],
   "main": "index.js",
   "scripts": {
-    "start": "concurrently \"npm run dev:@smartlens/backend\" \"npm run dev:@smartlens/frontend\" --names \"API,WEB\" --prefix-colors \"blue,magenta\"",
+    "start": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" --names \"API,WEB\" --prefix-colors \"blue,magenta\"",
     "dev:backend": "npm run start:dev -w @smartlens/backend",
     "dev:frontend": "npm run dev -w @smartlens/frontend"
   },

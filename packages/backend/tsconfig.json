@@ -19,10 +19,8 @@
     "noFallthroughCasesInSwitch": true,
     "ignoreDeprecations": "6.0",
     "moduleResolution": "node",
-    "types": [
-      "node",
-      "jest"
-    ]
+    "preserveWatchOutput": true,
+    "types": ["node", "jest"]
   },
   "include": [
     "src/**/*"

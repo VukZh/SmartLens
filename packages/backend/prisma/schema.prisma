@@ -15,12 +15,13 @@ datasource db {
 }
 
 model User {
-  id        String     @id @default(uuid())
-  email     String     @unique
-  password  String
-  favorites Favorite[]
-  alerts    Alert[]
-  createdAt DateTime   @default(now())
+  id               String     @id @default(uuid())
+  email            String     @unique
+  password         String
+  favorites        Favorite[]
+  alerts           Alert[]
+  createdAt        DateTime   @default(now())
+  refreshTokenHash String?
 }
 
 model Coin {

@@ -9,6 +9,7 @@ input AuthInput {
 
 type AuthResponse {
   accessToken: String!
+  refreshToken: String!
   user: UserType!
 }
 
@@ -40,6 +41,8 @@ type MarketData {
 
 type Mutation {
   login(input: AuthInput!): AuthResponse!
+  logout: Boolean!
+  refreshTokens(refreshToken: String!, userId: String!): AuthResponse!
   register(input: AuthInput!): AuthResponse!
 }
 

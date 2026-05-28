@@ -27,4 +27,15 @@ export class AuthResolver {
     return user
   }
 
+  @Mutation(() => AuthResponse, { name: 'refreshTokens' })
+  async refreshTokens(@Args('userId') userId: string, @Args('refreshToken') refreshToken: string) {
+    return this.authService.refreshTokens(userId, refreshToken);
+  }
+
+  @Mutation(() => Boolean, { name: 'logout' })
+  @UseGuards(GqlAuthGuard)
+  async logout(@CurrentUser() user: User) {
+    return this.authService.logout(user.id);
+  }
+
 }

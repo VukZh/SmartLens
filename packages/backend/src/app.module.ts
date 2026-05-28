@@ -7,9 +7,11 @@ import { ApolloDriver, ApolloDriverConfig } from "@nestjs/apollo";
 import { join } from "node:path";
 import { CoinResolver } from "./coin/coin.resolver";
 import { CryptoModule } from "./crypto/crypto.module";
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [DbModule, CryptoModule,
+    AuthModule,
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
       autoSchemaFile: join('src/schema.gql'),

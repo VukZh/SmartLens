@@ -2,6 +2,16 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
+input AuthInput {
+  email: String!
+  password: String!
+}
+
+type AuthResponse {
+  accessToken: String!
+  user: UserType!
+}
+
 type Coin {
   ath: Float
   atl: Float
@@ -28,6 +38,17 @@ type MarketData {
   volume24h: Float
 }
 
+type Mutation {
+  login(input: AuthInput!): AuthResponse!
+  register(input: AuthInput!): AuthResponse!
+}
+
 type Query {
   getCoins: [Coin!]!
+  me: UserType!
+}
+
+type UserType {
+  email: String!
+  id: String!
 }

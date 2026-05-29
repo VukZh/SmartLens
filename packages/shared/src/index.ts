@@ -20,3 +20,14 @@ export interface CoinInfo {
   atl?: number;
   latestMarketData?: MarketDataInfo|null;
 }
+
+export interface User {
+  id: string;
+  email: string;
+}
+
+export interface AuthResponse {
+  accessToken: string;
+  refreshToken: string;
+  user: User;
+}

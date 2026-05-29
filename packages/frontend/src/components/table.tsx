@@ -1,11 +1,9 @@
-import { useQuery } from "@apollo/client/react";
-import { GET_COINS } from "../gql/getCoins.graphql.ts";
+
 import { Center, Container, Group, Loader, Table, Title, Image, Text } from "@mantine/core";
-import type { CoinInfo } from '@smartlens/shared'
-import type { GetCoinsData } from "../lib/types.ts";
+import { useGetCoinsQuery } from '../generated/graphql';
 
 export function TableCoins() {
-  const {data, loading, error} = useQuery<GetCoinsData>(GET_COINS);
+  const {data, loading, error} = useGetCoinsQuery();
 
   const coins = data?.getCoins || [];
 
@@ -31,7 +29,7 @@ export function TableCoins() {
           </Table.Tr>
         </Table.Thead>
         <Table.Tbody>
-          {coins.map((coin: CoinInfo) => {
+          {coins.map((coin) => {
             const marketData = coin.latestMarketData;
             const isPositive = (marketData?.priceChangePercentage24h || 0) > 0;
             return (<Table.Tr
@@ -46,7 +44,7 @@ export function TableCoins() {
                 </Group>
               </Table.Td>
               <Table.Td
-                fw={600}>{marketData?.price.toLocaleString(undefined, {minimumFractionDigits: 2}) || 'N/A'}</Table.Td>
+                fw={600}>{marketData?.price?.toLocaleString(undefined, {minimumFractionDigits: 2}) || 'N/A'}</Table.Td>
               <Table.Td
                 c={isPositive ? 'green' : 'red'}
               >{isPositive ? '+' : ''}{marketData?.priceChangePercentage24h?.toFixed(2) || '0.00'}%</Table.Td>

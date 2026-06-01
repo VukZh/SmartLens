@@ -29,6 +29,7 @@ export class CryptoService implements OnModuleInit {
             per_page: 100,
             page: 1,
             sparkline: false,
+            price_change_percentage: '1h,24h,7d',
           },
         }) as any
       );
@@ -60,12 +61,18 @@ export class CryptoService implements OnModuleInit {
 
         await this.db.marketData.create({
           data: {
-            coinId: coinData.id,
+            coin: {
+              connect: {
+                id: coinData.id,
+              },
+            },
             price: coinData.current_price,
             marketCap: coinData.market_cap,
+            fdv: coinData.fully_diluted_valuation || null,
             volume24h: coinData.total_volume,
-            priceChange24h: coinData.price_change_24h,
             priceChangePercentage24h: coinData.price_change_percentage_24h,
+            priceChangePercentage1h: coinData.price_change_percentage_1h_in_currency,
+            priceChangePercentage7d: coinData.price_change_percentage_7d_in_currency,
             marketCapRank: coinData.market_cap_rank,
             high24h: coinData.high_24h,
             low24h: coinData.low_24h,

@@ -96,6 +96,7 @@ model MarketData {
   coin                     Coin?    @relation(fields: [coinId], references: [id], onDelete: Cascade)
   price                    Float
   marketCap                Float?
+  fdv                      Float?
   volume24h                Float?
   openInterest             Float?
   buyVolume                Float?
@@ -103,6 +104,8 @@ model MarketData {
   timestamp                DateTime @default(now())
   priceChange24h           Float?
   priceChangePercentage24h Float?
+  priceChangePercentage7d  Float?
+  priceChangePercentage1h  Float?
   marketCapRank            Int?
   high24h                  Float?
   low24h                   Float?

@@ -10,6 +10,12 @@ export const GET_COINS = gql`
             latestMarketData {
                 price
                 priceChangePercentage24h
+                priceChangePercentage1h
+                priceChangePercentage7d
+                marketCap
+                volume24h
+                liquidityIndex
+                circulatingSupplyPercentage
             }
         }
     }

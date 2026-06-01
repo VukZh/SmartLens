@@ -6,6 +6,8 @@ import {
   ObjectType,
   Float,
   Int,
+  ResolveField,
+  Parent
 } from '@nestjs/graphql';
 import { DBService } from '../db/db.service';
 
@@ -48,6 +50,9 @@ class MarketData {
   marketCap?: number;
 
   @Field(() => Float, { nullable: true })
+  fdv?: number;
+
+  @Field(() => Float, { nullable: true })
   volume24h?: number;
 
   @Field(() => Float, { nullable: true })
@@ -60,10 +65,13 @@ class MarketData {
   sellVolume?: number;
 
   @Field(() => Float, { nullable: true })
-  priceChange24h?: number;
+  priceChangePercentage24h?: number;
 
   @Field(() => Float, { nullable: true })
-  priceChangePercentage24h?: number;
+  priceChangePercentage1h?: number;
+
+  @Field(() => Float, { nullable: true })
+  priceChangePercentage7d?: number;
 
   @Field(() => Int, { nullable: true })
   marketCapRank?: number;
@@ -73,6 +81,12 @@ class MarketData {
 
   @Field(() => Float, { nullable: true })
   low24h?: number;
+
+  @Field(() => Float, { nullable: true, description: 'Volume to market cap ratio (Liquidity index)' })
+  liquidityIndex?: number;
+
+  @Field(() => Float, { nullable: true, description: 'How many % currently in circulation' })
+  circulatingSupplyPercentage?: number;
 }
 
 @Resolver(() => Coin)
@@ -105,3 +119,30 @@ export class CoinResolver {
       );
   }
 }
+
+@Resolver(() => MarketData)
+export class MarketDataResolver {
+  constructor(private db: DBService) {}
+
+  @ResolveField(() => Float, { nullable: true })
+  liquidityIndex (@Parent() marketData: MarketData) {
+    if (!marketData.marketCap || !marketData.volume24h || marketData.marketCap === 0) return 0;
+    return marketData.volume24h/ marketData.marketCap;
+  }
+
+  @ResolveField(() => Float, { nullable: true })
+  async circulatingSupplyPercentage(@Parent() marketData: any) {
+    const coin = await this.db.coin.findUnique({
+      where: { id: marketData.coinId },
+    });
+
+    if (!coin || !coin.totalSupply || !coin.circulatingSupply || coin.totalSupply === 0) return 0;
+    return (coin.circulatingSupply / coin.totalSupply) * 100;
+  }
+
+}
+
+
+
+
+

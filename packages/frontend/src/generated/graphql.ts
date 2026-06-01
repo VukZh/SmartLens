@@ -44,13 +44,19 @@ export interface Coin {
 
 export interface MarketData {
   buyVolume?: Maybe<Scalars['Float']['output']>;
+  /** How many % currently in circulation */
+  circulatingSupplyPercentage?: Maybe<Scalars['Float']['output']>;
+  fdv?: Maybe<Scalars['Float']['output']>;
   high24h?: Maybe<Scalars['Float']['output']>;
+  /** Volume to market cap ratio (Liquidity index) */
+  liquidityIndex?: Maybe<Scalars['Float']['output']>;
   low24h?: Maybe<Scalars['Float']['output']>;
   marketCap?: Maybe<Scalars['Float']['output']>;
   marketCapRank?: Maybe<Scalars['Int']['output']>;
   openInterest?: Maybe<Scalars['Float']['output']>;
   price?: Maybe<Scalars['Float']['output']>;
-  priceChange24h?: Maybe<Scalars['Float']['output']>;
+  priceChangePercentage1h?: Maybe<Scalars['Float']['output']>;
+  priceChangePercentage7d?: Maybe<Scalars['Float']['output']>;
   priceChangePercentage24h?: Maybe<Scalars['Float']['output']>;
   sellVolume?: Maybe<Scalars['Float']['output']>;
   volume24h?: Maybe<Scalars['Float']['output']>;
@@ -97,7 +103,7 @@ export interface AuthInput {
 export type GetCoinsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export interface GetCoinsQuery { getCoins: Array<{ id: string, name: string, symbol: string, image: string | null, latestMarketData: { price: number | null, priceChangePercentage24h: number | null } | null }> }
+export interface GetCoinsQuery { getCoins: Array<{ id: string, name: string, symbol: string, image: string | null, latestMarketData: { price: number | null, priceChangePercentage24h: number | null, priceChangePercentage1h: number | null, priceChangePercentage7d: number | null, marketCap: number | null, volume24h: number | null, liquidityIndex: number | null, circulatingSupplyPercentage: number | null } | null }> }
 
 export type LoginMutationVariables = Exact<{
   input: AuthInput;
@@ -132,6 +138,12 @@ export const GetCoinsDocument = gql`
     latestMarketData {
       price
       priceChangePercentage24h
+      priceChangePercentage1h
+      priceChangePercentage7d
+      marketCap
+      volume24h
+      liquidityIndex
+      circulatingSupplyPercentage
     }
   }
 }

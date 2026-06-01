@@ -11,28 +11,26 @@ export type Maybe<T> = T | null;
 export type InputMaybe<T> = Maybe<T>;
 const defaultOptions = {} as const;
 /** All built-in and custom scalars, mapped to their actual values */
-export type Scalars = {
+export interface Scalars {
   ID: { input: string; output: string; }
   String: { input: string; output: string; }
   Boolean: { input: boolean; output: boolean; }
   Int: { input: number; output: number; }
   Float: { input: number; output: number; }
-};
+}
 
-export type AuthInput = {
+export interface AuthInput {
   email: Scalars['String']['input'];
   password: Scalars['String']['input'];
-};
+}
 
-export type AuthResponse = {
-  __typename?: 'AuthResponse';
+export interface AuthResponse {
   accessToken: Scalars['String']['output'];
   refreshToken: Scalars['String']['output'];
   user: UserType;
-};
+}
 
-export type Coin = {
-  __typename?: 'Coin';
+export interface Coin {
   ath?: Maybe<Scalars['Float']['output']>;
   atl?: Maybe<Scalars['Float']['output']>;
   circulatingSupply?: Maybe<Scalars['Float']['output']>;
@@ -42,10 +40,9 @@ export type Coin = {
   name: Scalars['String']['output'];
   symbol: Scalars['String']['output'];
   totalSupply?: Maybe<Scalars['Float']['output']>;
-};
+}
 
-export type MarketData = {
-  __typename?: 'MarketData';
+export interface MarketData {
   buyVolume?: Maybe<Scalars['Float']['output']>;
   high24h?: Maybe<Scalars['Float']['output']>;
   low24h?: Maybe<Scalars['Float']['output']>;
@@ -57,56 +54,72 @@ export type MarketData = {
   priceChangePercentage24h?: Maybe<Scalars['Float']['output']>;
   sellVolume?: Maybe<Scalars['Float']['output']>;
   volume24h?: Maybe<Scalars['Float']['output']>;
-};
+}
 
-export type Mutation = {
-  __typename?: 'Mutation';
+export interface Mutation {
   login: AuthResponse;
   logout: Scalars['Boolean']['output'];
   refreshTokens: AuthResponse;
   register: AuthResponse;
-};
+}
 
 
-export type MutationLoginArgs = {
+export interface MutationLoginArgs {
   input: AuthInput;
-};
+}
 
 
-export type MutationRefreshTokensArgs = {
+export interface MutationRefreshTokensArgs {
   refreshToken: Scalars['String']['input'];
   userId: Scalars['String']['input'];
-};
+}
 
 
-export type MutationRegisterArgs = {
+export interface MutationRegisterArgs {
   input: AuthInput;
-};
+}
 
-export type Query = {
-  __typename?: 'Query';
+export interface Query {
   getCoins: Array<Coin>;
   me: UserType;
-};
+}
 
-export type UserType = {
-  __typename?: 'UserType';
+export interface UserType {
   email: Scalars['String']['output'];
   id: Scalars['String']['output'];
-};
+}
+
+export interface AuthInput {
+  email: string;
+  password: string;
+}
 
 export type GetCoinsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GetCoinsQuery = { getCoins: Array<{ id: string, name: string, symbol: string, image: string | null, latestMarketData: { price: number | null, priceChangePercentage24h: number | null } | null }> };
+export interface GetCoinsQuery { getCoins: Array<{ id: string, name: string, symbol: string, image: string | null, latestMarketData: { price: number | null, priceChangePercentage24h: number | null } | null }> }
 
 export type LoginMutationVariables = Exact<{
-  email: string;
-  password: string;
+  input: AuthInput;
 }>;
 
 
-export type LoginMutation = { login: { accessToken: string, user: { id: string, email: string } } };
+export interface LoginMutation { login: { accessToken: string, refreshToken: string, user: { id: string, email: string } } }
+
+export type RefreshTokenMutationVariables = Exact<{
+  refreshToken: string;
+  userId: string;
+}>;
+
+
+export interface RefreshTokenMutation { refreshTokens: { accessToken: string, refreshToken: string, user: { id: string, email: string } } }
+
+export type RegisterMutationVariables = Exact<{
+  input: AuthInput;
+}>;
+
+
+export interface RegisterMutation { register: { accessToken: string, refreshToken: string, user: { id: string, email: string } } }
 
 
 export const GetCoinsDocument = gql`
@@ -159,9 +172,10 @@ export type GetCoinsLazyQueryHookResult = ReturnType<typeof useGetCoinsLazyQuery
 export type GetCoinsSuspenseQueryHookResult = ReturnType<typeof useGetCoinsSuspenseQuery>;
 export type GetCoinsQueryResult = ApolloReactCommon.QueryResult<GetCoinsQuery, GetCoinsQueryVariables>;
 export const LoginDocument = gql`
-    mutation Login($email: String!, $password: String!) {
-  login(input: {email: $email, password: $password}) {
+    mutation Login($input: AuthInput!) {
+  login(input: $input) {
     accessToken
+    refreshToken
     user {
       id
       email
@@ -184,8 +198,7 @@ export type LoginMutationFn = ApolloReactCommon.MutationFunction<LoginMutation, 
  * @example
  * const [loginMutation, { data, loading, error }] = useLoginMutation({
  *   variables: {
- *      email: // value for 'email'
- *      password: // value for 'password'
+ *      input: // value for 'input'
  *   },
  * });
  */
@@ -196,3 +209,80 @@ export function useLoginMutation(baseOptions?: ApolloReactHooks.MutationHookOpti
 export type LoginMutationHookResult = ReturnType<typeof useLoginMutation>;
 export type LoginMutationResult = ApolloReactCommon.MutationResult<LoginMutation>;
 export type LoginMutationOptions = ApolloReactCommon.BaseMutationOptions<LoginMutation, LoginMutationVariables>;
+export const RefreshTokenDocument = gql`
+    mutation RefreshToken($refreshToken: String!, $userId: String!) {
+  refreshTokens(refreshToken: $refreshToken, userId: $userId) {
+    accessToken
+    refreshToken
+    user {
+      id
+      email
+    }
+  }
+}
+    `;
+export type RefreshTokenMutationFn = ApolloReactCommon.MutationFunction<RefreshTokenMutation, RefreshTokenMutationVariables>;
+
+/**
+ * __useRefreshTokenMutation__
+ *
+ * To run a mutation, you first call `useRefreshTokenMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useRefreshTokenMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [refreshTokenMutation, { data, loading, error }] = useRefreshTokenMutation({
+ *   variables: {
+ *      refreshToken: // value for 'refreshToken'
+ *      userId: // value for 'userId'
+ *   },
+ * });
+ */
+export function useRefreshTokenMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<RefreshTokenMutation, RefreshTokenMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return ApolloReactHooks.useMutation<RefreshTokenMutation, RefreshTokenMutationVariables>(RefreshTokenDocument, options);
+      }
+export type RefreshTokenMutationHookResult = ReturnType<typeof useRefreshTokenMutation>;
+export type RefreshTokenMutationResult = ApolloReactCommon.MutationResult<RefreshTokenMutation>;
+export type RefreshTokenMutationOptions = ApolloReactCommon.BaseMutationOptions<RefreshTokenMutation, RefreshTokenMutationVariables>;
+export const RegisterDocument = gql`
+    mutation Register($input: AuthInput!) {
+  register(input: $input) {
+    user {
+      id
+      email
+    }
+    accessToken
+    refreshToken
+  }
+}
+    `;
+export type RegisterMutationFn = ApolloReactCommon.MutationFunction<RegisterMutation, RegisterMutationVariables>;
+
+/**
+ * __useRegisterMutation__
+ *
+ * To run a mutation, you first call `useRegisterMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useRegisterMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [registerMutation, { data, loading, error }] = useRegisterMutation({
+ *   variables: {
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function useRegisterMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<RegisterMutation, RegisterMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return ApolloReactHooks.useMutation<RegisterMutation, RegisterMutationVariables>(RegisterDocument, options);
+      }
+export type RegisterMutationHookResult = ReturnType<typeof useRegisterMutation>;
+export type RegisterMutationResult = ApolloReactCommon.MutationResult<RegisterMutation>;
+export type RegisterMutationOptions = ApolloReactCommon.BaseMutationOptions<RegisterMutation, RegisterMutationVariables>;

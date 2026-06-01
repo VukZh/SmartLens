@@ -13,6 +13,7 @@
   "dependencies": {
     "@apollo/client": "^4.2.0",
     "@mantine/core": "^9.2.1",
+    "@mantine/form": "^9.2.2",
     "@mantine/hooks": "^9.2.1",
     "@mantine/notifications": "^9.2.1",
     "@smartlens/shared": "*",

@@ -1,22 +1,93 @@
-import { ApolloClient, HttpLink, InMemoryCache } from '@apollo/client';
-import { SetContextLink } from "@apollo/client/link/context";
+import { ApolloClient, ApolloLink, HttpLink, InMemoryCache, Observable } from '@apollo/client';
 import { useAuthStore } from "../store/authStore";
+import { REFRESH_TOKEN } from "../gqlApi/refreshToken.graphql.ts";
 
 const httpLink = new HttpLink({
   uri: 'http://localhost:3000/graphql',
 });
 
-const authLink = new SetContextLink((prevContext) => {
+const authLink = new ApolloLink((operation, forward) => {
   const token = useAuthStore.getState().accessToken;
-  return {
+  operation.setContext(({ headers = {} }) => ({
     headers: {
-      ...prevContext.headers,
+      ...headers,
       Authorization: token ? `Bearer ${token}` : '',
     },
-  };
+  }));
+  return forward(operation);
 });
 
-export const apolloClient = new ApolloClient({
-  link: authLink.concat(httpLink),
+const errorLink = new ApolloLink((operation, forward) => {
+  return new Observable((observer) => {
+    let handle: any;
+    
+    handle = forward(operation).subscribe({
+      next: (result) => {
+        const hasAuthError = result.errors?.some(
+          (err) => err.message === 'Unauthorized' || err.extensions?.code === 'UNAUTHENTICATED'
+        );
+
+        if (hasAuthError) {
+          const { refreshToken, user, logout, setAuth } = useAuthStore.getState();
+          
+          if (!refreshToken || !user) {
+            logout();
+            observer.next(result);
+            observer.complete();
+            return;
+          }
+
+          apolloClient.mutate({
+            mutation: REFRESH_TOKEN,
+            variables: {
+              refreshToken,
+              userId: user.id,
+            },
+          })
+          .then(({ data }: {data: any}) => {
+            if (data?.refreshTokens) {
+              const {
+                accessToken: newAccessToken,
+                refreshToken: newRefreshToken,
+                user: newUser,
+              } = data.refreshTokens;
+
+              setAuth(newUser, newAccessToken, newRefreshToken);
+
+              operation.setContext(({ headers = {} }) => ({
+                headers: {
+                  ...headers,
+                  Authorization: `Bearer ${newAccessToken}`,
+                },
+              }));
+
+              forward(operation).subscribe(observer);
+            } else {
+              logout();
+              observer.next(result);
+              observer.complete();
+            }
+          })
+          .catch((err: Error) => {
+            logout();
+            observer.error(err);
+          });
+        } else {
+          observer.next(result);
+          observer.complete();
+        }
+      },
+      error: (err: Error) => observer.error(err),
+      complete: () => observer.complete(),
+    });
+
+    return () => {
+      if (handle) handle.unsubscribe();
+    };
+  });
+});
+
+export const apolloClient: any = new ApolloClient({
+  link: ApolloLink.from([authLink, errorLink, httpLink]),
   cache: new InMemoryCache(),
 });

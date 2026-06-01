@@ -2,7 +2,7 @@ import { CodegenConfig } from "@graphql-codegen/cli";
 
 const config: CodegenConfig = {
   schema: "../backend/src/schema.gql",
-  documents: ["src/**/*.ts", "src/**/*.tsx"],
+  documents: ["src/gqlApi/**/*.ts"], 
   generates: {
     "src/generated/graphql.ts": {
       plugins: [
@@ -12,9 +12,9 @@ const config: CodegenConfig = {
         'typescript-react-apollo',
       ],
       config: {
-        content: '/* eslint-disable */\n// @ts-nocheck',
+        content: '/* eslint-disable */\n// @ts-nocheck',        declarationKind: 'interface',
+        skipTypename: true,
         withHooks: true,
-        reactApolloVersion: 3,
         noNamespaces: true,
         gqlImport: '@apollo/client/core#gql',
         apolloReactHooksImportFrom: '@apollo/client/react',

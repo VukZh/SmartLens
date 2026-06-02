@@ -37,7 +37,9 @@ model Coin {
   updatedAt         DateTime                     @updatedAt
   ohlcvs            Ohlcv[]
   totalSupply       Float?
+  maxSupply         Float?
   circulatingSupply Float?
+  marketCapRank     Int?
   ath               Float?
   atl               Float?
   marketDatas       MarketData[]

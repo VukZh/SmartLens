@@ -29,7 +29,13 @@ class Coin {
   totalSupply?: number;
 
   @Field(() => Float, { nullable: true })
+  maxSupply?: number;
+
+  @Field(() => Float, { nullable: true })
   circulatingSupply?: number;
+
+  @Field(() => Float, { nullable: true })
+  marketCapRank?: number;
 
   @Field(() => Float, { nullable: true })
   ath?: number;
@@ -136,8 +142,12 @@ export class MarketDataResolver {
       where: { id: marketData.coinId },
     });
 
-    if (!coin || !coin.totalSupply || !coin.circulatingSupply || coin.totalSupply === 0) return 0;
-    return (coin.circulatingSupply / coin.totalSupply) * 100;
+    const total = coin?.maxSupply || coin?.totalSupply;
+
+    if (!total || total === 0) return 0;
+
+    if (!coin || !coin.totalSupply || !coin.circulatingSupply || total === 0) return 0;
+    return (coin.circulatingSupply / total) * 100;
   }
 
 }

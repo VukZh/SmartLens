@@ -1,41 +1,125 @@
 import { useGetCoinsQuery } from "../generated/graphql.ts";
-import { 
-  Table, Container, Image, Text, Loader, Center, 
-  Button, Group, AppShell, Title 
+import {
+  Table, Container, Image, Text, Loader, Center,
+  Button, Group, AppShell, Title, Tooltip, Badge, Progress,
+  Stack
 } from "@mantine/core";
 import { useAuthStore } from "../store/authStore.ts";
+import {
+  ColorText,
+  formatNumber,
+  getLiquidityScore, getScoreColor,
+
+  getVolatility, getVolatilityScore, getVolColor
+} from "../lib/utils.tsx";
 
 export function TableCoins() {
-  const { data, loading, error } = useGetCoinsQuery();
+  const {data, loading, error} = useGetCoinsQuery();
   const logout = useAuthStore(state => state.logout);
 
-  if (loading) return <Center h="100vh"><Loader size="xl" /></Center>;
+  if (loading) return <Center h="100vh"><Loader size="xl"/></Center>;
   if (error) return <Center h="100vh"><Text c="red">Error: {error.message}</Text></Center>;
 
-  const rows = data?.getCoins.map((coin) => (
-    <Table.Tr key={coin.id}>
-      <Table.Td>
-        <Group gap="sm">
-          <Image src={coin.image || ''} w={24} h={24} fallbackSrc="https://placehold.co/24" />
-          <Text size="sm" fw={500}>{coin.name}</Text>
-          <Text size="xs" c="dimmed">({coin.symbol.toUpperCase()})</Text>
-        </Group>
-      </Table.Td>
-      <Table.Td>
-        <Text fw={700}>
-          ${coin.latestMarketData?.price?.toLocaleString() || '0.00'}
-        </Text>
-      </Table.Td>
-      <Table.Td>
-        <Text c={(coin.latestMarketData?.priceChangePercentage24h || 0) >= 0 ? 'green' : 'red'} fw={500}>
-          {coin.latestMarketData?.priceChangePercentage24h?.toFixed(2)}%
-        </Text>
-      </Table.Td>
-    </Table.Tr>
-  ));
+  const rows = data?.getCoins.map((coin) => {
+    const marketData = coin.latestMarketData;
+    const liq = marketData?.liquidityIndex || 0;
+    const liqScore = getLiquidityScore(liq);
+    const volValue = getVolatility(marketData?.high24h || 0, marketData?.low24h || 0, marketData?.price || 0);
+    const volScore = getVolatilityScore(volValue)
+
+    return (
+      <Table.Tr key={coin.id}>
+        <Table.Td>
+          <Group gap="sm">
+            <Image src={coin.image || ''} w={24} h={24} fallbackSrc="https://placehold.co/24"/>
+            <Text size="sm" fw={500}>{coin.name}</Text>
+            <Text size="xs" c="dimmed">({coin.symbol.toUpperCase()})</Text>
+          </Group>
+        </Table.Td>
+        <Table.Td>
+          <Text fw={700}>
+            ${marketData?.price?.toLocaleString() || '0.00'}
+          </Text>
+        </Table.Td>
+        <Table.Td>
+          <ColorText num={marketData?.priceChangePercentage1h}/>
+        </Table.Td>
+        <Table.Td>
+          <ColorText num={marketData?.priceChangePercentage24h}/>
+        </Table.Td>
+        <Table.Td>
+          <ColorText num={marketData?.priceChangePercentage7d}/>
+        </Table.Td>
+        <Table.Td>
+          <Tooltip label={`Exact: $${marketData?.marketCap?.toLocaleString() || '0.00'}`}>
+            <Text size='sm'>
+              {formatNumber(marketData?.marketCap)}
+            </Text>
+          </Tooltip>
+          <Text size='xs' c='dimmed'>FDV: {formatNumber(marketData?.fdv)}</Text>
+        </Table.Td>
+        <Table.Td>
+          <Text size='sm' fw={700}>{(marketData?.liquidityIndex || 0).toFixed(4)}</Text>
+          <Text size='xs' c='dimmed'>Vol: {formatNumber(marketData?.volume24h)}</Text>
+        </Table.Td>
+        <Table.Td>
+          <Badge variant="light" color={marketData?.circulatingSupplyPercentage === 100 ? "gray" : "blue"}>
+            {marketData?.circulatingSupplyPercentage?.toFixed(1) || '0.0'}
+          </Badge>
+        </Table.Td>
+        <Table.Td style={{minWidth: '150px'}}>
+          <Tooltip
+            multiline
+            w={220}
+            withArrow
+            label={
+              <Stack gap={6} p={4}>
+                <Text size="xs" fw={700} c="blue">MARKET HEALTH ANALYSIS</Text>
+
+                <div>
+                  <Text size="xs" fw={700}>💧 LIQUIDITY (Market Depth)</Text>
+                  <Text size="xs" c="dimmed">
+                    High % means it's safe to buy/sell large amounts.
+                    Low % means your trade might "crash" the price.
+                  </Text>
+                </div>
+
+                <div>
+                  <Text size="xs" fw={700}>⚡ VOLATILITY (Price Swing)</Text>
+                  <Text size="xs" c="dimmed">
+                    Daily range: {volValue.toFixed(1)}%.
+                    High % = Rollercoaster (High risk/reward).
+                    Low % = Stable price.
+                  </Text>
+                </div>
+              </Stack>
+            }
+          >
+            <Stack gap={4}>
+              <div>
+                <Group justify="space-between" mb={2}>
+                  <Text size="10px" fw={700} c="dimmed">LIQUIDITY</Text>
+                  <Text size="10px" fw={700}>{liqScore.toFixed(0)}%</Text>
+                </Group>
+                <Progress value={liqScore} color={getScoreColor(liqScore)} size="sm" radius="xl"/>
+              </div>
+
+              <div>
+                <Group justify="space-between" mb={2}>
+                  <Text size="10px" fw={700} c="dimmed">VOLATILITY</Text>
+                  <Text size="10px" fw={700}>{volValue.toFixed(1)}%</Text>
+                </Group>
+                <Progress value={volScore} color={getVolColor(volScore)} size="sm" radius="xl"/>
+              </div>
+            </Stack>
+          </Tooltip>
+        </Table.Td>
+      </Table.Tr>
+    )
+  });
 
   return (
-    <AppShell header={{ height: 60 }} padding="md">
+    <AppShell header={{height: 60}} padding="md">
       <AppShell.Header p="sm">
         <Container size="lg">
           <Group justify="space-between">
@@ -54,7 +138,13 @@ export function TableCoins() {
               <Table.Tr>
                 <Table.Th>Asset</Table.Th>
                 <Table.Th>Price</Table.Th>
+                <Table.Th>1h Change</Table.Th>
                 <Table.Th>24h Change</Table.Th>
+                <Table.Th>7d Change</Table.Th>
+                <Table.Th>Market Cap / FDV</Table.Th>
+                <Table.Th>Liquidity / Vol</Table.Th>
+                <Table.Th>Circ. Supply</Table.Th>
+                <Table.Th>Market Health</Table.Th>
               </Table.Tr>
             </Table.Thead>
             <Table.Tbody>{rows}</Table.Tbody>

@@ -35,6 +35,8 @@ export class CryptoService implements OnModuleInit {
       );
       this.logger.log("Top coins data received from CoinGecko API", data.length);
 
+      console.log(data[0]);
+
       for (const coinData of data) {
         await this.db.coin.upsert({
           where: {id: coinData.id},
@@ -43,9 +45,12 @@ export class CryptoService implements OnModuleInit {
             symbol: coinData.symbol,
             image: coinData.image,
             totalSupply: coinData.total_supply,
+            maxSupply: coinData.max_supply,
             circulatingSupply: coinData.circulating_supply,
+            marketCapRank: coinData.market_cap_rank,
             ath: coinData.ath,
             atl: coinData.atl,
+
           },
           create: {
             id: coinData.id,
@@ -53,7 +58,9 @@ export class CryptoService implements OnModuleInit {
             symbol: coinData.symbol,
             image: coinData.image,
             totalSupply: coinData.total_supply,
+            maxSupply: coinData.max_supply,
             circulatingSupply: coinData.circulating_supply,
+            marketCapRank: coinData.market_cap_rank,
             ath: coinData.ath,
             atl: coinData.atl,
           },

@@ -20,6 +20,8 @@ type Coin {
   id: ID!
   image: String
   latestMarketData: MarketData
+  marketCapRank: Float
+  maxSupply: Float
   name: String!
   symbol: String!
   totalSupply: Float

@@ -14,8 +14,12 @@ export const GET_COINS = gql`
                 priceChangePercentage7d
                 marketCap
                 volume24h
+                fdv
                 liquidityIndex
                 circulatingSupplyPercentage
+                marketCapRank
+                high24h
+                low24h
             }
         }
     }

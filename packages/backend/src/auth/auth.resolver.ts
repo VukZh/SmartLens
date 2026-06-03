@@ -5,7 +5,7 @@ import { AuthInput } from './dto/auth.input';
 import { UseGuards } from '@nestjs/common';
 import { GqlAuthGuard } from './gql-auth.guard';
 import { CurrentUser } from './current-user.decorator';
-import { User } from '../../generated/prisma/client';
+import { User } from '@smartlens/shared';
 
 @Resolver()
 export class AuthResolver {

@@ -10,7 +10,7 @@
     "sourceMap": true,
     "outDir": "./dist",
     "baseUrl": "./",
-    "incremental": true,
+    "incremental": false,
     "skipLibCheck": true,
     "strictNullChecks": true,
     "noImplicitAny": true,
@@ -20,7 +20,12 @@
     "ignoreDeprecations": "6.0",
     "moduleResolution": "node",
     "preserveWatchOutput": true,
-    "types": ["node", "jest"]
+    "types": ["node", "jest"],
+    "rootDir": "./src",
+    "paths": {
+      "@smartlens/shared": ["../shared/dist/index"]
+    },
+    "noEmit": false
   },
   "include": [
     "src/**/*"

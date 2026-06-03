@@ -31,3 +31,5 @@ export interface AuthResponse {
   refreshToken: string;
   user: User;
 }
+
+export * from './generated/prisma/client.js'

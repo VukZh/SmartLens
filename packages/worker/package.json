@@ -1,0 +1,22 @@
+{
+  "name": "@smartlens/worker",
+  "version": "1.0.0",
+  "description": "Background worker for news ingestion and AI processing",
+  "private": true,
+  "scripts": {
+    "build": "nest build",
+    "start": "nest start",
+    "start:dev": "nest start --watch"
+  },
+  "dependencies": {
+    "@google/genai": "^2.7.0",
+    "@nestjs/common": "^11.1.24",
+    "@nestjs/core": "^11.1.24",
+    "@nestjs/microservices": "^11.1.24",
+    "@prisma/adapter-pg": "^7.8.0",
+    "bullmq": "^5.78.0",
+    "ioredis": "^5.11.0",
+    "rss-parser": "^3.13.0",
+    "@smartlens/shared": "*"
+  }
+}

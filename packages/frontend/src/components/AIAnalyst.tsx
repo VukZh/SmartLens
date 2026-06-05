@@ -7,15 +7,17 @@ import { useAskAiLazyQuery } from "../generated/graphql.ts";
 interface AiAnalystProps {
   coinName: string|null;
   onClose: () => void;
+  lang: 'en' | 'ru'
 }
 
-export function AiAnalyst({coinName, onClose}: AiAnalystProps) {
+export function AiAnalyst({coinName, onClose, lang}: AiAnalystProps) {
 
-  const [askAI, {data, loading, error}] = useAskAiLazyQuery()
+  const [askAI, {data, loading, error}] = useAskAiLazyQuery({fetchPolicy: 'network-only'})
 
   useEffect(() => {
     if (coinName) {
-      askAI({variables: {question: `Provide a detailed market analysis for ${coinName} based on current data and news.`}});
+      const promptLanguage = lang === 'en' ? 'English' : 'Russian';
+      askAI({variables: {question: `Provide a detailed market analysis for ${coinName} in ${promptLanguage} language based on current data and news.`}});
     }
   }, [coinName, askAI]);
 
@@ -26,7 +28,7 @@ export function AiAnalyst({coinName, onClose}: AiAnalystProps) {
           SmartLens AI
         </Text>
         <Text size='sm' c='dimmed' fw={500}>
-          Analyst 🤖
+          {lang === 'en' ? 'Analyst 🤖' : 'Аналитика 🤖'}
         </Text>
       </Group>
     }
@@ -39,7 +41,7 @@ export function AiAnalyst({coinName, onClose}: AiAnalystProps) {
             }}
     >
       <ScrollArea h="calc(100vh - 80px)" offsetScrollbars scrollbarSize={12}>
-        <Stack gap="md" p='xs'>
+        <Stack gap="md" p='xs' key={coinName}>
 
 
           {loading && (<Center h={400}>

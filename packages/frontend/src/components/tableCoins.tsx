@@ -2,7 +2,7 @@ import { useGetCoinsQuery } from "../generated/graphql.ts";
 import {
   Table, Container, Image, Text, Loader, Center,
   Button, Group, AppShell, Title, Tooltip, Badge, Progress,
-  Stack
+  Stack, SegmentedControl
 } from "@mantine/core";
 import { useAuthStore } from "../store/authStore.ts";
 import {
@@ -14,12 +14,32 @@ import {
 } from "../lib/utils.tsx";
 import { useState } from "react";
 import { AiAnalyst } from "./AIAnalyst.tsx";
+import { useLocalStorage } from "@mantine/hooks";
+
+const tooltipMarketHealthTranslations = {
+  en: {
+    title: "MARKET HEALTH ANALYSIS",
+    liqTitle: "💧 LIQUIDITY (Market Depth)",
+    liqDesc: "High % means it's safe to buy/sell large amounts. Low % means your trade might 'crash' the price.",
+    volTitle: "⚡ VOLATILITY (Price Swing)",
+    volDesc: (val: string) => `Daily range: ${val}%. High % = Rollercoaster (High risk/reward). Low % = Stable price.`
+  },
+  ru: {
+    title: "АНАЛИЗ ЗДОРОВЬЯ РЫНКА",
+    liqTitle: "💧 ЛИКВИДНОСТЬ (Глубина рынка)",
+    liqDesc: "Высокий % означает безопасность крупных сделок. Низкий % — риск сильного влияния на цену.",
+    volTitle: "⚡ ВОЛАТИЛЬНОСТЬ (Колебания цены)",
+    volDesc: (val: string) => `Размах дня: ${val}%. Высокий % = «Американские горки» (Высокий риск/доход). Низкий % = Стабильная цена.`
+  }
+};
 
 export function TableCoins() {
   const {data, loading, error} = useGetCoinsQuery();
   const logout = useAuthStore(state => state.logout);
 
-  const [selectedCoin, setSelectedCoin] = useState<string | null>(null)
+  const [selectedCoin, setSelectedCoin] = useState<string|null>(null)
+
+  const [lang, setLang] = useLocalStorage<'en'|'ru'>({key: 'smartlens-lang', defaultValue: 'en'})
 
   if (loading) return <Center h="100vh"><Loader size="xl"/></Center>;
   if (error) return <Center h="100vh"><Text c="red">Error: {error.message}</Text></Center>;
@@ -30,6 +50,7 @@ export function TableCoins() {
     const liqScore = getLiquidityScore(liq);
     const volValue = getVolatility(marketData?.high24h || 0, marketData?.low24h || 0, marketData?.price || 0);
     const volScore = getVolatilityScore(volValue)
+    const t = lang === 'en' ? tooltipMarketHealthTranslations.en : tooltipMarketHealthTranslations.ru;
 
     return (
       <Table.Tr key={coin.id}>
@@ -38,7 +59,8 @@ export function TableCoins() {
             <Image src={coin.image || ''} w={24} h={24} fallbackSrc="https://placehold.co/24"/>
             <Text size="sm" fw={500}>{coin.name}</Text>
             <Text size="xs" c="dimmed">({coin.symbol.toUpperCase()})</Text>
-            <Button variant='subtle' size='compact-xs' c='blue' leftSection='✨' onClick={() => setSelectedCoin(coin.name)}>Analyse</Button>
+            <Button variant='subtle' size='compact-xs' c='blue' leftSection='✨'
+                    onClick={() => setSelectedCoin(coin.name)}>Analyse</Button>
           </Group>
         </Table.Td>
         <Table.Td>
@@ -79,22 +101,18 @@ export function TableCoins() {
             withArrow
             label={
               <Stack gap={6} p={4}>
-                <Text size="xs" fw={700} c="blue">MARKET HEALTH ANALYSIS</Text>
+                <Text size="xs" fw={700} c="blue">{t.title}</Text>
 
                 <div>
-                  <Text size="xs" fw={700}>💧 LIQUIDITY (Market Depth)</Text>
-                  <Text size="xs" c="dimmed">
-                    High % means it's safe to buy/sell large amounts.
-                    Low % means your trade might "crash" the price.
+                  <Text size="xs" fw={700}>{t.liqTitle}</Text>
+                  <Text size="xs" c="dimmed">{t.liqDesc}
                   </Text>
                 </div>
 
                 <div>
-                  <Text size="xs" fw={700}>⚡ VOLATILITY (Price Swing)</Text>
+                  <Text size="xs" fw={700}>{t.volTitle}</Text>
                   <Text size="xs" c="dimmed">
-                    Daily range: {volValue.toFixed(1)}%.
-                    High % = Rollercoaster (High risk/reward).
-                    Low % = Stable price.
+                    {t.volDesc(volValue.toFixed(1))}
                   </Text>
                 </div>
               </Stack>
@@ -129,9 +147,25 @@ export function TableCoins() {
         <Container size="lg">
           <Group justify="space-between">
             <Title order={3}>SmartLens</Title>
-            <Button variant="light" color="red" size="xs" onClick={() => logout()}>
-              Logout
-            </Button>
+            <Group gap="md">
+              <SegmentedControl
+                size="xs"
+                value={lang}
+                onChange={setLang}
+                data={[{
+                  label: 'EN',
+                  value: 'en',
+                }, {
+                  label: 'RU',
+                  value: 'ru',
+                }]}
+                color="blue"
+              />
+              <Button variant="light" color="red" size="xs" onClick={() => logout()}>
+                Logout
+              </Button>
+            </Group>
+
           </Group>
         </Container>
       </AppShell.Header>
@@ -156,7 +190,7 @@ export function TableCoins() {
           </Table>
         </Container>
       </AppShell.Main>
-      <AiAnalyst coinName={selectedCoin} onClose={() => setSelectedCoin(null)}></AiAnalyst>
+      <AiAnalyst coinName={selectedCoin} lang={lang} onClose={() => setSelectedCoin(null)}></AiAnalyst>
     </AppShell>
   );
 }

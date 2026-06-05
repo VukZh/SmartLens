@@ -35,10 +35,17 @@ export class AiService {
         },
       },
     });
+
+    const queryWords = userQuery.toLowerCase().split(/\s+/);
+
     const mentionedCoins = existsCoins.filter(
       (coin) =>
-        userQuery.toLowerCase().includes(coin.name.toLowerCase()) ||
-        userQuery.toLowerCase().includes(coin.symbol.toLowerCase()),
+      {
+        const symbol = coin.symbol.toLowerCase();
+        const name = coin.name.toLowerCase();
+
+        return queryWords.includes(symbol) || queryWords.includes(name);
+      }
     );
     const newsContext = relevantNews
       .map((news) => `[${news.source}]: ${news.title}. ${news.content}`)

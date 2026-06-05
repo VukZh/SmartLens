@@ -4,6 +4,7 @@ import { NewsService } from './news.service';
 import { GoogleGenAI } from '@google/genai';
 
 import * as dotenv from 'dotenv';
+import { calculateLiquidity, calculateVolatility } from '@smartlens/shared';
 
 dotenv.config();
 
@@ -45,12 +46,14 @@ export class AiService {
     const marketContext = mentionedCoins
       .map((coin) => {
         const md = coin.marketDatas[0];
-        return `${coin.name} (${coin.symbol}): Price $${md?.price}, 24h Change: ${md?.priceChangePercentage24h}%`;
+        const vol = calculateVolatility(md?.high24h, md?.low24h, md?.price);
+        const liq = calculateLiquidity(md?.volume24h, md?.marketCap);
+        return `${coin.name} (${coin.symbol}): Price $${md?.price}, 24h Change: ${md?.priceChangePercentage24h}%, Volatility: ${vol.toFixed(1)}%, Liquidity Index: ${liq.toFixed(4)}`;
       })
       .join('\n');
 
     const result = await this.aiClient.models.generateContent({
-      model: 'gemini-3.1-flash-lite-preview',
+      model: 'gemini-3.1-flash-lite',
       contents: [
         {
           role: 'user',
@@ -61,6 +64,10 @@ export class AiService {
           ],
         },
       ],
+      config: {
+        temperature: 0.7,
+        maxOutputTokens: 1024,
+      },
     });
 
     return result.text;

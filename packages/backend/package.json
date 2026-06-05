@@ -19,6 +19,7 @@
   "dependencies": {
     "@apollo/server": "5.5.1",
     "@as-integrations/express5": "1.1.2",
+    "@google/genai": "^2.8.0",
     "@nestjs/apollo": "13.4.0",
     "@nestjs/axios": "^4.0.1",
     "@nestjs/common": "^11.1.24",
@@ -29,6 +30,7 @@
     "@nestjs/platform-express": "^11.1.24",
     "@prisma/adapter-pg": "7.8.0",
     "@prisma/client": "7.8.0",
+    "@smartlens/shared": "*",
     "argon2": "^0.44.0",
     "axios": "^1.16.1",
     "class-transformer": "^0.5.1",
@@ -42,8 +44,7 @@
     "passport-jwt": "^4.0.1",
     "pg": "8.20.0",
     "reflect-metadata": "0.2.2",
-    "rxjs": "7.8.1",
-    "@smartlens/shared": "*"
+    "rxjs": "7.8.1"
   },
   "devDependencies": {
     "@nestjs/cli": "^11.0.21",

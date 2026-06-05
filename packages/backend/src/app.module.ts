@@ -1,16 +1,20 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { DbModule } from "./db/db.module";
-import { GraphQLModule } from "@nestjs/graphql";
-import { ApolloDriver, ApolloDriverConfig } from "@nestjs/apollo";
-import { join } from "node:path";
+import { DbModule } from './db/db.module';
+import { GraphQLModule } from '@nestjs/graphql';
+import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
+import { join } from 'node:path';
 import { CoinResolver, MarketDataResolver } from './coin/coin.resolver';
-import { CryptoModule } from "./crypto/crypto.module";
+import { CryptoModule } from './crypto/crypto.module';
 import { AuthModule } from './auth/auth.module';
+import { AiModule } from './ai/ai.module';
 
 @Module({
-  imports: [DbModule, CryptoModule,
+  imports: [
+    DbModule,
+    CryptoModule,
+    AiModule,
     AuthModule,
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
@@ -25,5 +29,4 @@ import { AuthModule } from './auth/auth.module';
   controllers: [AppController],
   providers: [AppService, CoinResolver, MarketDataResolver],
 })
-export class AppModule {
-}
+export class AppModule {}

@@ -57,6 +57,7 @@ type Mutation {
 }
 
 type Query {
+  askAI(question: String!): String!
   getCoins: [Coin!]!
   me: UserType!
 }

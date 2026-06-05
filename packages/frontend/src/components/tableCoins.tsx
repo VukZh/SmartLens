@@ -105,11 +105,11 @@ export function TableCoins() {
               </div>
 
               <div>
-                <Group justify="space-between" mb={2}>
+                <Progress value={volScore} color={getVolColor(volScore)} size="sm" radius="xl"/>
+                <Group justify="space-between" mt={2}>
                   <Text size="10px" fw={700} c="dimmed">VOLATILITY</Text>
                   <Text size="10px" fw={700}>{volValue.toFixed(1)}%</Text>
                 </Group>
-                <Progress value={volScore} color={getVolColor(volScore)} size="sm" radius="xl"/>
               </div>
             </Stack>
           </Tooltip>

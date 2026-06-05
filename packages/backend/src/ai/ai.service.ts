@@ -1,0 +1,88 @@
+import { Injectable } from '@nestjs/common';
+import { DBService } from '../db/db.service';
+import { NewsService } from './news.service';
+import { GoogleGenAI } from '@google/genai';
+
+import * as dotenv from 'dotenv';
+
+dotenv.config();
+
+@Injectable()
+export class AiService {
+  private aiClient: GoogleGenAI;
+
+  constructor(
+    private db: DBService,
+    private news: NewsService,
+  ) {
+    this.aiClient = new GoogleGenAI({
+      apiKey: process.env.GEMINI_API_KEY || '',
+    });
+  }
+
+  async analyzeQuery(userQuery: string) {
+    const relevantNews = (await this.news.getSemanticContext(
+      userQuery,
+    )) as any[];
+    const existsCoins = await this.db.coin.findMany({
+      include: {
+        marketDatas: {
+          orderBy: {
+            timestamp: 'desc',
+          },
+          take: 1,
+        },
+      },
+    });
+    const mentionedCoins = existsCoins.filter(
+      (coin) =>
+        userQuery.toLowerCase().includes(coin.name.toLowerCase()) ||
+        userQuery.toLowerCase().includes(coin.symbol.toLowerCase()),
+    );
+    const newsContext = relevantNews
+      .map((news) => `[${news.source}]: ${news.title}. ${news.content}`)
+      .join('\n');
+    const marketContext = mentionedCoins
+      .map((coin) => {
+        const md = coin.marketDatas[0];
+        return `${coin.name} (${coin.symbol}): Price $${md?.price}, 24h Change: ${md?.priceChangePercentage24h}%`;
+      })
+      .join('\n');
+
+    const result = await this.aiClient.models.generateContent({
+      model: 'gemini-3.1-flash-lite-preview',
+      contents: [
+        {
+          role: 'user',
+          parts: [
+            {
+              text: this.buildPrompt(userQuery, marketContext, newsContext),
+            },
+          ],
+        },
+      ],
+    });
+
+    return result.text;
+  }
+
+  private buildPrompt(
+    userQuery: string,
+    marketContext: string,
+    newsContext: string,
+  ) {
+    return `
+      You are a professional crypto analyst.
+      User Question: "${userQuery}"
+      
+      Market Data:
+      ${marketContext || 'no specific market data available'}
+      
+      Recent News:
+      ${newsContext || 'no relevant news available'}
+      
+      Based on the data above, provide a concise and expert analysis.
+      If data is missing, reply based on your general knowledge but mention the lack of specific data.
+    `;
+  }
+}

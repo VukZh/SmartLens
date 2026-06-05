@@ -8,9 +8,10 @@
   ],
   "main": "index.js",
   "scripts": {
-    "start": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" --names \"API,WEB\" --prefix-colors \"blue,magenta\"",
+    "start": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" \"npm run dev:worker\" --names \"API,WEB,WORKER\" --prefix-colors \"blue,magenta,yellow\"",
     "dev:backend": "npm run start:dev -w @smartlens/backend",
-    "dev:frontend": "npm run dev -w @smartlens/frontend"
+    "dev:frontend": "npm run dev -w @smartlens/frontend",
+    "dev:worker": "npm run start:dev -w @smartlens/worker"
   },
   "keywords": [],
   "author": "",

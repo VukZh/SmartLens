@@ -12,10 +12,14 @@ import {
 
   getVolatility, getVolatilityScore, getVolColor
 } from "../lib/utils.tsx";
+import { useState } from "react";
+import { AiAnalyst } from "./AIAnalyst.tsx";
 
 export function TableCoins() {
   const {data, loading, error} = useGetCoinsQuery();
   const logout = useAuthStore(state => state.logout);
+
+  const [selectedCoin, setSelectedCoin] = useState<string | null>(null)
 
   if (loading) return <Center h="100vh"><Loader size="xl"/></Center>;
   if (error) return <Center h="100vh"><Text c="red">Error: {error.message}</Text></Center>;
@@ -34,6 +38,7 @@ export function TableCoins() {
             <Image src={coin.image || ''} w={24} h={24} fallbackSrc="https://placehold.co/24"/>
             <Text size="sm" fw={500}>{coin.name}</Text>
             <Text size="xs" c="dimmed">({coin.symbol.toUpperCase()})</Text>
+            <Button variant='subtle' size='compact-xs' c='blue' leftSection='✨' onClick={() => setSelectedCoin(coin.name)}>Analyse</Button>
           </Group>
         </Table.Td>
         <Table.Td>
@@ -151,6 +156,7 @@ export function TableCoins() {
           </Table>
         </Container>
       </AppShell.Main>
+      <AiAnalyst coinName={selectedCoin} onClose={() => setSelectedCoin(null)}></AiAnalyst>
     </AppShell>
   );
 }

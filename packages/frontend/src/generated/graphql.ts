@@ -88,8 +88,14 @@ export interface MutationRegisterArgs {
 }
 
 export interface Query {
+  askAI: Scalars['String']['output'];
   getCoins: Array<Coin>;
   me: UserType;
+}
+
+
+export interface QueryAskAiArgs {
+  question: Scalars['String']['input'];
 }
 
 export interface UserType {
@@ -101,6 +107,13 @@ export interface AuthInput {
   email: string;
   password: string;
 }
+
+export type AskAiQueryVariables = Exact<{
+  question: string;
+}>;
+
+
+export interface AskAiQuery { askAI: string }
 
 export type GetCoinsQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -130,6 +143,47 @@ export type RegisterMutationVariables = Exact<{
 export interface RegisterMutation { register: { accessToken: string, refreshToken: string, user: { id: string, email: string } } }
 
 
+export const AskAiDocument = gql`
+    query AskAI($question: String!) {
+  askAI(question: $question)
+}
+    `;
+
+/**
+ * __useAskAiQuery__
+ *
+ * To run a query within a React component, call `useAskAiQuery` and pass it any options that fit your needs.
+ * When your component renders, `useAskAiQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useAskAiQuery({
+ *   variables: {
+ *      question: // value for 'question'
+ *   },
+ * });
+ */
+export function useAskAiQuery(baseOptions: ApolloReactHooks.QueryHookOptions<AskAiQuery, AskAiQueryVariables> & ({ variables: AskAiQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return ApolloReactHooks.useQuery<AskAiQuery, AskAiQueryVariables>(AskAiDocument, options);
+      }
+export function useAskAiLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<AskAiQuery, AskAiQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useLazyQuery<AskAiQuery, AskAiQueryVariables>(AskAiDocument, options);
+        }
+// @ts-ignore
+export function useAskAiSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<AskAiQuery, AskAiQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<AskAiQuery, AskAiQueryVariables>;
+export function useAskAiSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<AskAiQuery, AskAiQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<AskAiQuery | undefined, AskAiQueryVariables>;
+export function useAskAiSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<AskAiQuery, AskAiQueryVariables>) {
+          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useSuspenseQuery<AskAiQuery, AskAiQueryVariables>(AskAiDocument, options);
+        }
+export type AskAiQueryHookResult = ReturnType<typeof useAskAiQuery>;
+export type AskAiLazyQueryHookResult = ReturnType<typeof useAskAiLazyQuery>;
+export type AskAiSuspenseQueryHookResult = ReturnType<typeof useAskAiSuspenseQuery>;
+export type AskAiQueryResult = ApolloReactCommon.QueryResult<AskAiQuery, AskAiQueryVariables>;
 export const GetCoinsDocument = gql`
     query GetCoins {
   getCoins {

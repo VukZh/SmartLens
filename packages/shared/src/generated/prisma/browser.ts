@@ -57,3 +57,8 @@ export type MarketData = Prisma.MarketDataModel
  * 
  */
 export type NewsSource = Prisma.NewsSourceModel
+/**
+ * Model ChatMessage
+ * 
+ */
+export type ChatMessage = Prisma.ChatMessageModel

@@ -21,7 +21,37 @@ export class AiService {
     });
   }
 
-  async analyzeQuery(userQuery: string) {
+  async analyzeQuery(userQuery: string, userId: string, coinId: string) {
+
+    await this.db.chatMessage.create({
+      data: {
+        userId,
+        coinId,
+        role: 'user',
+        content: userQuery,
+      },
+    });
+
+    const history = await this.db.chatMessage.findMany({
+      where: {
+        userId,
+        coinId,
+      },
+      orderBy: {
+        createdAt: 'asc',
+      },
+      take: 10,
+    });
+
+    const chatContext = history.map((message) => ({
+      role: message.role === 'user' ? 'user' : 'model',
+      parts: [
+        {
+          text: message.content,
+        },
+      ],
+    }));
+
     const relevantNews = (await this.news.getSemanticContext(
       userQuery,
     )) as any[];
@@ -61,7 +91,7 @@ export class AiService {
 
     const result = await this.aiClient.models.generateContent({
       model: 'gemini-3.1-flash-lite',
-      contents: [
+      contents: [ ...chatContext,
         {
           role: 'user',
           parts: [
@@ -74,6 +104,17 @@ export class AiService {
       config: {
         temperature: 0.7,
         maxOutputTokens: 1024,
+      },
+    });
+
+    const aiResponse = result.text || 'Sorry, I couldn\'t generate a response.';
+
+    await this.db.chatMessage.create({
+      data: {
+        userId,
+        coinId,
+        role: 'assistant',
+        content: aiResponse,
       },
     });
 

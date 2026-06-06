@@ -304,6 +304,7 @@ export type CoinWhereInput = {
   alerts?: Prisma.AlertListRelationFilter
   ohlcvs?: Prisma.OhlcvListRelationFilter
   marketDatas?: Prisma.MarketDataListRelationFilter
+  chatMessages?: Prisma.ChatMessageListRelationFilter
 }
 
 export type CoinOrderByWithRelationInput = {
@@ -324,6 +325,7 @@ export type CoinOrderByWithRelationInput = {
   alerts?: Prisma.AlertOrderByRelationAggregateInput
   ohlcvs?: Prisma.OhlcvOrderByRelationAggregateInput
   marketDatas?: Prisma.MarketDataOrderByRelationAggregateInput
+  chatMessages?: Prisma.ChatMessageOrderByRelationAggregateInput
 }
 
 export type CoinWhereUniqueInput = Prisma.AtLeast<{
@@ -347,6 +349,7 @@ export type CoinWhereUniqueInput = Prisma.AtLeast<{
   alerts?: Prisma.AlertListRelationFilter
   ohlcvs?: Prisma.OhlcvListRelationFilter
   marketDatas?: Prisma.MarketDataListRelationFilter
+  chatMessages?: Prisma.ChatMessageListRelationFilter
 }, "id" | "symbol">
 
 export type CoinOrderByWithAggregationInput = {
@@ -407,6 +410,7 @@ export type CoinCreateInput = {
   alerts?: Prisma.AlertCreateNestedManyWithoutCoinInput
   ohlcvs?: Prisma.OhlcvCreateNestedManyWithoutCoinInput
   marketDatas?: Prisma.MarketDataCreateNestedManyWithoutCoinInput
+  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutCoinInput
 }
 
 export type CoinUncheckedCreateInput = {
@@ -427,6 +431,7 @@ export type CoinUncheckedCreateInput = {
   alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutCoinInput
   ohlcvs?: Prisma.OhlcvUncheckedCreateNestedManyWithoutCoinInput
   marketDatas?: Prisma.MarketDataUncheckedCreateNestedManyWithoutCoinInput
+  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutCoinInput
 }
 
 export type CoinUpdateInput = {
@@ -447,6 +452,7 @@ export type CoinUpdateInput = {
   alerts?: Prisma.AlertUpdateManyWithoutCoinNestedInput
   ohlcvs?: Prisma.OhlcvUpdateManyWithoutCoinNestedInput
   marketDatas?: Prisma.MarketDataUpdateManyWithoutCoinNestedInput
+  chatMessages?: Prisma.ChatMessageUpdateManyWithoutCoinNestedInput
 }
 
 export type CoinUncheckedUpdateInput = {
@@ -467,6 +473,7 @@ export type CoinUncheckedUpdateInput = {
   alerts?: Prisma.AlertUncheckedUpdateManyWithoutCoinNestedInput
   ohlcvs?: Prisma.OhlcvUncheckedUpdateManyWithoutCoinNestedInput
   marketDatas?: Prisma.MarketDataUncheckedUpdateManyWithoutCoinNestedInput
+  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutCoinNestedInput
 }
 
 export type CoinCreateManyInput = {
@@ -671,6 +678,22 @@ export type CoinUpdateOneWithoutMarketDatasNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CoinUpdateToOneWithWhereWithoutMarketDatasInput, Prisma.CoinUpdateWithoutMarketDatasInput>, Prisma.CoinUncheckedUpdateWithoutMarketDatasInput>
 }
 
+export type CoinCreateNestedOneWithoutChatMessagesInput = {
+  create?: Prisma.XOR<Prisma.CoinCreateWithoutChatMessagesInput, Prisma.CoinUncheckedCreateWithoutChatMessagesInput>
+  connectOrCreate?: Prisma.CoinCreateOrConnectWithoutChatMessagesInput
+  connect?: Prisma.CoinWhereUniqueInput
+}
+
+export type CoinUpdateOneWithoutChatMessagesNestedInput = {
+  create?: Prisma.XOR<Prisma.CoinCreateWithoutChatMessagesInput, Prisma.CoinUncheckedCreateWithoutChatMessagesInput>
+  connectOrCreate?: Prisma.CoinCreateOrConnectWithoutChatMessagesInput
+  upsert?: Prisma.CoinUpsertWithoutChatMessagesInput
+  disconnect?: Prisma.CoinWhereInput | boolean
+  delete?: Prisma.CoinWhereInput | boolean
+  connect?: Prisma.CoinWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CoinUpdateToOneWithWhereWithoutChatMessagesInput, Prisma.CoinUpdateWithoutChatMessagesInput>, Prisma.CoinUncheckedUpdateWithoutChatMessagesInput>
+}
+
 export type CoinCreateWithoutFavoritesInput = {
   id: string
   symbol: string
@@ -688,6 +711,7 @@ export type CoinCreateWithoutFavoritesInput = {
   alerts?: Prisma.AlertCreateNestedManyWithoutCoinInput
   ohlcvs?: Prisma.OhlcvCreateNestedManyWithoutCoinInput
   marketDatas?: Prisma.MarketDataCreateNestedManyWithoutCoinInput
+  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutCoinInput
 }
 
 export type CoinUncheckedCreateWithoutFavoritesInput = {
@@ -707,6 +731,7 @@ export type CoinUncheckedCreateWithoutFavoritesInput = {
   alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutCoinInput
   ohlcvs?: Prisma.OhlcvUncheckedCreateNestedManyWithoutCoinInput
   marketDatas?: Prisma.MarketDataUncheckedCreateNestedManyWithoutCoinInput
+  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutCoinInput
 }
 
 export type CoinCreateOrConnectWithoutFavoritesInput = {
@@ -742,6 +767,7 @@ export type CoinUpdateWithoutFavoritesInput = {
   alerts?: Prisma.AlertUpdateManyWithoutCoinNestedInput
   ohlcvs?: Prisma.OhlcvUpdateManyWithoutCoinNestedInput
   marketDatas?: Prisma.MarketDataUpdateManyWithoutCoinNestedInput
+  chatMessages?: Prisma.ChatMessageUpdateManyWithoutCoinNestedInput
 }
 
 export type CoinUncheckedUpdateWithoutFavoritesInput = {
@@ -761,6 +787,7 @@ export type CoinUncheckedUpdateWithoutFavoritesInput = {
   alerts?: Prisma.AlertUncheckedUpdateManyWithoutCoinNestedInput
   ohlcvs?: Prisma.OhlcvUncheckedUpdateManyWithoutCoinNestedInput
   marketDatas?: Prisma.MarketDataUncheckedUpdateManyWithoutCoinNestedInput
+  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutCoinNestedInput
 }
 
 export type CoinCreateWithoutAlertsInput = {
@@ -780,6 +807,7 @@ export type CoinCreateWithoutAlertsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutCoinInput
   ohlcvs?: Prisma.OhlcvCreateNestedManyWithoutCoinInput
   marketDatas?: Prisma.MarketDataCreateNestedManyWithoutCoinInput
+  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutCoinInput
 }
 
 export type CoinUncheckedCreateWithoutAlertsInput = {
@@ -799,6 +827,7 @@ export type CoinUncheckedCreateWithoutAlertsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutCoinInput
   ohlcvs?: Prisma.OhlcvUncheckedCreateNestedManyWithoutCoinInput
   marketDatas?: Prisma.MarketDataUncheckedCreateNestedManyWithoutCoinInput
+  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutCoinInput
 }
 
 export type CoinCreateOrConnectWithoutAlertsInput = {
@@ -834,6 +863,7 @@ export type CoinUpdateWithoutAlertsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutCoinNestedInput
   ohlcvs?: Prisma.OhlcvUpdateManyWithoutCoinNestedInput
   marketDatas?: Prisma.MarketDataUpdateManyWithoutCoinNestedInput
+  chatMessages?: Prisma.ChatMessageUpdateManyWithoutCoinNestedInput
 }
 
 export type CoinUncheckedUpdateWithoutAlertsInput = {
@@ -853,6 +883,7 @@ export type CoinUncheckedUpdateWithoutAlertsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutCoinNestedInput
   ohlcvs?: Prisma.OhlcvUncheckedUpdateManyWithoutCoinNestedInput
   marketDatas?: Prisma.MarketDataUncheckedUpdateManyWithoutCoinNestedInput
+  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutCoinNestedInput
 }
 
 export type CoinCreateWithoutOhlcvsInput = {
@@ -872,6 +903,7 @@ export type CoinCreateWithoutOhlcvsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutCoinInput
   alerts?: Prisma.AlertCreateNestedManyWithoutCoinInput
   marketDatas?: Prisma.MarketDataCreateNestedManyWithoutCoinInput
+  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutCoinInput
 }
 
 export type CoinUncheckedCreateWithoutOhlcvsInput = {
@@ -891,6 +923,7 @@ export type CoinUncheckedCreateWithoutOhlcvsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutCoinInput
   alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutCoinInput
   marketDatas?: Prisma.MarketDataUncheckedCreateNestedManyWithoutCoinInput
+  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutCoinInput
 }
 
 export type CoinCreateOrConnectWithoutOhlcvsInput = {
@@ -926,6 +959,7 @@ export type CoinUpdateWithoutOhlcvsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutCoinNestedInput
   alerts?: Prisma.AlertUpdateManyWithoutCoinNestedInput
   marketDatas?: Prisma.MarketDataUpdateManyWithoutCoinNestedInput
+  chatMessages?: Prisma.ChatMessageUpdateManyWithoutCoinNestedInput
 }
 
 export type CoinUncheckedUpdateWithoutOhlcvsInput = {
@@ -945,6 +979,7 @@ export type CoinUncheckedUpdateWithoutOhlcvsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutCoinNestedInput
   alerts?: Prisma.AlertUncheckedUpdateManyWithoutCoinNestedInput
   marketDatas?: Prisma.MarketDataUncheckedUpdateManyWithoutCoinNestedInput
+  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutCoinNestedInput
 }
 
 export type CoinCreateWithoutMarketDatasInput = {
@@ -964,6 +999,7 @@ export type CoinCreateWithoutMarketDatasInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutCoinInput
   alerts?: Prisma.AlertCreateNestedManyWithoutCoinInput
   ohlcvs?: Prisma.OhlcvCreateNestedManyWithoutCoinInput
+  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutCoinInput
 }
 
 export type CoinUncheckedCreateWithoutMarketDatasInput = {
@@ -983,6 +1019,7 @@ export type CoinUncheckedCreateWithoutMarketDatasInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutCoinInput
   alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutCoinInput
   ohlcvs?: Prisma.OhlcvUncheckedCreateNestedManyWithoutCoinInput
+  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutCoinInput
 }
 
 export type CoinCreateOrConnectWithoutMarketDatasInput = {
@@ -1018,6 +1055,7 @@ export type CoinUpdateWithoutMarketDatasInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutCoinNestedInput
   alerts?: Prisma.AlertUpdateManyWithoutCoinNestedInput
   ohlcvs?: Prisma.OhlcvUpdateManyWithoutCoinNestedInput
+  chatMessages?: Prisma.ChatMessageUpdateManyWithoutCoinNestedInput
 }
 
 export type CoinUncheckedUpdateWithoutMarketDatasInput = {
@@ -1037,6 +1075,103 @@ export type CoinUncheckedUpdateWithoutMarketDatasInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutCoinNestedInput
   alerts?: Prisma.AlertUncheckedUpdateManyWithoutCoinNestedInput
   ohlcvs?: Prisma.OhlcvUncheckedUpdateManyWithoutCoinNestedInput
+  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutCoinNestedInput
+}
+
+export type CoinCreateWithoutChatMessagesInput = {
+  id: string
+  symbol: string
+  name: string
+  description?: string | null
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  totalSupply?: number | null
+  maxSupply?: number | null
+  circulatingSupply?: number | null
+  marketCapRank?: number | null
+  ath?: number | null
+  atl?: number | null
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutCoinInput
+  alerts?: Prisma.AlertCreateNestedManyWithoutCoinInput
+  ohlcvs?: Prisma.OhlcvCreateNestedManyWithoutCoinInput
+  marketDatas?: Prisma.MarketDataCreateNestedManyWithoutCoinInput
+}
+
+export type CoinUncheckedCreateWithoutChatMessagesInput = {
+  id: string
+  symbol: string
+  name: string
+  description?: string | null
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  totalSupply?: number | null
+  maxSupply?: number | null
+  circulatingSupply?: number | null
+  marketCapRank?: number | null
+  ath?: number | null
+  atl?: number | null
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutCoinInput
+  alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutCoinInput
+  ohlcvs?: Prisma.OhlcvUncheckedCreateNestedManyWithoutCoinInput
+  marketDatas?: Prisma.MarketDataUncheckedCreateNestedManyWithoutCoinInput
+}
+
+export type CoinCreateOrConnectWithoutChatMessagesInput = {
+  where: Prisma.CoinWhereUniqueInput
+  create: Prisma.XOR<Prisma.CoinCreateWithoutChatMessagesInput, Prisma.CoinUncheckedCreateWithoutChatMessagesInput>
+}
+
+export type CoinUpsertWithoutChatMessagesInput = {
+  update: Prisma.XOR<Prisma.CoinUpdateWithoutChatMessagesInput, Prisma.CoinUncheckedUpdateWithoutChatMessagesInput>
+  create: Prisma.XOR<Prisma.CoinCreateWithoutChatMessagesInput, Prisma.CoinUncheckedCreateWithoutChatMessagesInput>
+  where?: Prisma.CoinWhereInput
+}
+
+export type CoinUpdateToOneWithWhereWithoutChatMessagesInput = {
+  where?: Prisma.CoinWhereInput
+  data: Prisma.XOR<Prisma.CoinUpdateWithoutChatMessagesInput, Prisma.CoinUncheckedUpdateWithoutChatMessagesInput>
+}
+
+export type CoinUpdateWithoutChatMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  symbol?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  totalSupply?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  maxSupply?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  circulatingSupply?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCapRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ath?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  atl?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  favorites?: Prisma.FavoriteUpdateManyWithoutCoinNestedInput
+  alerts?: Prisma.AlertUpdateManyWithoutCoinNestedInput
+  ohlcvs?: Prisma.OhlcvUpdateManyWithoutCoinNestedInput
+  marketDatas?: Prisma.MarketDataUpdateManyWithoutCoinNestedInput
+}
+
+export type CoinUncheckedUpdateWithoutChatMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  symbol?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  totalSupply?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  maxSupply?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  circulatingSupply?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCapRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ath?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  atl?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutCoinNestedInput
+  alerts?: Prisma.AlertUncheckedUpdateManyWithoutCoinNestedInput
+  ohlcvs?: Prisma.OhlcvUncheckedUpdateManyWithoutCoinNestedInput
+  marketDatas?: Prisma.MarketDataUncheckedUpdateManyWithoutCoinNestedInput
 }
 
 
@@ -1049,6 +1184,7 @@ export type CoinCountOutputType = {
   alerts: number
   ohlcvs: number
   marketDatas: number
+  chatMessages: number
 }
 
 export type CoinCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1056,6 +1192,7 @@ export type CoinCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   alerts?: boolean | CoinCountOutputTypeCountAlertsArgs
   ohlcvs?: boolean | CoinCountOutputTypeCountOhlcvsArgs
   marketDatas?: boolean | CoinCountOutputTypeCountMarketDatasArgs
+  chatMessages?: boolean | CoinCountOutputTypeCountChatMessagesArgs
 }
 
 /**
@@ -1096,6 +1233,13 @@ export type CoinCountOutputTypeCountMarketDatasArgs<ExtArgs extends runtime.Type
   where?: Prisma.MarketDataWhereInput
 }
 
+/**
+ * CoinCountOutputType without action
+ */
+export type CoinCountOutputTypeCountChatMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ChatMessageWhereInput
+}
+
 
 export type CoinSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1115,6 +1259,7 @@ export type CoinSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   alerts?: boolean | Prisma.Coin$alertsArgs<ExtArgs>
   ohlcvs?: boolean | Prisma.Coin$ohlcvsArgs<ExtArgs>
   marketDatas?: boolean | Prisma.Coin$marketDatasArgs<ExtArgs>
+  chatMessages?: boolean | Prisma.Coin$chatMessagesArgs<ExtArgs>
   _count?: boolean | Prisma.CoinCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["coin"]>
 
@@ -1172,6 +1317,7 @@ export type CoinInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   alerts?: boolean | Prisma.Coin$alertsArgs<ExtArgs>
   ohlcvs?: boolean | Prisma.Coin$ohlcvsArgs<ExtArgs>
   marketDatas?: boolean | Prisma.Coin$marketDatasArgs<ExtArgs>
+  chatMessages?: boolean | Prisma.Coin$chatMessagesArgs<ExtArgs>
   _count?: boolean | Prisma.CoinCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CoinIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1184,6 +1330,7 @@ export type $CoinPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     alerts: Prisma.$AlertPayload<ExtArgs>[]
     ohlcvs: Prisma.$OhlcvPayload<ExtArgs>[]
     marketDatas: Prisma.$MarketDataPayload<ExtArgs>[]
+    chatMessages: Prisma.$ChatMessagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1597,6 +1744,7 @@ export interface Prisma__CoinClient<T, Null = never, ExtArgs extends runtime.Typ
   alerts<T extends Prisma.Coin$alertsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Coin$alertsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ohlcvs<T extends Prisma.Coin$ohlcvsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Coin$ohlcvsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OhlcvPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   marketDatas<T extends Prisma.Coin$marketDatasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Coin$marketDatasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MarketDataPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  chatMessages<T extends Prisma.Coin$chatMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Coin$chatMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2125,6 +2273,30 @@ export type Coin$marketDatasArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.MarketDataScalarFieldEnum | Prisma.MarketDataScalarFieldEnum[]
+}
+
+/**
+ * Coin.chatMessages
+ */
+export type Coin$chatMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ChatMessage
+   */
+  select?: Prisma.ChatMessageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ChatMessage
+   */
+  omit?: Prisma.ChatMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ChatMessageInclude<ExtArgs> | null
+  where?: Prisma.ChatMessageWhereInput
+  orderBy?: Prisma.ChatMessageOrderByWithRelationInput | Prisma.ChatMessageOrderByWithRelationInput[]
+  cursor?: Prisma.ChatMessageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ChatMessageScalarFieldEnum | Prisma.ChatMessageScalarFieldEnum[]
 }
 
 /**

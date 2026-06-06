@@ -58,7 +58,8 @@ export const ModelName = {
   News: 'News',
   Ohlcv: 'Ohlcv',
   MarketData: 'MarketData',
-  NewsSource: 'NewsSource'
+  NewsSource: 'NewsSource',
+  ChatMessage: 'ChatMessage'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -188,6 +189,18 @@ export const NewsSourceScalarFieldEnum = {
 } as const
 
 export type NewsSourceScalarFieldEnum = (typeof NewsSourceScalarFieldEnum)[keyof typeof NewsSourceScalarFieldEnum]
+
+
+export const ChatMessageScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  coinId: 'coinId',
+  role: 'role',
+  content: 'content',
+  createdAt: 'createdAt'
+} as const
+
+export type ChatMessageScalarFieldEnum = (typeof ChatMessageScalarFieldEnum)[keyof typeof ChatMessageScalarFieldEnum]
 
 
 export const SortOrder = {

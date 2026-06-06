@@ -67,7 +67,7 @@ type NewsSource {
 }
 
 type Query {
-  askAI(question: String!): String!
+  askAI(coinId: String!, question: String!): String!
   getCoins: [Coin!]!
   getNewsSources: [NewsSource!]!
   me: UserType!

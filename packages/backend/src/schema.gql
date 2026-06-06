@@ -50,15 +50,26 @@ type MarketData {
 }
 
 type Mutation {
+  addNewsSource(name: String!, url: String!): NewsSource!
+  deleteNewsSource(id: ID!): Boolean!
   login(input: AuthInput!): AuthResponse!
   logout: Boolean!
   refreshTokens(refreshToken: String!, userId: String!): AuthResponse!
   register(input: AuthInput!): AuthResponse!
+  toggleNewsSource(id: ID!): NewsSource!
+}
+
+type NewsSource {
+  id: ID!
+  isActive: Boolean!
+  name: String!
+  url: String!
 }
 
 type Query {
   askAI(question: String!): String!
   getCoins: [Coin!]!
+  getNewsSources: [NewsSource!]!
   me: UserType!
 }
 

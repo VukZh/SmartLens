@@ -65,10 +65,24 @@ export interface MarketData {
 }
 
 export interface Mutation {
+  addNewsSource: NewsSource;
+  deleteNewsSource: Scalars['Boolean']['output'];
   login: AuthResponse;
   logout: Scalars['Boolean']['output'];
   refreshTokens: AuthResponse;
   register: AuthResponse;
+  toggleNewsSource: NewsSource;
+}
+
+
+export interface MutationAddNewsSourceArgs {
+  name: Scalars['String']['input'];
+  url: Scalars['String']['input'];
+}
+
+
+export interface MutationDeleteNewsSourceArgs {
+  id: Scalars['ID']['input'];
 }
 
 
@@ -87,9 +101,22 @@ export interface MutationRegisterArgs {
   input: AuthInput;
 }
 
+
+export interface MutationToggleNewsSourceArgs {
+  id: Scalars['ID']['input'];
+}
+
+export interface NewsSource {
+  id: Scalars['ID']['output'];
+  isActive: Scalars['Boolean']['output'];
+  name: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+}
+
 export interface Query {
   askAI: Scalars['String']['output'];
   getCoins: Array<Coin>;
+  getNewsSources: Array<NewsSource>;
   me: UserType;
 }
 
@@ -108,6 +135,14 @@ export interface AuthInput {
   password: string;
 }
 
+export type AddNewsSourceMutationVariables = Exact<{
+  name: string;
+  url: string;
+}>;
+
+
+export interface AddNewsSourceMutation { addNewsSource: { id: string } }
+
 export type AskAiQueryVariables = Exact<{
   question: string;
 }>;
@@ -115,10 +150,22 @@ export type AskAiQueryVariables = Exact<{
 
 export interface AskAiQuery { askAI: string }
 
+export type DeleteNewsSourceMutationVariables = Exact<{
+  id: string | number;
+}>;
+
+
+export interface DeleteNewsSourceMutation { deleteNewsSource: boolean }
+
 export type GetCoinsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
 export interface GetCoinsQuery { getCoins: Array<{ id: string, name: string, symbol: string, image: string | null, latestMarketData: { price: number | null, priceChangePercentage24h: number | null, priceChangePercentage1h: number | null, priceChangePercentage7d: number | null, marketCap: number | null, volume24h: number | null, fdv: number | null, liquidityIndex: number | null, circulatingSupplyPercentage: number | null, marketCapRank: number | null, high24h: number | null, low24h: number | null } | null }> }
+
+export type GetNewsSourcesQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export interface GetNewsSourcesQuery { getNewsSources: Array<{ id: string, name: string, url: string, isActive: boolean }> }
 
 export type LoginMutationVariables = Exact<{
   input: AuthInput;
@@ -142,7 +189,48 @@ export type RegisterMutationVariables = Exact<{
 
 export interface RegisterMutation { register: { accessToken: string, refreshToken: string, user: { id: string, email: string } } }
 
+export type ToggleNewsSourceMutationVariables = Exact<{
+  id: string | number;
+}>;
 
+
+export interface ToggleNewsSourceMutation { toggleNewsSource: { id: string, isActive: boolean } }
+
+
+export const AddNewsSourceDocument = gql`
+    mutation AddNewsSource($name: String!, $url: String!) {
+  addNewsSource(name: $name, url: $url) {
+    id
+  }
+}
+    `;
+export type AddNewsSourceMutationFn = ApolloReactCommon.MutationFunction<AddNewsSourceMutation, AddNewsSourceMutationVariables>;
+
+/**
+ * __useAddNewsSourceMutation__
+ *
+ * To run a mutation, you first call `useAddNewsSourceMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useAddNewsSourceMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [addNewsSourceMutation, { data, loading, error }] = useAddNewsSourceMutation({
+ *   variables: {
+ *      name: // value for 'name'
+ *      url: // value for 'url'
+ *   },
+ * });
+ */
+export function useAddNewsSourceMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<AddNewsSourceMutation, AddNewsSourceMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return ApolloReactHooks.useMutation<AddNewsSourceMutation, AddNewsSourceMutationVariables>(AddNewsSourceDocument, options);
+      }
+export type AddNewsSourceMutationHookResult = ReturnType<typeof useAddNewsSourceMutation>;
+export type AddNewsSourceMutationResult = ApolloReactCommon.MutationResult<AddNewsSourceMutation>;
+export type AddNewsSourceMutationOptions = ApolloReactCommon.BaseMutationOptions<AddNewsSourceMutation, AddNewsSourceMutationVariables>;
 export const AskAiDocument = gql`
     query AskAI($question: String!) {
   askAI(question: $question)
@@ -184,6 +272,37 @@ export type AskAiQueryHookResult = ReturnType<typeof useAskAiQuery>;
 export type AskAiLazyQueryHookResult = ReturnType<typeof useAskAiLazyQuery>;
 export type AskAiSuspenseQueryHookResult = ReturnType<typeof useAskAiSuspenseQuery>;
 export type AskAiQueryResult = ApolloReactCommon.QueryResult<AskAiQuery, AskAiQueryVariables>;
+export const DeleteNewsSourceDocument = gql`
+    mutation DeleteNewsSource($id: ID!) {
+  deleteNewsSource(id: $id)
+}
+    `;
+export type DeleteNewsSourceMutationFn = ApolloReactCommon.MutationFunction<DeleteNewsSourceMutation, DeleteNewsSourceMutationVariables>;
+
+/**
+ * __useDeleteNewsSourceMutation__
+ *
+ * To run a mutation, you first call `useDeleteNewsSourceMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useDeleteNewsSourceMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [deleteNewsSourceMutation, { data, loading, error }] = useDeleteNewsSourceMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useDeleteNewsSourceMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<DeleteNewsSourceMutation, DeleteNewsSourceMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return ApolloReactHooks.useMutation<DeleteNewsSourceMutation, DeleteNewsSourceMutationVariables>(DeleteNewsSourceDocument, options);
+      }
+export type DeleteNewsSourceMutationHookResult = ReturnType<typeof useDeleteNewsSourceMutation>;
+export type DeleteNewsSourceMutationResult = ApolloReactCommon.MutationResult<DeleteNewsSourceMutation>;
+export type DeleteNewsSourceMutationOptions = ApolloReactCommon.BaseMutationOptions<DeleteNewsSourceMutation, DeleteNewsSourceMutationVariables>;
 export const GetCoinsDocument = gql`
     query GetCoins {
   getCoins {
@@ -243,6 +362,51 @@ export type GetCoinsQueryHookResult = ReturnType<typeof useGetCoinsQuery>;
 export type GetCoinsLazyQueryHookResult = ReturnType<typeof useGetCoinsLazyQuery>;
 export type GetCoinsSuspenseQueryHookResult = ReturnType<typeof useGetCoinsSuspenseQuery>;
 export type GetCoinsQueryResult = ApolloReactCommon.QueryResult<GetCoinsQuery, GetCoinsQueryVariables>;
+export const GetNewsSourcesDocument = gql`
+    query GetNewsSources {
+  getNewsSources {
+    id
+    name
+    url
+    isActive
+  }
+}
+    `;
+
+/**
+ * __useGetNewsSourcesQuery__
+ *
+ * To run a query within a React component, call `useGetNewsSourcesQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetNewsSourcesQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetNewsSourcesQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetNewsSourcesQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<GetNewsSourcesQuery, GetNewsSourcesQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return ApolloReactHooks.useQuery<GetNewsSourcesQuery, GetNewsSourcesQueryVariables>(GetNewsSourcesDocument, options);
+      }
+export function useGetNewsSourcesLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<GetNewsSourcesQuery, GetNewsSourcesQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useLazyQuery<GetNewsSourcesQuery, GetNewsSourcesQueryVariables>(GetNewsSourcesDocument, options);
+        }
+// @ts-ignore
+export function useGetNewsSourcesSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<GetNewsSourcesQuery, GetNewsSourcesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<GetNewsSourcesQuery, GetNewsSourcesQueryVariables>;
+export function useGetNewsSourcesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<GetNewsSourcesQuery, GetNewsSourcesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<GetNewsSourcesQuery | undefined, GetNewsSourcesQueryVariables>;
+export function useGetNewsSourcesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<GetNewsSourcesQuery, GetNewsSourcesQueryVariables>) {
+          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useSuspenseQuery<GetNewsSourcesQuery, GetNewsSourcesQueryVariables>(GetNewsSourcesDocument, options);
+        }
+export type GetNewsSourcesQueryHookResult = ReturnType<typeof useGetNewsSourcesQuery>;
+export type GetNewsSourcesLazyQueryHookResult = ReturnType<typeof useGetNewsSourcesLazyQuery>;
+export type GetNewsSourcesSuspenseQueryHookResult = ReturnType<typeof useGetNewsSourcesSuspenseQuery>;
+export type GetNewsSourcesQueryResult = ApolloReactCommon.QueryResult<GetNewsSourcesQuery, GetNewsSourcesQueryVariables>;
 export const LoginDocument = gql`
     mutation Login($input: AuthInput!) {
   login(input: $input) {
@@ -358,3 +522,37 @@ export function useRegisterMutation(baseOptions?: ApolloReactHooks.MutationHookO
 export type RegisterMutationHookResult = ReturnType<typeof useRegisterMutation>;
 export type RegisterMutationResult = ApolloReactCommon.MutationResult<RegisterMutation>;
 export type RegisterMutationOptions = ApolloReactCommon.BaseMutationOptions<RegisterMutation, RegisterMutationVariables>;
+export const ToggleNewsSourceDocument = gql`
+    mutation ToggleNewsSource($id: ID!) {
+  toggleNewsSource(id: $id) {
+    id
+    isActive
+  }
+}
+    `;
+export type ToggleNewsSourceMutationFn = ApolloReactCommon.MutationFunction<ToggleNewsSourceMutation, ToggleNewsSourceMutationVariables>;
+
+/**
+ * __useToggleNewsSourceMutation__
+ *
+ * To run a mutation, you first call `useToggleNewsSourceMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useToggleNewsSourceMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [toggleNewsSourceMutation, { data, loading, error }] = useToggleNewsSourceMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useToggleNewsSourceMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<ToggleNewsSourceMutation, ToggleNewsSourceMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return ApolloReactHooks.useMutation<ToggleNewsSourceMutation, ToggleNewsSourceMutationVariables>(ToggleNewsSourceDocument, options);
+      }
+export type ToggleNewsSourceMutationHookResult = ReturnType<typeof useToggleNewsSourceMutation>;
+export type ToggleNewsSourceMutationResult = ApolloReactCommon.MutationResult<ToggleNewsSourceMutation>;
+export type ToggleNewsSourceMutationOptions = ApolloReactCommon.BaseMutationOptions<ToggleNewsSourceMutation, ToggleNewsSourceMutationVariables>;

@@ -2,7 +2,7 @@ import { useGetCoinsQuery } from "../generated/graphql.ts";
 import {
   Table, Container, Image, Text, Loader, Center,
   Button, Group, AppShell, Title, Tooltip, Badge, Progress,
-  Stack, SegmentedControl
+  Stack, SegmentedControl, ActionIcon
 } from "@mantine/core";
 import { useAuthStore } from "../store/authStore.ts";
 import {
@@ -15,6 +15,8 @@ import {
 import { useState } from "react";
 import { AiAnalyst } from "./AIAnalyst.tsx";
 import { useLocalStorage } from "@mantine/hooks";
+import { IconSettings } from "@tabler/icons-react";
+import { SourceModal } from "./SourceModal.tsx";
 
 const tooltipMarketHealthTranslations = {
   en: {
@@ -40,6 +42,7 @@ export function TableCoins() {
   const [selectedCoin, setSelectedCoin] = useState<string|null>(null)
 
   const [lang, setLang] = useLocalStorage<'en'|'ru'>({key: 'smartlens-lang', defaultValue: 'en'})
+  const [sourcesOpened, setSourcesOpened] = useState(false);
 
   if (loading) return <Center h="100vh"><Loader size="xl"/></Center>;
   if (error) return <Center h="100vh"><Text c="red">Error: {error.message}</Text></Center>;
@@ -161,6 +164,9 @@ export function TableCoins() {
                 }]}
                 color="blue"
               />
+              <ActionIcon variant='subtle' c='gray' onClick={() => setSourcesOpened(true)} title="News Sources">
+                <IconSettings size="20px"></IconSettings>
+              </ActionIcon>
               <Button variant="light" color="red" size="xs" onClick={() => logout()}>
                 Logout
               </Button>
@@ -190,7 +196,8 @@ export function TableCoins() {
           </Table>
         </Container>
       </AppShell.Main>
-      <AiAnalyst coinName={selectedCoin} lang={lang} onClose={() => setSelectedCoin(null)}></AiAnalyst>
+      <SourceModal opened={sourcesOpened} onClose={() => setSourcesOpened(false)} />
+      <AiAnalyst coinName={selectedCoin} lang={lang} onClose={() => setSelectedCoin(null)} />
     </AppShell>
   );
 }

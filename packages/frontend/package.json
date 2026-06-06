@@ -17,6 +17,7 @@
     "@mantine/hooks": "^9.2.1",
     "@mantine/notifications": "^9.2.1",
     "@smartlens/shared": "*",
+    "@tabler/icons-react": "^3.44.0",
     "graphql": "^16.14.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",

@@ -23,6 +23,9 @@ export class AiService {
 
   async analyzeQuery(userQuery: string, userId: string, coinId: string) {
 
+    let attempts = 0;
+    const maxAttempts = 3;
+
     await this.db.chatMessage.create({
       data: {
         userId,
@@ -92,36 +95,49 @@ export class AiService {
       })
       .join('\n');
 
-    const result = await this.aiClient.models.generateContent({
-      model: 'gemini-3.1-flash-lite',
-      contents: [ ...chatContext,
-        {
-          role: 'user',
-          parts: [
+    while (attempts < maxAttempts) {
+      try {
+
+        const result = await this.aiClient.models.generateContent({
+          model: 'gemini-3.1-flash-lite',
+          contents: [ ...chatContext,
             {
-              text: this.buildPrompt(userQuery, marketContext, newsContext),
+              role: 'user',
+              parts: [
+                {
+                  text: this.buildPrompt(userQuery, marketContext, newsContext),
+                },
+              ],
             },
           ],
-        },
-      ],
-      config: {
-        temperature: 0.7,
-        maxOutputTokens: 1024,
-      },
-    });
+          config: {
+            temperature: 0.7,
+            maxOutputTokens: 1024,
+          },
+        });
 
-    const aiResponse = result.text || 'Sorry, I couldn\'t generate a response.';
+        const aiResponse = result.text || 'Sorry, I couldn\'t generate a response.';
 
-    await this.db.chatMessage.create({
-      data: {
-        userId,
-        coinId,
-        role: 'assistant',
-        content: aiResponse,
-      },
-    });
+        await this.db.chatMessage.create({
+          data: {
+            userId,
+            coinId,
+            role: 'assistant',
+            content: aiResponse,
+          },
+        });
 
-    return result.text;
+        return result.text;
+      } catch (error: any) {
+        attempts++;
+        if (error.status === 503 && attempts < maxAttempts) {
+          await new Promise((resolve) => setTimeout(resolve, 2000));
+          continue;
+        }
+        throw error;
+      }
+    }
+
   }
 
   private buildPrompt(

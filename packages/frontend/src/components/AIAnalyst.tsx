@@ -81,6 +81,7 @@ export function AiAnalyst({coinId, coinName, onClose, lang}: AiAnalystProps) {
             position='right'
             size='xl'
             padding='md'
+            mr='20px'
             overlayProps={{
               backgroundOpacity: 0.5,
               blur: 4
@@ -88,7 +89,7 @@ export function AiAnalyst({coinId, coinName, onClose, lang}: AiAnalystProps) {
     >
       <Stack h='calc(100vh - 100px)' justify='space-between'>
         <ScrollArea h="calc(100vh - 80px)" viewportRef={viewPort} style={{flex: 1}}>
-          <Stack gap="md" p='xs' key={coinName}>
+          <Stack gap="md" p='md' key={coinName}>
 
 
             <Group justify='space-between' align='flex-end'>
@@ -132,7 +133,8 @@ export function AiAnalyst({coinId, coinName, onClose, lang}: AiAnalystProps) {
 
             {
               error && (
-                <Text size='xs' bg='red.0' p='md' c='red' style={{borderRadius: '8px'}}>❌ Error: {error.message}</Text>
+                <Text size='xs' bg='red.0' p='md' c='red'
+                      style={{borderRadius: '8px'}}>❌ {getErrorMessage(error, lang)}</Text>
               )
             }
           </Stack>
@@ -157,3 +159,17 @@ export function AiAnalyst({coinId, coinName, onClose, lang}: AiAnalystProps) {
   )
 
 }
+
+const getErrorMessage = (error: any, lang: 'en'|'ru') => {
+  if (error.message.includes('503') || error.message.includes('high demand')) {
+    return lang === 'en'
+      ? "AI is currently overloaded. Please try again in 1 minute."
+      : "ИИ сейчас перегружен запросами. Пожалуйста, попробуйте снова через минуту.";
+  }
+  if (error.message.includes('429')) {
+    return lang === 'en'
+      ? "Rate limit exceeded. Please wait a bit."
+      : "Слишком много запросов. Пожалуйста, подождите.";
+  }
+  return error.message;
+};

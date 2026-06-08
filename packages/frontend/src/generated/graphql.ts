@@ -122,6 +122,7 @@ export interface Query {
 
 
 export interface QueryAskAiArgs {
+  coinId: Scalars['String']['input'];
   question: Scalars['String']['input'];
 }
 
@@ -145,6 +146,7 @@ export interface AddNewsSourceMutation { addNewsSource: { id: string } }
 
 export type AskAiQueryVariables = Exact<{
   question: string;
+  coinId: string;
 }>;
 
 
@@ -232,8 +234,8 @@ export type AddNewsSourceMutationHookResult = ReturnType<typeof useAddNewsSource
 export type AddNewsSourceMutationResult = ApolloReactCommon.MutationResult<AddNewsSourceMutation>;
 export type AddNewsSourceMutationOptions = ApolloReactCommon.BaseMutationOptions<AddNewsSourceMutation, AddNewsSourceMutationVariables>;
 export const AskAiDocument = gql`
-    query AskAI($question: String!) {
-  askAI(question: $question)
+    query AskAI($question: String!, $coinId: String!) {
+  askAI(question: $question, coinId: $coinId)
 }
     `;
 
@@ -250,6 +252,7 @@ export const AskAiDocument = gql`
  * const { data, loading, error } = useAskAiQuery({
  *   variables: {
  *      question: // value for 'question'
+ *      coinId: // value for 'coinId'
  *   },
  * });
  */

@@ -40,6 +40,8 @@ export function TableCoins() {
   const logout = useAuthStore(state => state.logout);
 
   const [selectedCoin, setSelectedCoin] = useState<string|null>(null)
+  const [selectedCoinId, setSelectedCoinId] = useState<string|null>(null)
+
 
   const [lang, setLang] = useLocalStorage<'en'|'ru'>({key: 'smartlens-lang', defaultValue: 'en'})
   const [sourcesOpened, setSourcesOpened] = useState(false);
@@ -63,7 +65,10 @@ export function TableCoins() {
             <Text size="sm" fw={500}>{coin.name}</Text>
             <Text size="xs" c="dimmed">({coin.symbol.toUpperCase()})</Text>
             <Button variant='subtle' size='compact-xs' c='blue' leftSection='✨'
-                    onClick={() => setSelectedCoin(coin.name)}>Analyse</Button>
+                    onClick={() => {
+                      setSelectedCoin(coin.name);
+                      setSelectedCoinId(coin.id);
+                    }}>Analyse</Button>
           </Group>
         </Table.Td>
         <Table.Td>
@@ -197,7 +202,10 @@ export function TableCoins() {
         </Container>
       </AppShell.Main>
       <SourceModal opened={sourcesOpened} onClose={() => setSourcesOpened(false)} />
-      <AiAnalyst coinName={selectedCoin} lang={lang} onClose={() => setSelectedCoin(null)} />
+      <AiAnalyst coinName={selectedCoin} lang={lang} onClose={() => {
+        setSelectedCoin(null);
+        setSelectedCoinId(null);
+      }} coinId={selectedCoinId}/>
     </AppShell>
   );
 }

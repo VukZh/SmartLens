@@ -98,8 +98,8 @@ export function TableCoins() {
           <Text size='xs' c='dimmed'>Vol: {formatNumber(marketData?.volume24h)}</Text>
         </Table.Td>
         <Table.Td>
-          <Badge variant="light" color={marketData?.circulatingSupplyPercentage === 100 ? "gray" : "blue"}>
-            {marketData?.circulatingSupplyPercentage?.toFixed(1) || '0.0'}
+          <Badge variant="light" color={coin?.circulatingSupplyPercentage === 100 ? "gray" : "blue"}>
+            {coin?.circulatingSupplyPercentage?.toFixed(1) || '0.0'}
           </Badge>
         </Table.Td>
         <Table.Td style={{minWidth: '150px'}}>

@@ -38,10 +38,13 @@ export class AiService {
         coinId,
       },
       orderBy: {
-        createdAt: 'asc',
+        createdAt: 'desc',
       },
-      take: 10,
+      skip: 1,
+      take: 9,
     });
+
+    history.reverse();
 
     const chatContext = history.map((message) => ({
       role: message.role === 'user' ? 'user' : 'model',

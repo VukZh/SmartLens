@@ -34,6 +34,8 @@ export interface Coin {
   ath?: Maybe<Scalars['Float']['output']>;
   atl?: Maybe<Scalars['Float']['output']>;
   circulatingSupply?: Maybe<Scalars['Float']['output']>;
+  /** How many % currently in circulation */
+  circulatingSupplyPercentage?: Maybe<Scalars['Float']['output']>;
   id: Scalars['ID']['output'];
   image?: Maybe<Scalars['String']['output']>;
   latestMarketData?: Maybe<MarketData>;
@@ -46,8 +48,6 @@ export interface Coin {
 
 export interface MarketData {
   buyVolume?: Maybe<Scalars['Float']['output']>;
-  /** How many % currently in circulation */
-  circulatingSupplyPercentage?: Maybe<Scalars['Float']['output']>;
   fdv?: Maybe<Scalars['Float']['output']>;
   high24h?: Maybe<Scalars['Float']['output']>;
   /** Volume to market cap ratio (Liquidity index) */
@@ -162,7 +162,7 @@ export interface DeleteNewsSourceMutation { deleteNewsSource: boolean }
 export type GetCoinsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export interface GetCoinsQuery { getCoins: Array<{ id: string, name: string, symbol: string, image: string | null, latestMarketData: { price: number | null, priceChangePercentage24h: number | null, priceChangePercentage1h: number | null, priceChangePercentage7d: number | null, marketCap: number | null, volume24h: number | null, fdv: number | null, liquidityIndex: number | null, circulatingSupplyPercentage: number | null, marketCapRank: number | null, high24h: number | null, low24h: number | null } | null }> }
+export interface GetCoinsQuery { getCoins: Array<{ id: string, name: string, symbol: string, image: string | null, circulatingSupplyPercentage: number | null, latestMarketData: { price: number | null, priceChangePercentage24h: number | null, priceChangePercentage1h: number | null, priceChangePercentage7d: number | null, marketCap: number | null, volume24h: number | null, fdv: number | null, liquidityIndex: number | null, marketCapRank: number | null, high24h: number | null, low24h: number | null } | null }> }
 
 export type GetNewsSourcesQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -313,6 +313,7 @@ export const GetCoinsDocument = gql`
     name
     symbol
     image
+    circulatingSupplyPercentage
     latestMarketData {
       price
       priceChangePercentage24h
@@ -322,7 +323,6 @@ export const GetCoinsDocument = gql`
       volume24h
       fdv
       liquidityIndex
-      circulatingSupplyPercentage
       marketCapRank
       high24h
       low24h

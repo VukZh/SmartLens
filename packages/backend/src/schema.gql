@@ -17,6 +17,9 @@ type Coin {
   ath: Float
   atl: Float
   circulatingSupply: Float
+
+  """How many % currently in circulation"""
+  circulatingSupplyPercentage: Float
   id: ID!
   image: String
   latestMarketData: MarketData
@@ -29,9 +32,6 @@ type Coin {
 
 type MarketData {
   buyVolume: Float
-
-  """How many % currently in circulation"""
-  circulatingSupplyPercentage: Float
   fdv: Float
   high24h: Float
 

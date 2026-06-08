@@ -57,7 +57,7 @@ export function AiAnalyst({coinId, coinName, onClose, lang}: AiAnalystProps) {
       const initialQuestion = `Provide a detailed market analysis for ${coinName} in ${promptLanguage} language based on current data and news.`;
       askAI({variables: {question: initialQuestion, coinId}});
     }
-  }, [coinId]);
+  }, [coinId, lang]);
 
   const handleSend = () => {
     if (!input.trim() || !coinId) return;
@@ -66,13 +66,6 @@ export function AiAnalyst({coinId, coinName, onClose, lang}: AiAnalystProps) {
     askAI({variables: {question: input, coinId: coinId}});
     setInput('');
   };
-
-  // useEffect(() => {
-  //   if (coinName) {
-  //     const promptLanguage = lang === 'en' ? 'English' : 'Russian';
-  //     askAI({variables: {question: `Provide a detailed market analysis for ${coinName} in ${promptLanguage} language based on current data and news.`}});
-  //   }
-  // }, [coinName, askAI]);
 
   return (
     <Drawer opened={!!coinId} onClose={onClose} title={

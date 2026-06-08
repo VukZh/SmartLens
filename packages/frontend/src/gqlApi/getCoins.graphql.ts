@@ -7,6 +7,7 @@ export const GET_COINS = gql`
             name
             symbol
             image
+            circulatingSupplyPercentage
             latestMarketData {
                 price
                 priceChangePercentage24h
@@ -16,7 +17,6 @@ export const GET_COINS = gql`
                 volume24h
                 fdv
                 liquidityIndex
-                circulatingSupplyPercentage
                 marketCapRank
                 high24h
                 low24h

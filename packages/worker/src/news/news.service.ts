@@ -37,16 +37,17 @@ export class NewsService {
             const vector = await this.gemini.generateEmbedding(textToEmbed)
 
             if (vector && vector.length > 0) {
-              await this.db.$executeRawUnsafe(
-                `INSERT INTO "News" ("id", "title", "content", "url", "source", "publishedAt", "embeddings")
-               VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, $6::vector)`,
-                item.title || 'No title',
-                item.content || '',
-                item.url,
-                item.source,
-                item.publishedAt,
-                `[${vector.join(',')}]` // Превращаем [0.1, 0.2] в "[0.1, 0.2]"
-              )
+              await this.db.$executeRaw`
+                  INSERT INTO "News" ("id", "title", "content", "url", "source", "publishedAt", "embeddings")
+                  VALUES (gen_random_uuid(),
+                          ${item.title || 'No title'},
+                          ${item.content || ''},
+                          ${item.url},
+                          ${item.source},
+                          ${item.publishedAt},
+                          ${`[${vector.join(',')}]`}::vector)
+              `
+
             }
             console.log(`✅ Saved: ${item.title}`)
           } catch (err: any) {

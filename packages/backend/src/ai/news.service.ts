@@ -13,15 +13,12 @@ export class NewsService {
     const queryVector = await this.gemini.generateEmbedding(query);
     if (queryVector.length === 0) return [];
     const vectorStr = `[${queryVector.join(',')}]`;
-    return await this.db.$queryRawUnsafe(
+    return await this.db.$queryRaw<any[]>
       `
           SELECT title, content, source, "publishedAt"
           FROM "News"
-          ORDER BY embeddings <=> $1::vector ASC
-          LIMIT $2
-    `,
-      vectorStr,
-      limit,
-    );
+          ORDER BY embeddings <=> ${vectorStr}::vector ASC
+          LIMIT ${limit}
+    `;
   }
 }

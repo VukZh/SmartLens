@@ -43,6 +43,9 @@ class Coin {
   @Field(() => Float, { nullable: true })
   atl?: number;
 
+  @Field(() => Float, { nullable: true, description: 'How many % currently in circulation' })
+  circulatingSupplyPercentage?: number;
+
   @Field(() => MarketData, { nullable: true })
   latestMarketData?: any;
 }
@@ -90,9 +93,6 @@ class MarketData {
 
   @Field(() => Float, { nullable: true, description: 'Volume to market cap ratio (Liquidity index)' })
   liquidityIndex?: number;
-
-  @Field(() => Float, { nullable: true, description: 'How many % currently in circulation' })
-  circulatingSupplyPercentage?: number;
 }
 
 @Resolver(() => Coin)
@@ -124,6 +124,14 @@ export class CoinResolver {
           (b.latestMarketData?.marketCapRank || 999999999999),
       );
   }
+
+  @ResolveField(() => Float, { nullable: true })
+  async circulatingSupplyPercentage(@Parent() coin: any) {
+    const total = coin?.maxSupply || coin?.totalSupply;
+    if (!total || !coin.circulatingSupply) return 0;
+    return (coin.circulatingSupply / total) * 100;
+  }
+
 }
 
 @Resolver(() => MarketData)
@@ -134,20 +142,6 @@ export class MarketDataResolver {
   liquidityIndex (@Parent() marketData: MarketData) {
     if (!marketData.marketCap || !marketData.volume24h || marketData.marketCap === 0) return 0;
     return marketData.volume24h/ marketData.marketCap;
-  }
-
-  @ResolveField(() => Float, { nullable: true })
-  async circulatingSupplyPercentage(@Parent() marketData: any) {
-    const coin = await this.db.coin.findUnique({
-      where: { id: marketData.coinId },
-    });
-
-    const total = coin?.maxSupply || coin?.totalSupply;
-
-    if (!total || total === 0) return 0;
-
-    if (!coin || !coin.totalSupply || !coin.circulatingSupply || total === 0) return 0;
-    return (coin.circulatingSupply / total) * 100;
   }
 
 }

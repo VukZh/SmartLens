@@ -86,3 +86,8 @@ export type NewsSource = Prisma.NewsSourceModel
  * 
  */
 export type ChatMessage = Prisma.ChatMessageModel
+/**
+ * Model GlobalMacro
+ * 
+ */
+export type GlobalMacro = Prisma.GlobalMacroModel

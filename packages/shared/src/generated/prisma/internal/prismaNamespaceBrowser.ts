@@ -59,7 +59,8 @@ export const ModelName = {
   Ohlcv: 'Ohlcv',
   MarketData: 'MarketData',
   NewsSource: 'NewsSource',
-  ChatMessage: 'ChatMessage'
+  ChatMessage: 'ChatMessage',
+  GlobalMacro: 'GlobalMacro'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -201,6 +202,21 @@ export const ChatMessageScalarFieldEnum = {
 } as const
 
 export type ChatMessageScalarFieldEnum = (typeof ChatMessageScalarFieldEnum)[keyof typeof ChatMessageScalarFieldEnum]
+
+
+export const GlobalMacroScalarFieldEnum = {
+  id: 'id',
+  fearAndGreedIndex: 'fearAndGreedIndex',
+  sp500: 'sp500',
+  nasdaq: 'nasdaq',
+  russell: 'russell',
+  dxy: 'dxy',
+  gold: 'gold',
+  oil: 'oil',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GlobalMacroScalarFieldEnum = (typeof GlobalMacroScalarFieldEnum)[keyof typeof GlobalMacroScalarFieldEnum]
 
 
 export const SortOrder = {

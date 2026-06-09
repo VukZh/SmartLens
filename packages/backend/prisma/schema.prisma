@@ -138,3 +138,15 @@ model ChatMessage {
 
   @@index([userId, coinId])
 }
+
+model GlobalMacro {
+  id                String   @id @default("singleton")
+  fearAndGreedIndex Int?
+  sp500             Float?
+  nasdaq            Float?
+  russell           Float?
+  dxy               Float?
+  gold              Float?
+  oil               Float?
+  updatedAt         DateTime @updatedAt
+}

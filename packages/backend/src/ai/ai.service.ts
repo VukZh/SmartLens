@@ -22,7 +22,6 @@ export class AiService {
   }
 
   async analyzeQuery(userQuery: string, userId: string, coinId: string) {
-
     let attempts = 0;
     const maxAttempts = 3;
 
@@ -72,17 +71,32 @@ export class AiService {
       },
     });
 
-    const queryWords = userQuery.toLowerCase().split(/\s+/);
+    const cleanQuery = userQuery.toLowerCase().replace(/[.,!?]/g, '');
 
-    const mentionedCoins = existsCoins.filter(
-      (coin) =>
-      {
-        const symbol = coin.symbol.toLowerCase();
-        const name = coin.name.toLowerCase();
+    const queryWords = cleanQuery.toLowerCase().split(/\s+/);
 
-        return queryWords.includes(symbol) || queryWords.includes(name);
-      }
-    );
+    const benchmarkSymbols = ['btc', 'eth'];
+
+    const mentionedCoins = existsCoins.filter((coin) => {
+      const symbol = coin.symbol.toLowerCase();
+      const name = coin.name.toLowerCase();
+
+      const isMentioned =
+        queryWords.includes(symbol) || queryWords.includes(name);
+      const isBenchmark = benchmarkSymbols.includes(symbol);
+
+      return isMentioned || isBenchmark;
+    });
+
+    mentionedCoins.sort((a, b) => {
+      if (
+        benchmarkSymbols.indexOf(a.symbol.toLowerCase()) >
+        benchmarkSymbols.indexOf(b.symbol.toLowerCase())
+      )
+        return 1;
+      return -1;
+    });
+
     const newsContext = relevantNews
       .map((news) => `[${news.source}]: ${news.title}. ${news.content}`)
       .join('\n');
@@ -94,29 +108,52 @@ export class AiService {
         return `${coin.name} (${coin.symbol}): Price $${md?.price}, 24h Change: ${md?.priceChangePercentage24h}%, Volatility: ${vol.toFixed(1)}%, Liquidity Index: ${liq.toFixed(4)}`;
       })
       .join('\n');
+    const macro = await this.db.globalMacro.findUnique({
+      where: {
+        id: 'singleton',
+      },
+    });
+    const macroContext = macro
+      ? `
+      GLOBAL MARKET CONTEXT (Macro):
+      - Fear & Greed Index: ${macro.fearAndGreedIndex}/100
+      - S&P 500: ${macro.sp500}
+      - Nasdaq 100: ${macro.nasdaq}
+      - Russell 2000: ${macro.russell}
+      - US Dollar Index (DXY): ${macro.dxy}
+      - Gold: $${macro.gold}
+      - Oil (WTI): $${macro.oil}
+    `
+      : 'Global macro data is currently unavailable.';
 
     while (attempts < maxAttempts) {
       try {
-
         const result = await this.aiClient.models.generateContent({
           model: 'gemini-3.1-flash-lite',
-          contents: [ ...chatContext,
+          contents: [
+            ...chatContext,
             {
               role: 'user',
               parts: [
                 {
-                  text: this.buildPrompt(userQuery, marketContext, newsContext),
+                  text: this.buildPrompt(
+                    userQuery,
+                    marketContext,
+                    newsContext,
+                    macroContext,
+                  ),
                 },
               ],
             },
           ],
           config: {
             temperature: 0.7,
-            maxOutputTokens: 1024,
+            maxOutputTokens: 1536,
           },
         });
 
-        const aiResponse = result.text || 'Sorry, I couldn\'t generate a response.';
+        const aiResponse =
+          result.text || "Sorry, I couldn't generate a response.";
 
         await this.db.chatMessage.create({
           data: {
@@ -137,26 +174,38 @@ export class AiService {
         throw error;
       }
     }
-
   }
 
   private buildPrompt(
     userQuery: string,
     marketContext: string,
     newsContext: string,
+    macroContext: string,
   ) {
+    const now = new Date().toISOString().split('T')[0];
+
+    const year = new Date().getFullYear();
+
     return `
-      You are a professional crypto analyst.
-      User Question: "${userQuery}"
-      
-      Market Data:
-      ${marketContext || 'no specific market data available'}
-      
-      Recent News:
-      ${newsContext || 'no relevant news available'}
-      
-      Based on the data above, provide a concise and expert analysis.
-      If data is missing, reply based on your general knowledge but mention the lack of specific data.
-    `;
+          You are a professional crypto analyst.
+          Today's date: ${now}
+   
+          ${macroContext}
+   
+          MARKET DATA (Current values):
+          ${marketContext}
+   
+          NEWS:
+          ${newsContext || 'No specific news provided.'}
+   
+          USER QUESTION: "${userQuery}"
+   
+          STRICT RULES:
+          1. CRITICAL: NEVER invent or hallucinate prices. Use ONLY the prices provided in "MARKET DATA" or "GLOBAL MARKET CONTEXT".
+          2. If you see BTC in "MARKET DATA", that is its ONLY true price for ${now}. Do not use any other numbers.
+          3. If a coin the user asks about is NOT in the data, explicitly say "I don't have current data for [Coin]".
+          4. Your goal is to explain WHY the provided numbers are what they are, using the provided news and macro context.
+          5. Your internal knowledge ends in ${year - 1}. The world has changed. Trust the ${year} data provided above.
+        `;
   }
 }

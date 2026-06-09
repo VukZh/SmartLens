@@ -392,7 +392,8 @@ export const ModelName = {
   Ohlcv: 'Ohlcv',
   MarketData: 'MarketData',
   NewsSource: 'NewsSource',
-  ChatMessage: 'ChatMessage'
+  ChatMessage: 'ChatMessage',
+  GlobalMacro: 'GlobalMacro'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -408,7 +409,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "coin" | "favorite" | "alert" | "news" | "ohlcv" | "marketData" | "newsSource" | "chatMessage"
+    modelProps: "user" | "coin" | "favorite" | "alert" | "news" | "ohlcv" | "marketData" | "newsSource" | "chatMessage" | "globalMacro"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1078,6 +1079,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    GlobalMacro: {
+      payload: Prisma.$GlobalMacroPayload<ExtArgs>
+      fields: Prisma.GlobalMacroFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GlobalMacroFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GlobalMacroPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GlobalMacroFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GlobalMacroPayload>
+        }
+        findFirst: {
+          args: Prisma.GlobalMacroFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GlobalMacroPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GlobalMacroFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GlobalMacroPayload>
+        }
+        findMany: {
+          args: Prisma.GlobalMacroFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GlobalMacroPayload>[]
+        }
+        create: {
+          args: Prisma.GlobalMacroCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GlobalMacroPayload>
+        }
+        createMany: {
+          args: Prisma.GlobalMacroCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GlobalMacroCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GlobalMacroPayload>[]
+        }
+        delete: {
+          args: Prisma.GlobalMacroDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GlobalMacroPayload>
+        }
+        update: {
+          args: Prisma.GlobalMacroUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GlobalMacroPayload>
+        }
+        deleteMany: {
+          args: Prisma.GlobalMacroDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GlobalMacroUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GlobalMacroUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GlobalMacroPayload>[]
+        }
+        upsert: {
+          args: Prisma.GlobalMacroUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GlobalMacroPayload>
+        }
+        aggregate: {
+          args: Prisma.GlobalMacroAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGlobalMacro>
+        }
+        groupBy: {
+          args: Prisma.GlobalMacroGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GlobalMacroGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GlobalMacroCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GlobalMacroCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1240,6 +1315,21 @@ export const ChatMessageScalarFieldEnum = {
 } as const
 
 export type ChatMessageScalarFieldEnum = (typeof ChatMessageScalarFieldEnum)[keyof typeof ChatMessageScalarFieldEnum]
+
+
+export const GlobalMacroScalarFieldEnum = {
+  id: 'id',
+  fearAndGreedIndex: 'fearAndGreedIndex',
+  sp500: 'sp500',
+  nasdaq: 'nasdaq',
+  russell: 'russell',
+  dxy: 'dxy',
+  gold: 'gold',
+  oil: 'oil',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GlobalMacroScalarFieldEnum = (typeof GlobalMacroScalarFieldEnum)[keyof typeof GlobalMacroScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1453,6 +1543,7 @@ export type GlobalOmitConfig = {
   marketData?: Prisma.MarketDataOmit
   newsSource?: Prisma.NewsSourceOmit
   chatMessage?: Prisma.ChatMessageOmit
+  globalMacro?: Prisma.GlobalMacroOmit
 }
 
 /* Types for Logging */

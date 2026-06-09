@@ -14,9 +14,10 @@
     "@nestjs/core": "^11.1.24",
     "@nestjs/microservices": "^11.1.24",
     "@prisma/adapter-pg": "^7.8.0",
+    "@smartlens/shared": "*",
     "bullmq": "^5.78.0",
     "ioredis": "^5.11.0",
     "rss-parser": "^3.13.0",
-    "@smartlens/shared": "*"
+    "yahoo-finance2": "^3.15.2"
   }
 }

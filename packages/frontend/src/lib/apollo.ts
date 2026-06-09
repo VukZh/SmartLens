@@ -20,6 +20,7 @@ const authLink = new ApolloLink((operation, forward) => {
 const errorLink = new ApolloLink((operation, forward) => {
   return new Observable((observer) => {
     let handle: any;
+    let isRefreshing = false;
     
     handle = forward(operation).subscribe({
       next: (result) => {
@@ -28,6 +29,7 @@ const errorLink = new ApolloLink((operation, forward) => {
         );
 
         if (hasAuthError) {
+          isRefreshing = true;
           const { refreshToken, user, logout, setAuth } = useAuthStore.getState();
           
           if (!refreshToken || !user) {
@@ -74,11 +76,12 @@ const errorLink = new ApolloLink((operation, forward) => {
           });
         } else {
           observer.next(result);
-          observer.complete();
         }
       },
       error: (err: Error) => observer.error(err),
-      complete: () => observer.complete(),
+      complete: () => {
+        if (!isRefreshing) observer.complete()
+      },
     });
 
     return () => {

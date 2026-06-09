@@ -3,6 +3,7 @@ import * as yf from 'yahoo-finance2';
 import { DBService } from '../db/db.service';
 
 import dotenv from 'dotenv';
+import { Cron, CronExpression } from "@nestjs/schedule";
 
 
 dotenv.config()
@@ -16,6 +17,7 @@ export class MacroService {
   constructor(private db: DBService) {
   }
 
+  @Cron(CronExpression.EVERY_2_HOURS)
   async updateMacroData() {
     this.logger.log('🚀 Starting macro data update...');
 

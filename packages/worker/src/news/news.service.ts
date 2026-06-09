@@ -2,12 +2,14 @@ import { Injectable } from "@nestjs/common";
 import { DBService } from "../db/db.service";
 import { RssService } from "./rss.service";
 import { GeminiService } from "../ai/gemini.service";
+import { Cron, CronExpression } from "@nestjs/schedule";
 
 @Injectable()
 export class NewsService {
   constructor(private db: DBService, private rss: RssService, private gemini: GeminiService) {
   }
 
+  @Cron(CronExpression.EVERY_30_MINUTES)
   async syncNews() {
     console.log('🔄 Starting news synchronization...')
     const sources = await this.db.newsSource.findMany({

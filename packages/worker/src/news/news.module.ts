@@ -5,13 +5,16 @@ import { DBService } from "../db/db.service";
 import { GeminiService } from "../ai/gemini.service";
 import { MacroService } from "./macro.service";
 import { ScheduleModule } from "@nestjs/schedule";
+import { HttpModule } from "@nestjs/axios";
+import { CryptoService } from "../crypto/crypto.service";
 
 @Module({
   imports: [
+    HttpModule,
     ScheduleModule.forRoot()
   ],
-  providers: [NewsService, RssService, DBService, GeminiService, MacroService],
-  exports: [NewsService, MacroService]
+  providers: [NewsService, RssService, DBService, GeminiService, MacroService, CryptoService],
+  exports: [NewsService, MacroService, CryptoService]
 })
 
 export class NewsModule{}

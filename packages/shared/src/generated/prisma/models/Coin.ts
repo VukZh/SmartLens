@@ -27,6 +27,12 @@ export type AggregateCoin = {
 }
 
 export type CoinAvgAggregateOutputType = {
+  currentPrice: number | null
+  priceChangePercentage24h: number | null
+  marketCap: number | null
+  high24h: number | null
+  low24h: number | null
+  volume24h: number | null
   totalSupply: number | null
   maxSupply: number | null
   circulatingSupply: number | null
@@ -36,6 +42,12 @@ export type CoinAvgAggregateOutputType = {
 }
 
 export type CoinSumAggregateOutputType = {
+  currentPrice: number | null
+  priceChangePercentage24h: number | null
+  marketCap: number | null
+  high24h: number | null
+  low24h: number | null
+  volume24h: number | null
   totalSupply: number | null
   maxSupply: number | null
   circulatingSupply: number | null
@@ -48,6 +60,12 @@ export type CoinMinAggregateOutputType = {
   id: string | null
   symbol: string | null
   name: string | null
+  currentPrice: number | null
+  priceChangePercentage24h: number | null
+  marketCap: number | null
+  high24h: number | null
+  low24h: number | null
+  volume24h: number | null
   description: string | null
   image: string | null
   createdAt: Date | null
@@ -64,6 +82,12 @@ export type CoinMaxAggregateOutputType = {
   id: string | null
   symbol: string | null
   name: string | null
+  currentPrice: number | null
+  priceChangePercentage24h: number | null
+  marketCap: number | null
+  high24h: number | null
+  low24h: number | null
+  volume24h: number | null
   description: string | null
   image: string | null
   createdAt: Date | null
@@ -80,6 +104,12 @@ export type CoinCountAggregateOutputType = {
   id: number
   symbol: number
   name: number
+  currentPrice: number
+  priceChangePercentage24h: number
+  marketCap: number
+  high24h: number
+  low24h: number
+  volume24h: number
   description: number
   image: number
   createdAt: number
@@ -95,6 +125,12 @@ export type CoinCountAggregateOutputType = {
 
 
 export type CoinAvgAggregateInputType = {
+  currentPrice?: true
+  priceChangePercentage24h?: true
+  marketCap?: true
+  high24h?: true
+  low24h?: true
+  volume24h?: true
   totalSupply?: true
   maxSupply?: true
   circulatingSupply?: true
@@ -104,6 +140,12 @@ export type CoinAvgAggregateInputType = {
 }
 
 export type CoinSumAggregateInputType = {
+  currentPrice?: true
+  priceChangePercentage24h?: true
+  marketCap?: true
+  high24h?: true
+  low24h?: true
+  volume24h?: true
   totalSupply?: true
   maxSupply?: true
   circulatingSupply?: true
@@ -116,6 +158,12 @@ export type CoinMinAggregateInputType = {
   id?: true
   symbol?: true
   name?: true
+  currentPrice?: true
+  priceChangePercentage24h?: true
+  marketCap?: true
+  high24h?: true
+  low24h?: true
+  volume24h?: true
   description?: true
   image?: true
   createdAt?: true
@@ -132,6 +180,12 @@ export type CoinMaxAggregateInputType = {
   id?: true
   symbol?: true
   name?: true
+  currentPrice?: true
+  priceChangePercentage24h?: true
+  marketCap?: true
+  high24h?: true
+  low24h?: true
+  volume24h?: true
   description?: true
   image?: true
   createdAt?: true
@@ -148,6 +202,12 @@ export type CoinCountAggregateInputType = {
   id?: true
   symbol?: true
   name?: true
+  currentPrice?: true
+  priceChangePercentage24h?: true
+  marketCap?: true
+  high24h?: true
+  low24h?: true
+  volume24h?: true
   description?: true
   image?: true
   createdAt?: true
@@ -251,6 +311,12 @@ export type CoinGroupByOutputType = {
   id: string
   symbol: string
   name: string
+  currentPrice: number | null
+  priceChangePercentage24h: number | null
+  marketCap: number | null
+  high24h: number | null
+  low24h: number | null
+  volume24h: number | null
   description: string | null
   image: string | null
   createdAt: Date
@@ -290,6 +356,12 @@ export type CoinWhereInput = {
   id?: Prisma.StringFilter<"Coin"> | string
   symbol?: Prisma.StringFilter<"Coin"> | string
   name?: Prisma.StringFilter<"Coin"> | string
+  currentPrice?: Prisma.FloatNullableFilter<"Coin"> | number | null
+  priceChangePercentage24h?: Prisma.FloatNullableFilter<"Coin"> | number | null
+  marketCap?: Prisma.FloatNullableFilter<"Coin"> | number | null
+  high24h?: Prisma.FloatNullableFilter<"Coin"> | number | null
+  low24h?: Prisma.FloatNullableFilter<"Coin"> | number | null
+  volume24h?: Prisma.FloatNullableFilter<"Coin"> | number | null
   description?: Prisma.StringNullableFilter<"Coin"> | string | null
   image?: Prisma.StringNullableFilter<"Coin"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Coin"> | Date | string
@@ -311,6 +383,12 @@ export type CoinOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   symbol?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  currentPrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  priceChangePercentage24h?: Prisma.SortOrderInput | Prisma.SortOrder
+  marketCap?: Prisma.SortOrderInput | Prisma.SortOrder
+  high24h?: Prisma.SortOrderInput | Prisma.SortOrder
+  low24h?: Prisma.SortOrderInput | Prisma.SortOrder
+  volume24h?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -335,6 +413,12 @@ export type CoinWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.CoinWhereInput[]
   NOT?: Prisma.CoinWhereInput | Prisma.CoinWhereInput[]
   name?: Prisma.StringFilter<"Coin"> | string
+  currentPrice?: Prisma.FloatNullableFilter<"Coin"> | number | null
+  priceChangePercentage24h?: Prisma.FloatNullableFilter<"Coin"> | number | null
+  marketCap?: Prisma.FloatNullableFilter<"Coin"> | number | null
+  high24h?: Prisma.FloatNullableFilter<"Coin"> | number | null
+  low24h?: Prisma.FloatNullableFilter<"Coin"> | number | null
+  volume24h?: Prisma.FloatNullableFilter<"Coin"> | number | null
   description?: Prisma.StringNullableFilter<"Coin"> | string | null
   image?: Prisma.StringNullableFilter<"Coin"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Coin"> | Date | string
@@ -356,6 +440,12 @@ export type CoinOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   symbol?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  currentPrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  priceChangePercentage24h?: Prisma.SortOrderInput | Prisma.SortOrder
+  marketCap?: Prisma.SortOrderInput | Prisma.SortOrder
+  high24h?: Prisma.SortOrderInput | Prisma.SortOrder
+  low24h?: Prisma.SortOrderInput | Prisma.SortOrder
+  volume24h?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -380,6 +470,12 @@ export type CoinScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Coin"> | string
   symbol?: Prisma.StringWithAggregatesFilter<"Coin"> | string
   name?: Prisma.StringWithAggregatesFilter<"Coin"> | string
+  currentPrice?: Prisma.FloatNullableWithAggregatesFilter<"Coin"> | number | null
+  priceChangePercentage24h?: Prisma.FloatNullableWithAggregatesFilter<"Coin"> | number | null
+  marketCap?: Prisma.FloatNullableWithAggregatesFilter<"Coin"> | number | null
+  high24h?: Prisma.FloatNullableWithAggregatesFilter<"Coin"> | number | null
+  low24h?: Prisma.FloatNullableWithAggregatesFilter<"Coin"> | number | null
+  volume24h?: Prisma.FloatNullableWithAggregatesFilter<"Coin"> | number | null
   description?: Prisma.StringNullableWithAggregatesFilter<"Coin"> | string | null
   image?: Prisma.StringNullableWithAggregatesFilter<"Coin"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Coin"> | Date | string
@@ -396,6 +492,12 @@ export type CoinCreateInput = {
   id: string
   symbol: string
   name: string
+  currentPrice?: number | null
+  priceChangePercentage24h?: number | null
+  marketCap?: number | null
+  high24h?: number | null
+  low24h?: number | null
+  volume24h?: number | null
   description?: string | null
   image?: string | null
   createdAt?: Date | string
@@ -417,6 +519,12 @@ export type CoinUncheckedCreateInput = {
   id: string
   symbol: string
   name: string
+  currentPrice?: number | null
+  priceChangePercentage24h?: number | null
+  marketCap?: number | null
+  high24h?: number | null
+  low24h?: number | null
+  volume24h?: number | null
   description?: string | null
   image?: string | null
   createdAt?: Date | string
@@ -438,6 +546,12 @@ export type CoinUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  currentPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  priceChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCap?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  high24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  low24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  volume24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -459,6 +573,12 @@ export type CoinUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  currentPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  priceChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCap?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  high24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  low24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  volume24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -480,6 +600,12 @@ export type CoinCreateManyInput = {
   id: string
   symbol: string
   name: string
+  currentPrice?: number | null
+  priceChangePercentage24h?: number | null
+  marketCap?: number | null
+  high24h?: number | null
+  low24h?: number | null
+  volume24h?: number | null
   description?: string | null
   image?: string | null
   createdAt?: Date | string
@@ -496,6 +622,12 @@ export type CoinUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  currentPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  priceChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCap?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  high24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  low24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  volume24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -512,6 +644,12 @@ export type CoinUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  currentPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  priceChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCap?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  high24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  low24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  volume24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -528,6 +666,12 @@ export type CoinCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   symbol?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  currentPrice?: Prisma.SortOrder
+  priceChangePercentage24h?: Prisma.SortOrder
+  marketCap?: Prisma.SortOrder
+  high24h?: Prisma.SortOrder
+  low24h?: Prisma.SortOrder
+  volume24h?: Prisma.SortOrder
   description?: Prisma.SortOrder
   image?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -541,6 +685,12 @@ export type CoinCountOrderByAggregateInput = {
 }
 
 export type CoinAvgOrderByAggregateInput = {
+  currentPrice?: Prisma.SortOrder
+  priceChangePercentage24h?: Prisma.SortOrder
+  marketCap?: Prisma.SortOrder
+  high24h?: Prisma.SortOrder
+  low24h?: Prisma.SortOrder
+  volume24h?: Prisma.SortOrder
   totalSupply?: Prisma.SortOrder
   maxSupply?: Prisma.SortOrder
   circulatingSupply?: Prisma.SortOrder
@@ -553,6 +703,12 @@ export type CoinMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   symbol?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  currentPrice?: Prisma.SortOrder
+  priceChangePercentage24h?: Prisma.SortOrder
+  marketCap?: Prisma.SortOrder
+  high24h?: Prisma.SortOrder
+  low24h?: Prisma.SortOrder
+  volume24h?: Prisma.SortOrder
   description?: Prisma.SortOrder
   image?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -569,6 +725,12 @@ export type CoinMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   symbol?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  currentPrice?: Prisma.SortOrder
+  priceChangePercentage24h?: Prisma.SortOrder
+  marketCap?: Prisma.SortOrder
+  high24h?: Prisma.SortOrder
+  low24h?: Prisma.SortOrder
+  volume24h?: Prisma.SortOrder
   description?: Prisma.SortOrder
   image?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -582,6 +744,12 @@ export type CoinMinOrderByAggregateInput = {
 }
 
 export type CoinSumOrderByAggregateInput = {
+  currentPrice?: Prisma.SortOrder
+  priceChangePercentage24h?: Prisma.SortOrder
+  marketCap?: Prisma.SortOrder
+  high24h?: Prisma.SortOrder
+  low24h?: Prisma.SortOrder
+  volume24h?: Prisma.SortOrder
   totalSupply?: Prisma.SortOrder
   maxSupply?: Prisma.SortOrder
   circulatingSupply?: Prisma.SortOrder
@@ -698,6 +866,12 @@ export type CoinCreateWithoutFavoritesInput = {
   id: string
   symbol: string
   name: string
+  currentPrice?: number | null
+  priceChangePercentage24h?: number | null
+  marketCap?: number | null
+  high24h?: number | null
+  low24h?: number | null
+  volume24h?: number | null
   description?: string | null
   image?: string | null
   createdAt?: Date | string
@@ -718,6 +892,12 @@ export type CoinUncheckedCreateWithoutFavoritesInput = {
   id: string
   symbol: string
   name: string
+  currentPrice?: number | null
+  priceChangePercentage24h?: number | null
+  marketCap?: number | null
+  high24h?: number | null
+  low24h?: number | null
+  volume24h?: number | null
   description?: string | null
   image?: string | null
   createdAt?: Date | string
@@ -754,6 +934,12 @@ export type CoinUpdateWithoutFavoritesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  currentPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  priceChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCap?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  high24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  low24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  volume24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -774,6 +960,12 @@ export type CoinUncheckedUpdateWithoutFavoritesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  currentPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  priceChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCap?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  high24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  low24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  volume24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -794,6 +986,12 @@ export type CoinCreateWithoutAlertsInput = {
   id: string
   symbol: string
   name: string
+  currentPrice?: number | null
+  priceChangePercentage24h?: number | null
+  marketCap?: number | null
+  high24h?: number | null
+  low24h?: number | null
+  volume24h?: number | null
   description?: string | null
   image?: string | null
   createdAt?: Date | string
@@ -814,6 +1012,12 @@ export type CoinUncheckedCreateWithoutAlertsInput = {
   id: string
   symbol: string
   name: string
+  currentPrice?: number | null
+  priceChangePercentage24h?: number | null
+  marketCap?: number | null
+  high24h?: number | null
+  low24h?: number | null
+  volume24h?: number | null
   description?: string | null
   image?: string | null
   createdAt?: Date | string
@@ -850,6 +1054,12 @@ export type CoinUpdateWithoutAlertsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  currentPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  priceChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCap?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  high24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  low24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  volume24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -870,6 +1080,12 @@ export type CoinUncheckedUpdateWithoutAlertsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  currentPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  priceChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCap?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  high24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  low24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  volume24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -890,6 +1106,12 @@ export type CoinCreateWithoutOhlcvsInput = {
   id: string
   symbol: string
   name: string
+  currentPrice?: number | null
+  priceChangePercentage24h?: number | null
+  marketCap?: number | null
+  high24h?: number | null
+  low24h?: number | null
+  volume24h?: number | null
   description?: string | null
   image?: string | null
   createdAt?: Date | string
@@ -910,6 +1132,12 @@ export type CoinUncheckedCreateWithoutOhlcvsInput = {
   id: string
   symbol: string
   name: string
+  currentPrice?: number | null
+  priceChangePercentage24h?: number | null
+  marketCap?: number | null
+  high24h?: number | null
+  low24h?: number | null
+  volume24h?: number | null
   description?: string | null
   image?: string | null
   createdAt?: Date | string
@@ -946,6 +1174,12 @@ export type CoinUpdateWithoutOhlcvsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  currentPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  priceChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCap?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  high24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  low24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  volume24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -966,6 +1200,12 @@ export type CoinUncheckedUpdateWithoutOhlcvsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  currentPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  priceChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCap?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  high24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  low24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  volume24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -986,6 +1226,12 @@ export type CoinCreateWithoutMarketDatasInput = {
   id: string
   symbol: string
   name: string
+  currentPrice?: number | null
+  priceChangePercentage24h?: number | null
+  marketCap?: number | null
+  high24h?: number | null
+  low24h?: number | null
+  volume24h?: number | null
   description?: string | null
   image?: string | null
   createdAt?: Date | string
@@ -1006,6 +1252,12 @@ export type CoinUncheckedCreateWithoutMarketDatasInput = {
   id: string
   symbol: string
   name: string
+  currentPrice?: number | null
+  priceChangePercentage24h?: number | null
+  marketCap?: number | null
+  high24h?: number | null
+  low24h?: number | null
+  volume24h?: number | null
   description?: string | null
   image?: string | null
   createdAt?: Date | string
@@ -1042,6 +1294,12 @@ export type CoinUpdateWithoutMarketDatasInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  currentPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  priceChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCap?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  high24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  low24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  volume24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1062,6 +1320,12 @@ export type CoinUncheckedUpdateWithoutMarketDatasInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  currentPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  priceChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCap?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  high24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  low24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  volume24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1082,6 +1346,12 @@ export type CoinCreateWithoutChatMessagesInput = {
   id: string
   symbol: string
   name: string
+  currentPrice?: number | null
+  priceChangePercentage24h?: number | null
+  marketCap?: number | null
+  high24h?: number | null
+  low24h?: number | null
+  volume24h?: number | null
   description?: string | null
   image?: string | null
   createdAt?: Date | string
@@ -1102,6 +1372,12 @@ export type CoinUncheckedCreateWithoutChatMessagesInput = {
   id: string
   symbol: string
   name: string
+  currentPrice?: number | null
+  priceChangePercentage24h?: number | null
+  marketCap?: number | null
+  high24h?: number | null
+  low24h?: number | null
+  volume24h?: number | null
   description?: string | null
   image?: string | null
   createdAt?: Date | string
@@ -1138,6 +1414,12 @@ export type CoinUpdateWithoutChatMessagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  currentPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  priceChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCap?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  high24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  low24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  volume24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1158,6 +1440,12 @@ export type CoinUncheckedUpdateWithoutChatMessagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  currentPrice?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  priceChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCap?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  high24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  low24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  volume24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1245,6 +1533,12 @@ export type CoinSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   id?: boolean
   symbol?: boolean
   name?: boolean
+  currentPrice?: boolean
+  priceChangePercentage24h?: boolean
+  marketCap?: boolean
+  high24h?: boolean
+  low24h?: boolean
+  volume24h?: boolean
   description?: boolean
   image?: boolean
   createdAt?: boolean
@@ -1267,6 +1561,12 @@ export type CoinSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   symbol?: boolean
   name?: boolean
+  currentPrice?: boolean
+  priceChangePercentage24h?: boolean
+  marketCap?: boolean
+  high24h?: boolean
+  low24h?: boolean
+  volume24h?: boolean
   description?: boolean
   image?: boolean
   createdAt?: boolean
@@ -1283,6 +1583,12 @@ export type CoinSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   symbol?: boolean
   name?: boolean
+  currentPrice?: boolean
+  priceChangePercentage24h?: boolean
+  marketCap?: boolean
+  high24h?: boolean
+  low24h?: boolean
+  volume24h?: boolean
   description?: boolean
   image?: boolean
   createdAt?: boolean
@@ -1299,6 +1605,12 @@ export type CoinSelectScalar = {
   id?: boolean
   symbol?: boolean
   name?: boolean
+  currentPrice?: boolean
+  priceChangePercentage24h?: boolean
+  marketCap?: boolean
+  high24h?: boolean
+  low24h?: boolean
+  volume24h?: boolean
   description?: boolean
   image?: boolean
   createdAt?: boolean
@@ -1311,7 +1623,7 @@ export type CoinSelectScalar = {
   atl?: boolean
 }
 
-export type CoinOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "symbol" | "name" | "description" | "image" | "createdAt" | "updatedAt" | "totalSupply" | "maxSupply" | "circulatingSupply" | "marketCapRank" | "ath" | "atl", ExtArgs["result"]["coin"]>
+export type CoinOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "symbol" | "name" | "currentPrice" | "priceChangePercentage24h" | "marketCap" | "high24h" | "low24h" | "volume24h" | "description" | "image" | "createdAt" | "updatedAt" | "totalSupply" | "maxSupply" | "circulatingSupply" | "marketCapRank" | "ath" | "atl", ExtArgs["result"]["coin"]>
 export type CoinInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   favorites?: boolean | Prisma.Coin$favoritesArgs<ExtArgs>
   alerts?: boolean | Prisma.Coin$alertsArgs<ExtArgs>
@@ -1336,6 +1648,12 @@ export type $CoinPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     id: string
     symbol: string
     name: string
+    currentPrice: number | null
+    priceChangePercentage24h: number | null
+    marketCap: number | null
+    high24h: number | null
+    low24h: number | null
+    volume24h: number | null
     description: string | null
     image: string | null
     createdAt: Date
@@ -1777,6 +2095,12 @@ export interface CoinFieldRefs {
   readonly id: Prisma.FieldRef<"Coin", 'String'>
   readonly symbol: Prisma.FieldRef<"Coin", 'String'>
   readonly name: Prisma.FieldRef<"Coin", 'String'>
+  readonly currentPrice: Prisma.FieldRef<"Coin", 'Float'>
+  readonly priceChangePercentage24h: Prisma.FieldRef<"Coin", 'Float'>
+  readonly marketCap: Prisma.FieldRef<"Coin", 'Float'>
+  readonly high24h: Prisma.FieldRef<"Coin", 'Float'>
+  readonly low24h: Prisma.FieldRef<"Coin", 'Float'>
+  readonly volume24h: Prisma.FieldRef<"Coin", 'Float'>
   readonly description: Prisma.FieldRef<"Coin", 'String'>
   readonly image: Prisma.FieldRef<"Coin", 'String'>
   readonly createdAt: Prisma.FieldRef<"Coin", 'DateTime'>

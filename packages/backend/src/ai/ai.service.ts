@@ -60,16 +60,7 @@ export class AiService {
     const relevantNews = (await this.news.getSemanticContext(
       userQuery,
     )) as any[];
-    const existsCoins = await this.db.coin.findMany({
-      include: {
-        marketDatas: {
-          orderBy: {
-            timestamp: 'desc',
-          },
-          take: 1,
-        },
-      },
-    });
+    const existsCoins = await this.db.coin.findMany();
 
     const cleanQuery = userQuery.toLowerCase().replace(/[.,!?]/g, '');
 
@@ -102,10 +93,9 @@ export class AiService {
       .join('\n');
     const marketContext = mentionedCoins
       .map((coin) => {
-        const md = coin.marketDatas[0];
-        const vol = calculateVolatility(md?.high24h, md?.low24h, md?.price);
-        const liq = calculateLiquidity(md?.volume24h, md?.marketCap);
-        return `${coin.name} (${coin.symbol}): Price $${md?.price}, 24h Change: ${md?.priceChangePercentage24h}%, Volatility: ${vol.toFixed(1)}%, Liquidity Index: ${liq.toFixed(4)}`;
+        const vol = calculateVolatility(coin?.high24h, coin?.low24h, coin?.currentPrice);
+        const liq = calculateLiquidity(coin?.volume24h, coin?.marketCap);
+        return `${coin.name} (${coin.symbol}): Price $${coin?.currentPrice}, 24h Change: ${coin?.priceChangePercentage24h}%, Volatility: ${vol.toFixed(1)}%, Liquidity Index: ${liq.toFixed(4)}`;
       })
       .join('\n');
     const macro = await this.db.globalMacro.findUnique({

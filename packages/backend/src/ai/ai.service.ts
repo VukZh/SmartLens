@@ -62,9 +62,7 @@ export class AiService {
     )) as any[];
     const existsCoins = await this.db.coin.findMany();
 
-    const cleanQuery = userQuery.toLowerCase().replace(/[.,!?]/g, '');
-
-    const queryWords = cleanQuery.toLowerCase().split(/\s+/);
+    const cleanQuery = userQuery.toLowerCase();
 
     const benchmarkSymbols = ['btc', 'eth'];
 
@@ -72,20 +70,21 @@ export class AiService {
       const symbol = coin.symbol.toLowerCase();
       const name = coin.name.toLowerCase();
 
-      const isMentioned =
-        queryWords.includes(symbol) || queryWords.includes(name);
+      const symbolRegex = new RegExp(`\\b${symbol}\\b`, 'i');
+      const nameRegex = new RegExp(`\\b${name}\\b`, 'i');
+
+      const isMentioned = symbolRegex.test(cleanQuery) || nameRegex.test(cleanQuery);
       const isBenchmark = benchmarkSymbols.includes(symbol);
 
       return isMentioned || isBenchmark;
     });
 
     mentionedCoins.sort((a, b) => {
-      if (
-        benchmarkSymbols.indexOf(a.symbol.toLowerCase()) >
-        benchmarkSymbols.indexOf(b.symbol.toLowerCase())
-      )
-        return 1;
-      return -1;
+      const calcWeight = (coin: any) => {
+        const index = benchmarkSymbols.indexOf(coin.symbol.toLowerCase());
+        return index !== -1 ? index : 999;
+      };
+      return calcWeight(a) - calcWeight(b);
     });
 
     const newsContext = relevantNews

@@ -70,6 +70,13 @@ export class AuthService {
   }
 
   async refreshTokens(userId: string, refreshToken: string) {
+
+    try {
+      await this.jwtService.verifyAsync(refreshToken);
+    } catch (error) {
+      throw new UnauthorizedException('Refresh token is expired');
+    }
+
     const user = await this.db.user.findUnique({
       where: { id: userId },
     });
@@ -82,13 +89,21 @@ export class AuthService {
       throw new UnauthorizedException('Access denied');
     const tokens = await this.getTokens(user.id, user.email);
     await this.updateRefreshTokenHash(user.id, tokens.refreshToken);
-    return {...tokens, user};
+    return tokens;
   }
 
   async validateUser(userId: string) {
-    return await this.db.user.findUnique({
+    // return await this.db.user.findUnique({
+    //   where: { id: userId },
+    // });
+    const user = await this.db.user.findUnique({
       where: { id: userId },
     });
+    if (!user) return null;
+    return {
+      id: user.id,
+      email: user.email,
+    }
   }
 
   async logout(userId: string) {

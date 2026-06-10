@@ -17,6 +17,8 @@ const authLink = new ApolloLink((operation, forward) => {
   return forward(operation);
 });
 
+let pendingRefreshPromise: Promise<any> | null = null;
+
 const errorLink = new ApolloLink((operation, forward) => {
   return new Observable((observer) => {
     let handle: any;
@@ -39,14 +41,23 @@ const errorLink = new ApolloLink((operation, forward) => {
             return;
           }
 
-          apolloClient.mutate({
-            mutation: REFRESH_TOKEN,
-            variables: {
-              refreshToken,
-              userId: user.id,
-            },
-          })
-          .then(({ data }: {data: any}) => {
+          if (!pendingRefreshPromise) {
+            pendingRefreshPromise = apolloClient.mutate({
+              mutation: REFRESH_TOKEN,
+              variables: {
+                refreshToken,
+                userId: user.id,
+              },
+            }).then((res: any) => {
+              pendingRefreshPromise = null;
+              return res;
+            }).catch((err: Error) => {
+              pendingRefreshPromise = null;
+              throw err;
+            });
+          }
+
+          pendingRefreshPromise!.then(({ data }: {data: any}) => {
             if (data?.refreshTokens) {
               const {
                 accessToken: newAccessToken,

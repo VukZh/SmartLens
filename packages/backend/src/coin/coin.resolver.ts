@@ -101,28 +101,28 @@ export class CoinResolver {
 
   @Query(() => [Coin])
   async getCoins() {
-    const coins = await this.db.coin.findMany({
-      include: {
-        marketDatas: {
-          orderBy: {
-            timestamp: 'desc',
-          },
-          take: 1,
-        },
-      },
+    const coins = await this.db.coin.findMany({orderBy: {
+        marketCapRank: 'asc',
+      }
     });
     return coins
       .map((coin) => {
         return {
           ...coin,
-          latestMarketData: coin.marketDatas[0] || null,
+          latestMarketData: {
+            price: coin.currentPrice,
+            marketCap: coin.marketCap,
+            volume24h: coin.volume24h,
+            priceChangePercentage24h: coin.priceChangePercentage24h,
+            priceChangePercentage1h: coin.priceChangePercentage1h,
+            priceChangePercentage7d: coin.priceChangePercentage7d,
+            fdv: coin.fdv,
+            marketCapRank: coin.marketCapRank,
+            high24h: coin.high24h,
+            low24h: coin.low24h,
+          },
         };
       })
-      .sort(
-        (a, b) =>
-          (a.latestMarketData?.marketCapRank || 999999999999) -
-          (b.latestMarketData?.marketCapRank || 999999999999),
-      );
   }
 
   @ResolveField(() => Float, { nullable: true })

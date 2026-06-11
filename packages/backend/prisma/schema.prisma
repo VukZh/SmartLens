@@ -31,6 +31,9 @@ model Coin {
   name                     String
   currentPrice             Float?
   priceChangePercentage24h Float?
+  priceChangePercentage7d  Float?
+  priceChangePercentage1h  Float?
+  fdv                      Float?
   marketCap                Float?
   high24h                  Float?
   low24h                   Float?

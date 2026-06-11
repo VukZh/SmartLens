@@ -66,9 +66,11 @@ export class AiService {
 
     const benchmarkSymbols = ['btc', 'eth'];
 
+    const escapeRegex = (string: string) => string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
     const mentionedCoins = existsCoins.filter((coin) => {
-      const symbol = coin.symbol.toLowerCase();
-      const name = coin.name.toLowerCase();
+      const symbol = escapeRegex(coin.symbol.toLowerCase());
+      const name = escapeRegex(coin.name.toLowerCase());
 
       const symbolRegex = new RegExp(`\\b${symbol}\\b`, 'i');
       const nameRegex = new RegExp(`\\b${name}\\b`, 'i');

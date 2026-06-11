@@ -38,6 +38,7 @@ export interface Coin {
   circulatingSupplyPercentage?: Maybe<Scalars['Float']['output']>;
   id: Scalars['ID']['output'];
   image?: Maybe<Scalars['String']['output']>;
+  isFavorite?: Maybe<Scalars['Boolean']['output']>;
   latestMarketData?: Maybe<MarketData>;
   marketCapRank?: Maybe<Scalars['Float']['output']>;
   maxSupply?: Maybe<Scalars['Float']['output']>;
@@ -71,6 +72,7 @@ export interface Mutation {
   logout: Scalars['Boolean']['output'];
   refreshTokens: AuthResponse;
   register: AuthResponse;
+  toggleFavorite: Scalars['Boolean']['output'];
   toggleNewsSource: NewsSource;
 }
 
@@ -99,6 +101,11 @@ export interface MutationRefreshTokensArgs {
 
 export interface MutationRegisterArgs {
   input: AuthInput;
+}
+
+
+export interface MutationToggleFavoriteArgs {
+  coinId: Scalars['String']['input'];
 }
 
 
@@ -162,7 +169,7 @@ export interface DeleteNewsSourceMutation { deleteNewsSource: boolean }
 export type GetCoinsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export interface GetCoinsQuery { getCoins: Array<{ id: string, name: string, symbol: string, image: string | null, circulatingSupplyPercentage: number | null, latestMarketData: { price: number | null, priceChangePercentage24h: number | null, priceChangePercentage1h: number | null, priceChangePercentage7d: number | null, marketCap: number | null, volume24h: number | null, fdv: number | null, liquidityIndex: number | null, marketCapRank: number | null, high24h: number | null, low24h: number | null } | null }> }
+export interface GetCoinsQuery { getCoins: Array<{ id: string, name: string, symbol: string, image: string | null, circulatingSupplyPercentage: number | null, isFavorite: boolean | null, latestMarketData: { price: number | null, priceChangePercentage24h: number | null, priceChangePercentage1h: number | null, priceChangePercentage7d: number | null, marketCap: number | null, volume24h: number | null, fdv: number | null, liquidityIndex: number | null, marketCapRank: number | null, high24h: number | null, low24h: number | null } | null }> }
 
 export type GetNewsSourcesQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -190,6 +197,13 @@ export type RegisterMutationVariables = Exact<{
 
 
 export interface RegisterMutation { register: { accessToken: string, refreshToken: string, user: { id: string, email: string } } }
+
+export type ToggleFavoriteMutationVariables = Exact<{
+  coinId: string;
+}>;
+
+
+export interface ToggleFavoriteMutation { toggleFavorite: boolean }
 
 export type ToggleNewsSourceMutationVariables = Exact<{
   id: string | number;
@@ -314,6 +328,7 @@ export const GetCoinsDocument = gql`
     symbol
     image
     circulatingSupplyPercentage
+    isFavorite
     latestMarketData {
       price
       priceChangePercentage24h
@@ -525,6 +540,37 @@ export function useRegisterMutation(baseOptions?: ApolloReactHooks.MutationHookO
 export type RegisterMutationHookResult = ReturnType<typeof useRegisterMutation>;
 export type RegisterMutationResult = ApolloReactCommon.MutationResult<RegisterMutation>;
 export type RegisterMutationOptions = ApolloReactCommon.BaseMutationOptions<RegisterMutation, RegisterMutationVariables>;
+export const ToggleFavoriteDocument = gql`
+    mutation ToggleFavorite($coinId: String!) {
+  toggleFavorite(coinId: $coinId)
+}
+    `;
+export type ToggleFavoriteMutationFn = ApolloReactCommon.MutationFunction<ToggleFavoriteMutation, ToggleFavoriteMutationVariables>;
+
+/**
+ * __useToggleFavoriteMutation__
+ *
+ * To run a mutation, you first call `useToggleFavoriteMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useToggleFavoriteMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [toggleFavoriteMutation, { data, loading, error }] = useToggleFavoriteMutation({
+ *   variables: {
+ *      coinId: // value for 'coinId'
+ *   },
+ * });
+ */
+export function useToggleFavoriteMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<ToggleFavoriteMutation, ToggleFavoriteMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return ApolloReactHooks.useMutation<ToggleFavoriteMutation, ToggleFavoriteMutationVariables>(ToggleFavoriteDocument, options);
+      }
+export type ToggleFavoriteMutationHookResult = ReturnType<typeof useToggleFavoriteMutation>;
+export type ToggleFavoriteMutationResult = ApolloReactCommon.MutationResult<ToggleFavoriteMutation>;
+export type ToggleFavoriteMutationOptions = ApolloReactCommon.BaseMutationOptions<ToggleFavoriteMutation, ToggleFavoriteMutationVariables>;
 export const ToggleNewsSourceDocument = gql`
     mutation ToggleNewsSource($id: ID!) {
   toggleNewsSource(id: $id) {

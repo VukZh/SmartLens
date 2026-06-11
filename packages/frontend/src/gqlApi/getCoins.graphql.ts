@@ -8,6 +8,7 @@ export const GET_COINS = gql`
             symbol
             image
             circulatingSupplyPercentage
+            isFavorite
             latestMarketData {
                 price
                 priceChangePercentage24h

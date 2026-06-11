@@ -10,6 +10,9 @@ import {
   Parent
 } from '@nestjs/graphql';
 import { DBService } from '../db/db.service';
+import { CurrentUser } from "../auth/current-user.decorator";
+import { UseGuards } from "@nestjs/common";
+import { GqlAuthOptionalGuard } from "../auth/gql-auth-optional.guard";
 
 @ObjectType()
 class Coin {
@@ -48,6 +51,9 @@ class Coin {
 
   @Field(() => MarketData, { nullable: true })
   latestMarketData?: any;
+
+  @Field(() => Boolean, { nullable: true })
+  isFavorite?: boolean;
 }
 
 @ObjectType()
@@ -100,15 +106,27 @@ export class CoinResolver {
   constructor(private db: DBService) {}
 
   @Query(() => [Coin])
-  async getCoins() {
+  @UseGuards(GqlAuthOptionalGuard)
+  async getCoins(@CurrentUser() user: any) {
     const coins = await this.db.coin.findMany({orderBy: {
         marketCapRank: 'asc',
       }
     });
+    let favoriteIds: Set<string> = new Set()
+    if (user) {
+      const favorites = await this.db.favorite.findMany({
+        where: {
+          userId: user.id,
+        },
+        select: { coinId: true },
+      });
+      favoriteIds = new Set(favorites.map((fav) => fav.coinId));
+    }
     return coins
       .map((coin) => {
         return {
           ...coin,
+          isFavorite: favoriteIds.has(coin.id),
           latestMarketData: {
             price: coin.currentPrice,
             marketCap: coin.marketCap,
@@ -132,6 +150,23 @@ export class CoinResolver {
     return (coin.circulatingSupply / total) * 100;
   }
 
+  // @ResolveField(() => Boolean, { nullable: true })
+  // async isFavorite(@Parent() coin: any, @CurrentUser() user: any) {
+  //        console.log('--- isFavorite Debug ---');
+  //        console.log('User from decorator:', user?.id || 'UNDEFINED');
+  //        console.log('Coin ID from parent:', coin?.id);
+  //   if (!user) return false;
+  //   const fav = await this.db.favorite.findUnique({
+  //     where: {
+  //       userId_coinId: {
+  //         userId: user.id,
+  //         coinId: coin.id,
+  //       },
+  //     },
+  //   });
+  //   console.log('Found in DB:', !!fav);
+  //   return !!fav
+  // }
 }
 
 @Resolver(() => MarketData)

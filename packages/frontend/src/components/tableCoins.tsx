@@ -1,4 +1,4 @@
-import { useGetCoinsQuery } from "../generated/graphql.ts";
+import { useGetCoinsQuery, useToggleFavoriteMutation } from "../generated/graphql.ts";
 import {
   Table, Container, Image, Text, Loader, Center,
   Button, Group, AppShell, Title, Tooltip, Badge, Progress,
@@ -15,7 +15,7 @@ import {
 import { useState } from "react";
 import { AiAnalyst } from "./AIAnalyst.tsx";
 import { useLocalStorage } from "@mantine/hooks";
-import { IconSettings } from "@tabler/icons-react";
+import { IconSettings, IconStar, IconStarFilled } from "@tabler/icons-react";
 import { SourceModal } from "./SourceModal.tsx";
 
 const tooltipMarketHealthTranslations = {
@@ -42,6 +42,21 @@ export function TableCoins() {
   const [selectedCoin, setSelectedCoin] = useState<string|null>(null)
   const [selectedCoinId, setSelectedCoinId] = useState<string|null>(null)
 
+  const [handleToggleFavorite] = useToggleFavoriteMutation({
+    update(cache, {data}, {variables}) {
+      if (!variables?.coinId) return;
+      cache.modify({
+        id: cache.identify({__typename: 'Coin', id: variables.coinId}),
+        fields: {
+          isFavorite() {
+            return data?.toggleFavorite
+          }
+        }
+      });
+    }
+  })
+
+  const [showFavorite, setShowFavorite] = useState<boolean>(false);
 
   const [lang, setLang] = useLocalStorage<'en'|'ru'>({key: 'smartlens-lang', defaultValue: 'en'})
   const [sourcesOpened, setSourcesOpened] = useState(false);
@@ -49,7 +64,11 @@ export function TableCoins() {
   if (loading) return <Center h="100vh"><Loader size="xl"/></Center>;
   if (error) return <Center h="100vh"><Text c="red">Error: {error.message}</Text></Center>;
 
-  const rows = data?.getCoins.map((coin) => {
+  const filteredCoins = data?.getCoins.filter((coin) => {
+    return (!(showFavorite && !coin.isFavorite))
+  });
+
+  const rows = (filteredCoins ?? []).map((coin) => {
     const marketData = coin.latestMarketData;
     const liq = marketData?.liquidityIndex || 0;
     const liqScore = getLiquidityScore(liq);
@@ -61,14 +80,22 @@ export function TableCoins() {
       <Table.Tr key={coin.id}>
         <Table.Td>
           <Group gap="sm">
+            <ActionIcon variant='subtle' color={coin.isFavorite ? 'yellow' : 'gray'}
+                        onClick={() => handleToggleFavorite({
+                          variables: {coinId: coin.id}
+                        })}>{
+              coin.isFavorite ? <IconStarFilled size={18}/> : <IconStar size={18}/>
+            }</ActionIcon>
             <Image src={coin.image || ''} w={24} h={24} fallbackSrc="https://placehold.co/24"/>
             <Text size="sm" fw={500}>{coin.name}</Text>
             <Text size="xs" c="dimmed">({coin.symbol.toUpperCase()})</Text>
-            <Button variant='subtle' size='compact-xs' c='blue' leftSection='✨'
-                    onClick={() => {
-                      setSelectedCoin(coin.name);
-                      setSelectedCoinId(coin.id);
-                    }}>Analyse</Button>
+            <Tooltip label="AI Analyse" position="right" openDelay={300} color="green">
+              <ActionIcon variant='light' color='teal' onClick={() => {
+                setSelectedCoin(coin.name);
+                setSelectedCoinId(coin.id);
+              }}>✨</ActionIcon>
+            </Tooltip>
+
           </Group>
         </Table.Td>
         <Table.Td>
@@ -156,6 +183,14 @@ export function TableCoins() {
           <Group justify="space-between">
             <Title order={3}>SmartLens</Title>
             <Group gap="md">
+              <Button variant={showFavorite ? "filled" : "light"} color="yellow" size="xs"
+                      onClick={() => setShowFavorite(!showFavorite)}
+                      leftSection={showFavorite ? <IconStarFilled size={12}/> : <IconStar size={12}/>}
+              >
+                {showFavorite ? 'Show All' : 'Show Favorites'}
+              </Button>
+            </Group>
+            <Group gap="md">
               <SegmentedControl
                 size="xs"
                 value={lang}
@@ -201,7 +236,7 @@ export function TableCoins() {
           </Table>
         </Container>
       </AppShell.Main>
-      <SourceModal opened={sourcesOpened} onClose={() => setSourcesOpened(false)} />
+      <SourceModal opened={sourcesOpened} onClose={() => setSourcesOpened(false)}/>
       <AiAnalyst coinName={selectedCoin} lang={lang} onClose={() => {
         setSelectedCoin(null);
         setSelectedCoinId(null);

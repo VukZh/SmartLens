@@ -9,6 +9,7 @@ import { CoinResolver, MarketDataResolver } from './coin/coin.resolver';
 import { CryptoModule } from './crypto/crypto.module';
 import { AuthModule } from './auth/auth.module';
 import { AiModule } from './ai/ai.module';
+import { FavoriteResolver } from "./coin/favorite.resolver";
 
 @Module({
   imports: [
@@ -27,6 +28,6 @@ import { AiModule } from './ai/ai.module';
     }),
   ],
   controllers: [AppController],
-  providers: [AppService, CoinResolver, MarketDataResolver],
+  providers: [AppService, CoinResolver, MarketDataResolver, FavoriteResolver],
 })
 export class AppModule {}

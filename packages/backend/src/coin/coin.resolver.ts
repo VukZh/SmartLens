@@ -149,24 +149,6 @@ export class CoinResolver {
     if (!total || !coin.circulatingSupply) return 0;
     return (coin.circulatingSupply / total) * 100;
   }
-
-  // @ResolveField(() => Boolean, { nullable: true })
-  // async isFavorite(@Parent() coin: any, @CurrentUser() user: any) {
-  //        console.log('--- isFavorite Debug ---');
-  //        console.log('User from decorator:', user?.id || 'UNDEFINED');
-  //        console.log('Coin ID from parent:', coin?.id);
-  //   if (!user) return false;
-  //   const fav = await this.db.favorite.findUnique({
-  //     where: {
-  //       userId_coinId: {
-  //         userId: user.id,
-  //         coinId: coin.id,
-  //       },
-  //     },
-  //   });
-  //   console.log('Found in DB:', !!fav);
-  //   return !!fav
-  // }
 }
 
 @Resolver(() => MarketData)

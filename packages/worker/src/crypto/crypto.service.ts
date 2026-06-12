@@ -42,8 +42,6 @@ export class CryptoService implements OnModuleInit {
       );
       this.logger.log("Top coins data received from CoinGecko API", data.length);
 
-      console.log(data[0]);
-
       for (const coinData of data) {
         await this.db.coin.upsert({
           where: {id: coinData.id},

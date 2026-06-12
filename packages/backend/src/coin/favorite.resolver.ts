@@ -22,12 +22,10 @@ export class FavoriteResolver {
     });
 
     if (existingFavorite) {
-      await this.db.favorite.delete({
+      await this.db.favorite.deleteMany({
         where: {
-          userId_coinId: {
-            userId: user.id,
-            coinId: coinId,
-          },
+          userId: user.id,
+          coinId: coinId,
         },
       });
       return false;

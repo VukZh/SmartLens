@@ -1,22 +1,17 @@
 import { useGetCoinsQuery, useToggleFavoriteMutation } from "../generated/graphql.ts";
 import {
-  Table, Container, Image, Text, Loader, Center,
-  Button, Group, AppShell, Title, Tooltip, Badge, Progress,
-  Stack, SegmentedControl, ActionIcon
+  Table, Container, Text, Loader, Center,
+  Button, Group, AppShell, Title,
+  SegmentedControl, ActionIcon
 } from "@mantine/core";
 import { useAuthStore } from "../store/authStore.ts";
-import {
-  ColorText,
-  formatNumber,
-  getLiquidityScore, getScoreColor,
-
-  getVolatility, getVolatilityScore, getVolColor
-} from "../lib/utils.tsx";
-import { useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { AiAnalyst } from "./AIAnalyst.tsx";
 import { useLocalStorage } from "@mantine/hooks";
 import { IconSettings, IconStar, IconStarFilled } from "@tabler/icons-react";
 import { SourceModal } from "./SourceModal.tsx";
+import { CoinRow } from "./CoinsRow.tsx";
+
 
 const tooltipMarketHealthTranslations = {
   en: {
@@ -43,6 +38,9 @@ export function TableCoins() {
   const [selectedCoinId, setSelectedCoinId] = useState<string|null>(null)
 
   const [handleToggleFavorite] = useToggleFavoriteMutation({
+    optimisticResponse: (vars) => ({
+      toggleFavorite: !filteredCoins?.find(coin => coin.id === vars.coinId)?.isFavorite
+    }),
     update(cache, {data}, {variables}) {
       if (!variables?.coinId) return;
       cache.modify({
@@ -61,6 +59,15 @@ export function TableCoins() {
   const [lang, setLang] = useLocalStorage<'en'|'ru'>({key: 'smartlens-lang', defaultValue: 'en'})
   const [sourcesOpened, setSourcesOpened] = useState(false);
 
+  const handleAnalyse = useCallback((name: string, id: string) => {
+    setSelectedCoin(name);
+    setSelectedCoinId(id);
+  }, []);
+
+  const t = useMemo(() => {
+    return lang === 'en' ? tooltipMarketHealthTranslations.en : tooltipMarketHealthTranslations.ru;
+  }, [lang])
+
   if (loading) return <Center h="100vh"><Loader size="xl"/></Center>;
   if (error) return <Center h="100vh"><Text c="red">Error: {error.message}</Text></Center>;
 
@@ -69,111 +76,13 @@ export function TableCoins() {
   });
 
   const rows = (filteredCoins ?? []).map((coin) => {
-    const marketData = coin.latestMarketData;
-    const liq = marketData?.liquidityIndex || 0;
-    const liqScore = getLiquidityScore(liq);
-    const volValue = getVolatility(marketData?.high24h || 0, marketData?.low24h || 0, marketData?.price || 0);
-    const volScore = getVolatilityScore(volValue)
-    const t = lang === 'en' ? tooltipMarketHealthTranslations.en : tooltipMarketHealthTranslations.ru;
-
-    return (
-      <Table.Tr key={coin.id}>
-        <Table.Td>
-          <Group gap="sm">
-            <ActionIcon variant='subtle' color={coin.isFavorite ? 'yellow' : 'gray'}
-                        onClick={() => handleToggleFavorite({
-                          variables: {coinId: coin.id}
-                        })}>{
-              coin.isFavorite ? <IconStarFilled size={18}/> : <IconStar size={18}/>
-            }</ActionIcon>
-            <Image src={coin.image || ''} w={24} h={24} fallbackSrc="https://placehold.co/24"/>
-            <Text size="sm" fw={500}>{coin.name}</Text>
-            <Text size="xs" c="dimmed">({coin.symbol.toUpperCase()})</Text>
-            <Tooltip label="AI Analyse" position="right" openDelay={300} color="green">
-              <ActionIcon variant='light' color='teal' onClick={() => {
-                setSelectedCoin(coin.name);
-                setSelectedCoinId(coin.id);
-              }}>✨</ActionIcon>
-            </Tooltip>
-
-          </Group>
-        </Table.Td>
-        <Table.Td>
-          <Text fw={700}>
-            ${marketData?.price?.toLocaleString() || '0.00'}
-          </Text>
-        </Table.Td>
-        <Table.Td>
-          <ColorText num={marketData?.priceChangePercentage1h}/>
-        </Table.Td>
-        <Table.Td>
-          <ColorText num={marketData?.priceChangePercentage24h}/>
-        </Table.Td>
-        <Table.Td>
-          <ColorText num={marketData?.priceChangePercentage7d}/>
-        </Table.Td>
-        <Table.Td>
-          <Tooltip label={`Exact: $${marketData?.marketCap?.toLocaleString() || '0.00'}`}>
-            <Text size='sm'>
-              {formatNumber(marketData?.marketCap)}
-            </Text>
-          </Tooltip>
-          <Text size='xs' c='dimmed'>FDV: {formatNumber(marketData?.fdv)}</Text>
-        </Table.Td>
-        <Table.Td>
-          <Text size='sm' fw={700}>{(marketData?.liquidityIndex || 0).toFixed(4)}</Text>
-          <Text size='xs' c='dimmed'>Vol: {formatNumber(marketData?.volume24h)}</Text>
-        </Table.Td>
-        <Table.Td>
-          <Badge variant="light" color={coin?.circulatingSupplyPercentage === 100 ? "gray" : "blue"}>
-            {coin?.circulatingSupplyPercentage?.toFixed(1) || '0.0'}
-          </Badge>
-        </Table.Td>
-        <Table.Td style={{minWidth: '150px'}}>
-          <Tooltip
-            multiline
-            w={220}
-            withArrow
-            label={
-              <Stack gap={6} p={4}>
-                <Text size="xs" fw={700} c="blue">{t.title}</Text>
-
-                <div>
-                  <Text size="xs" fw={700}>{t.liqTitle}</Text>
-                  <Text size="xs" c="dimmed">{t.liqDesc}
-                  </Text>
-                </div>
-
-                <div>
-                  <Text size="xs" fw={700}>{t.volTitle}</Text>
-                  <Text size="xs" c="dimmed">
-                    {t.volDesc(volValue.toFixed(1))}
-                  </Text>
-                </div>
-              </Stack>
-            }
-          >
-            <Stack gap={4}>
-              <div>
-                <Group justify="space-between" mb={2}>
-                  <Text size="10px" fw={700} c="dimmed">LIQUIDITY</Text>
-                  <Text size="10px" fw={700}>{liqScore.toFixed(0)}%</Text>
-                </Group>
-                <Progress value={liqScore} color={getScoreColor(liqScore)} size="sm" radius="xl"/>
-              </div>
-
-              <div>
-                <Progress value={volScore} color={getVolColor(volScore)} size="sm" radius="xl"/>
-                <Group justify="space-between" mt={2}>
-                  <Text size="10px" fw={700} c="dimmed">VOLATILITY</Text>
-                  <Text size="10px" fw={700}>{volValue.toFixed(1)}%</Text>
-                </Group>
-              </div>
-            </Stack>
-          </Tooltip>
-        </Table.Td>
-      </Table.Tr>
-    )
+    return <CoinRow
+      key={coin.id}
+      coin={coin}
+      onAnalyse={handleAnalyse}
+      onToggle={handleToggleFavorite}
+      t={t}
+    />
   });
 
   return (

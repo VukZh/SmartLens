@@ -92,11 +92,25 @@ export class AiService {
     const newsContext = relevantNews
       .map((news) => `[${news.source}]: ${news.title}. ${news.content}`)
       .join('\n');
+
+
+    const favoriteCoins = await this.db.favorite.findMany({
+      where: {
+        userId,
+      },
+      select: {
+        coinId: true,
+      },
+    });
+
+    const favoriteCoinIds = new Set(favoriteCoins.map((fav) => fav.coinId));
+
     const marketContext = mentionedCoins
       .map((coin) => {
         const vol = calculateVolatility(coin?.high24h, coin?.low24h, coin?.currentPrice);
         const liq = calculateLiquidity(coin?.volume24h, coin?.marketCap);
-        return `${coin.name} (${coin.symbol}): Price $${coin?.currentPrice}, 24h Change: ${coin?.priceChangePercentage24h}%, Volatility: ${vol.toFixed(1)}%, Liquidity Index: ${liq.toFixed(4)}`;
+        const isFav = favoriteCoinIds.has(coin.id) ? "[WATCHLIST]" : "";
+        return `${isFav} ${coin.name} (${coin.symbol}): Price $${coin?.currentPrice}, 24h Change: ${coin?.priceChangePercentage24h}%, Volatility: ${vol.toFixed(1)}%, Liquidity Index: ${liq.toFixed(4)}`;
       })
       .join('\n');
     const macro = await this.db.globalMacro.findUnique({

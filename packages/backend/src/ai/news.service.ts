@@ -17,6 +17,8 @@ export class NewsService {
       `
           SELECT title, content, source, "publishedAt"
           FROM "News"
+          WHERE (embeddings <=> ${vectorStr}::vector) < 0.5
+              AND "publishedAt" > NOW() - INTERVAL '7 days'
           ORDER BY embeddings <=> ${vectorStr}::vector ASC
           LIMIT ${limit}
     `;

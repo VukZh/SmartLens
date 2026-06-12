@@ -211,6 +211,7 @@ export class AiService {
           3. If a coin the user asks about is NOT in the data, explicitly say "I don't have current data for [Coin]".
           4. Your goal is to explain WHY the provided numbers are what they are, using the provided news and macro context.
           5. Your internal knowledge ends in ${year - 1}. The world has changed. Trust the ${year} data provided above.
+          6. Coins marked with [WATCHLIST] are specifically chosen by the user as their favorites. Provide extra depth and attention to these assets.
         `;
   }
 }

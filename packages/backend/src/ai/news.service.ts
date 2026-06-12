@@ -13,6 +13,15 @@ export class NewsService {
     const queryVector = await this.gemini.generateEmbedding(query);
     if (queryVector.length === 0) return [];
     const vectorStr = `[${queryVector.join(',')}]`;
+
+     const results = await this.db.$queryRaw<any[]>`
+      SELECT title, embeddings <=> ${vectorStr}::vector as distance
+      FROM "News"
+      WHERE "publishedAt" > NOW() - INTERVAL '7 days'
+      ORDER BY distance ASC LIMIT 4
+    `;
+     console.log('RAG Distances:', results.map(r => `${r.title.substring(0,20)}...: ${r.distance}`));
+
     return await this.db.$queryRaw<any[]>
       `
           SELECT title, content, source, "publishedAt"

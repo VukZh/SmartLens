@@ -118,4 +118,17 @@ export class CryptoService implements OnModuleInit {
     }
   }
 
+  @Cron(CronExpression.EVERY_DAY_AT_MIDNIGHT)
+  async cleanupOldData() {
+    this.logger.log("Cleaning up market data older than 7 days...");
+    const deleted = await this.db.marketData.deleteMany({
+      where: {
+        timestamp: {
+          lt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
+        }
+      }
+    });
+    this.logger.log(`Deleted ${deleted.count} old market data records.`);
+  }
+
 }

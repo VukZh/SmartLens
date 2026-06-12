@@ -37,6 +37,14 @@ export function TableCoins() {
   const [selectedCoin, setSelectedCoin] = useState<string|null>(null)
   const [selectedCoinId, setSelectedCoinId] = useState<string|null>(null)
 
+  const [showFavorite, setShowFavorite] = useState<boolean>(false);
+
+  const filteredCoins = useMemo(() => {
+    return data?.getCoins.filter((coin) => {
+      return (!(showFavorite && !coin.isFavorite))
+    })
+  }, [data?.getCoins, showFavorite])
+
   const [handleToggleFavorite] = useToggleFavoriteMutation({
     optimisticResponse: (vars) => ({
       toggleFavorite: !filteredCoins?.find(coin => coin.id === vars.coinId)?.isFavorite
@@ -54,8 +62,6 @@ export function TableCoins() {
     }
   })
 
-  const [showFavorite, setShowFavorite] = useState<boolean>(false);
-
   const [lang, setLang] = useLocalStorage<'en'|'ru'>({key: 'smartlens-lang', defaultValue: 'en'})
   const [sourcesOpened, setSourcesOpened] = useState(false);
 
@@ -70,10 +76,6 @@ export function TableCoins() {
 
   if (loading) return <Center h="100vh"><Loader size="xl"/></Center>;
   if (error) return <Center h="100vh"><Text c="red">Error: {error.message}</Text></Center>;
-
-  const filteredCoins = data?.getCoins.filter((coin) => {
-    return (!(showFavorite && !coin.isFavorite))
-  });
 
   const rows = (filteredCoins ?? []).map((coin) => {
     return <CoinRow

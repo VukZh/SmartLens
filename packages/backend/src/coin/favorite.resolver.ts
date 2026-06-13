@@ -1,13 +1,14 @@
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { DBService } from "../db/db.service";
-import { UseGuards } from "@nestjs/common";
+import { Inject, UseGuards } from "@nestjs/common";
 import { GqlAuthGuard } from "../auth/gql-auth.guard";
 import { CurrentUser } from "../auth/current-user.decorator";
+import Redis from "ioredis";
 
 
 @Resolver()
 export class FavoriteResolver {
-  constructor(private db : DBService) {}
+  constructor(private db : DBService, @Inject('REDIS_CLIENT') private readonly redis: Redis) {}
 
   @Mutation(() => Boolean)
   @UseGuards(GqlAuthGuard)
@@ -28,7 +29,6 @@ export class FavoriteResolver {
           coinId: coinId,
         },
       });
-      return false;
     } else {
       await this.db.favorite.create({
         data: {
@@ -36,8 +36,15 @@ export class FavoriteResolver {
           coinId: coinId,
         },
       });
-      return true;
     }
+
+    try {
+      await this.redis.del(`coins:user:${user.id}`);
+    } catch (e) {
+      console.error('Redis del error:', e);
+    }
+
+    return !existingFavorite;
   }
 
 

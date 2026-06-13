@@ -1,10 +1,11 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { DBService } from '../db/db.service';
 import { NewsService } from './news.service';
 import { GoogleGenAI } from '@google/genai';
 
 import * as dotenv from 'dotenv';
 import { calculateLiquidity, calculateVolatility } from '@smartlens/shared';
+import Redis from 'ioredis';
 
 dotenv.config();
 
@@ -15,6 +16,7 @@ export class AiService {
   constructor(
     private db: DBService,
     private news: NewsService,
+    @Inject('REDIS_CLIENT') private readonly redis: Redis,
   ) {
     this.aiClient = new GoogleGenAI({
       apiKey: process.env.GEMINI_API_KEY || '',
@@ -66,7 +68,8 @@ export class AiService {
 
     const benchmarkSymbols = ['btc', 'eth'];
 
-    const escapeRegex = (string: string) => string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const escapeRegex = (string: string) =>
+      string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
     const mentionedCoins = existsCoins.filter((coin) => {
       const symbol = escapeRegex(coin.symbol.toLowerCase());
@@ -75,7 +78,8 @@ export class AiService {
       const symbolRegex = new RegExp(`\\b${symbol}\\b`, 'i');
       const nameRegex = new RegExp(`\\b${name}\\b`, 'i');
 
-      const isMentioned = symbolRegex.test(cleanQuery) || nameRegex.test(cleanQuery);
+      const isMentioned =
+        symbolRegex.test(cleanQuery) || nameRegex.test(cleanQuery);
       const isBenchmark = benchmarkSymbols.includes(symbol);
 
       return isMentioned || isBenchmark;
@@ -93,7 +97,6 @@ export class AiService {
       .map((news) => `[${news.source}]: ${news.title}. ${news.content}`)
       .join('\n');
 
-
     const favoriteCoins = await this.db.favorite.findMany({
       where: {
         userId,
@@ -107,19 +110,33 @@ export class AiService {
 
     const marketContext = mentionedCoins
       .map((coin) => {
-        const vol = calculateVolatility(coin?.high24h, coin?.low24h, coin?.currentPrice);
+        const vol = calculateVolatility(
+          coin?.high24h,
+          coin?.low24h,
+          coin?.currentPrice,
+        );
         const liq = calculateLiquidity(coin?.volume24h, coin?.marketCap);
-        const isFav = favoriteCoinIds.has(coin.id) ? "[WATCHLIST]" : "";
+        const isFav = favoriteCoinIds.has(coin.id) ? '[WATCHLIST]' : '';
         return `${isFav} ${coin.name} (${coin.symbol}): Price $${coin?.currentPrice}, 24h Change: ${coin?.priceChangePercentage24h}%, Volatility: ${vol.toFixed(1)}%, Liquidity Index: ${liq.toFixed(4)}`;
       })
       .join('\n');
-    const macro = await this.db.globalMacro.findUnique({
-      where: {
-        id: 'singleton',
-      },
-    });
-    const macroContext = macro
-      ? `
+
+    const macroKey = `global:macro`;
+    let macroContext = '';
+
+    try {
+      const cachedMacro = await this.redis.get(macroKey);
+      if (cachedMacro) {
+        macroContext = cachedMacro;
+        console.log('Using cached macro context')
+      } else {
+        const macro = await this.db.globalMacro.findUnique({
+          where: {
+            id: 'singleton',
+          },
+        });
+        macroContext = macro
+          ? `
       GLOBAL MARKET CONTEXT (Macro):
       - Fear & Greed Index: ${macro.fearAndGreedIndex}/100
       - S&P 500: ${macro.sp500}
@@ -129,7 +146,31 @@ export class AiService {
       - Gold: $${macro.gold}
       - Oil (WTI): $${macro.oil}
     `
-      : 'Global macro data is currently unavailable.';
+          : 'Global macro data is currently unavailable.';
+        await this.redis.set(macroKey, macroContext, 'EX', 300);
+      }
+    } catch (error) {
+      console.error('Error fetching macro context from Redis:', error);
+    }
+
+    // const macro = await this.db.globalMacro.findUnique({
+    //   where: {
+    //     id: 'singleton',
+    //   },
+    // });
+
+    // macroContext = macro
+    //   ? `
+    //   GLOBAL MARKET CONTEXT (Macro):
+    //   - Fear & Greed Index: ${macro.fearAndGreedIndex}/100
+    //   - S&P 500: ${macro.sp500}
+    //   - Nasdaq 100: ${macro.nasdaq}
+    //   - Russell 2000: ${macro.russell}
+    //   - US Dollar Index (DXY): ${macro.dxy}
+    //   - Gold: $${macro.gold}
+    //   - Oil (WTI): $${macro.oil}
+    // `
+    //   : 'Global macro data is currently unavailable.';
 
     while (attempts < maxAttempts) {
       try {

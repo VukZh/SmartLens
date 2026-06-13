@@ -11,8 +11,9 @@ import {
 } from '@nestjs/graphql';
 import { DBService } from '../db/db.service';
 import { CurrentUser } from "../auth/current-user.decorator";
-import { UseGuards } from "@nestjs/common";
+import { Inject, UseGuards } from '@nestjs/common';
 import { GqlAuthOptionalGuard } from "../auth/gql-auth-optional.guard";
+import Redis from "ioredis";
 
 @ObjectType()
 class Coin {
@@ -103,11 +104,24 @@ class MarketData {
 
 @Resolver(() => Coin)
 export class CoinResolver {
-  constructor(private db: DBService) {}
+  constructor(private db: DBService, @Inject('REDIS_CLIENT') private readonly redis: Redis) {}
 
   @Query(() => [Coin])
   @UseGuards(GqlAuthOptionalGuard)
   async getCoins(@CurrentUser() user: any) {
+
+    const cachedKey = user ? `coins:user:${user.id}` : 'coins:guest';
+
+    try {
+      const cachedCoins = await this.redis.get(cachedKey);
+      if (cachedCoins) {
+        console.log('--- Cache Hit! ---');
+        return JSON.parse(cachedCoins);
+      }
+    } catch (error) {
+      console.error('Redis get error:', error);
+    }
+
     const coins = await this.db.coin.findMany({orderBy: {
         marketCapRank: 'asc',
       }
@@ -122,7 +136,7 @@ export class CoinResolver {
       });
       favoriteIds = new Set(favorites.map((fav) => fav.coinId));
     }
-    return coins
+    const result = coins
       .map((coin) => {
         return {
           ...coin,
@@ -141,6 +155,14 @@ export class CoinResolver {
           },
         };
       })
+
+    try {
+      await this.redis.set(cachedKey, JSON.stringify(result), 'EX', 60);
+    } catch (error) {
+      console.error('Redis set error:', error);
+    }
+
+    return result;
   }
 
   @ResolveField(() => Float, { nullable: true })

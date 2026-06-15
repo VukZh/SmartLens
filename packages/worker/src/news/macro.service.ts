@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import * as yf from 'yahoo-finance2';
+import YahooFinance from 'yahoo-finance2';
 import { DBService } from '../db/db.service';
 
 import dotenv from 'dotenv';
@@ -50,14 +50,15 @@ export class MacroService {
       };
       const symbols = Object.keys(symbolMap);
 
-      const YahooFinanceClass = (yf as any).default || yf;
-      const yahooFinance = new YahooFinanceClass({
+      const yahooFinance = new YahooFinance({
         suppressNotices: ['yahooSurvey']
       });
 
       this.logger.log(`Fetching market data for: ${symbols.join(', ')}`);
 
-      const rawResults: any = await (yahooFinance as any).quote(symbols);
+      const rawResults: any = await yahooFinance.quote(symbols, {}, {
+        validateResult: false
+      });
       const quotes = (Array.isArray(rawResults) ? rawResults : [rawResults]) as any[];
 
       for (const quote of quotes) {
@@ -72,6 +73,7 @@ export class MacroService {
       this.logger.log('✅ Yahoo Finance data fetched.');
     } catch (e: any) {
       this.logger.error(`⚠️ Yahoo Finance sync failed: ${e.message}`);
+      if (e.cause) this.logger.error(`Root cause: ${e.cause.message}`);
     }
 
     try {

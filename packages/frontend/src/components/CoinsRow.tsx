@@ -21,6 +21,7 @@ import {
   getVolatilityScore,
   formatPrice
 } from "../lib/utils.tsx";
+import { SparkTrend } from "./SparkTrend.tsx";
 
 
 export const CoinRow = React.memo(({coin, onToggle, onAnalyse, t}: any) => {
@@ -38,7 +39,7 @@ export const CoinRow = React.memo(({coin, onToggle, onAnalyse, t}: any) => {
   return (
     <Table.Tr>
       <Table.Td>
-        <Text size='sm' c='dimmed' fw={700}>{marketData?.marketCapRank || '-'}</Text>
+        <Text size='sm' c='dimmed' fw={700}>{coin?.marketCapRank || '-'}</Text>
       </Table.Td>
       <Table.Td style={{minWidth: '300px'}}>
         <Group gap="sm">
@@ -71,6 +72,14 @@ export const CoinRow = React.memo(({coin, onToggle, onAnalyse, t}: any) => {
             </ActionIcon>
           </Tooltip>
         </Group>
+      </Table.Td>
+
+      <Table.Td>
+        <SparkTrend data={coin?.sparkline || []} color={marketData?.priceChangePercentage7d > 0 ? 'green' : 'red'}/>
+      </Table.Td>
+
+      <Table.Td>
+        <ColorText num={marketData?.priceChangePercentage24h}/>
       </Table.Td>
 
       <Table.Td>

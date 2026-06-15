@@ -21,7 +21,7 @@ export function ColorText({num}: {num: number|null|undefined}) {
 
   return (
     <Text c={color} fw={500} size="sm">
-      {val > 0 ? '+' : ''}{val.toFixed(2)}
+      {val > 0 ? '+' : ''}{val.toFixed(2)}%
     </Text>
   )
 }

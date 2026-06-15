@@ -112,7 +112,9 @@ export const CoinScalarFieldEnum = {
   circulatingSupply: 'circulatingSupply',
   marketCapRank: 'marketCapRank',
   ath: 'ath',
-  atl: 'atl'
+  atl: 'atl',
+  marketCapChangePercentage24h: 'marketCapChangePercentage24h',
+  sparkline: 'sparkline'
 } as const
 
 export type CoinScalarFieldEnum = (typeof CoinScalarFieldEnum)[keyof typeof CoinScalarFieldEnum]

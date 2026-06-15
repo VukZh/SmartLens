@@ -128,12 +128,14 @@ export function TableCoins() {
       </AppShell.Header>
 
       <AppShell.Main>
-        <Container size="lg" mt="md">
+        <Container size="xl" mt="md">
           <Table verticalSpacing="sm" highlightOnHover>
             <Table.Thead>
               <Table.Tr>
                 <Table.Th w={30}>#</Table.Th>
                 <Table.Th>Asset</Table.Th>
+                <Table.Th>Last 7 Days</Table.Th>
+                <Table.Th>Market Cap Change (24h)</Table.Th>
                 <Table.Th>Price</Table.Th>
                 <Table.Th>1h Change</Table.Th>
                 <Table.Th>24h Change</Table.Th>

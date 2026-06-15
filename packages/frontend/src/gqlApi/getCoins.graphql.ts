@@ -9,6 +9,9 @@ export const GET_COINS = gql`
             image
             circulatingSupplyPercentage
             isFavorite
+            marketCapRank
+            marketCapChangePercentage24h
+            sparkline
             latestMarketData {
                 price
                 priceChangePercentage24h
@@ -21,7 +24,6 @@ export const GET_COINS = gql`
                 marketCapRank
                 high24h
                 low24h
-                marketCapRank
             }
         }
     }

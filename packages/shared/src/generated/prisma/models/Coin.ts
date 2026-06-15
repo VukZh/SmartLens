@@ -42,6 +42,8 @@ export type CoinAvgAggregateOutputType = {
   marketCapRank: number | null
   ath: number | null
   atl: number | null
+  marketCapChangePercentage24h: number | null
+  sparkline: number | null
 }
 
 export type CoinSumAggregateOutputType = {
@@ -60,6 +62,8 @@ export type CoinSumAggregateOutputType = {
   marketCapRank: number | null
   ath: number | null
   atl: number | null
+  marketCapChangePercentage24h: number | null
+  sparkline: number[]
 }
 
 export type CoinMinAggregateOutputType = {
@@ -85,6 +89,7 @@ export type CoinMinAggregateOutputType = {
   marketCapRank: number | null
   ath: number | null
   atl: number | null
+  marketCapChangePercentage24h: number | null
 }
 
 export type CoinMaxAggregateOutputType = {
@@ -110,6 +115,7 @@ export type CoinMaxAggregateOutputType = {
   marketCapRank: number | null
   ath: number | null
   atl: number | null
+  marketCapChangePercentage24h: number | null
 }
 
 export type CoinCountAggregateOutputType = {
@@ -135,6 +141,8 @@ export type CoinCountAggregateOutputType = {
   marketCapRank: number
   ath: number
   atl: number
+  marketCapChangePercentage24h: number
+  sparkline: number
   _all: number
 }
 
@@ -155,6 +163,8 @@ export type CoinAvgAggregateInputType = {
   marketCapRank?: true
   ath?: true
   atl?: true
+  marketCapChangePercentage24h?: true
+  sparkline?: true
 }
 
 export type CoinSumAggregateInputType = {
@@ -173,6 +183,8 @@ export type CoinSumAggregateInputType = {
   marketCapRank?: true
   ath?: true
   atl?: true
+  marketCapChangePercentage24h?: true
+  sparkline?: true
 }
 
 export type CoinMinAggregateInputType = {
@@ -198,6 +210,7 @@ export type CoinMinAggregateInputType = {
   marketCapRank?: true
   ath?: true
   atl?: true
+  marketCapChangePercentage24h?: true
 }
 
 export type CoinMaxAggregateInputType = {
@@ -223,6 +236,7 @@ export type CoinMaxAggregateInputType = {
   marketCapRank?: true
   ath?: true
   atl?: true
+  marketCapChangePercentage24h?: true
 }
 
 export type CoinCountAggregateInputType = {
@@ -248,6 +262,8 @@ export type CoinCountAggregateInputType = {
   marketCapRank?: true
   ath?: true
   atl?: true
+  marketCapChangePercentage24h?: true
+  sparkline?: true
   _all?: true
 }
 
@@ -360,6 +376,8 @@ export type CoinGroupByOutputType = {
   marketCapRank: number | null
   ath: number | null
   atl: number | null
+  marketCapChangePercentage24h: number | null
+  sparkline: number[]
   _count: CoinCountAggregateOutputType | null
   _avg: CoinAvgAggregateOutputType | null
   _sum: CoinSumAggregateOutputType | null
@@ -408,6 +426,8 @@ export type CoinWhereInput = {
   marketCapRank?: Prisma.IntNullableFilter<"Coin"> | number | null
   ath?: Prisma.FloatNullableFilter<"Coin"> | number | null
   atl?: Prisma.FloatNullableFilter<"Coin"> | number | null
+  marketCapChangePercentage24h?: Prisma.FloatNullableFilter<"Coin"> | number | null
+  sparkline?: Prisma.FloatNullableListFilter<"Coin">
   favorites?: Prisma.FavoriteListRelationFilter
   alerts?: Prisma.AlertListRelationFilter
   ohlcvs?: Prisma.OhlcvListRelationFilter
@@ -438,6 +458,8 @@ export type CoinOrderByWithRelationInput = {
   marketCapRank?: Prisma.SortOrderInput | Prisma.SortOrder
   ath?: Prisma.SortOrderInput | Prisma.SortOrder
   atl?: Prisma.SortOrderInput | Prisma.SortOrder
+  marketCapChangePercentage24h?: Prisma.SortOrderInput | Prisma.SortOrder
+  sparkline?: Prisma.SortOrder
   favorites?: Prisma.FavoriteOrderByRelationAggregateInput
   alerts?: Prisma.AlertOrderByRelationAggregateInput
   ohlcvs?: Prisma.OhlcvOrderByRelationAggregateInput
@@ -471,6 +493,8 @@ export type CoinWhereUniqueInput = Prisma.AtLeast<{
   marketCapRank?: Prisma.IntNullableFilter<"Coin"> | number | null
   ath?: Prisma.FloatNullableFilter<"Coin"> | number | null
   atl?: Prisma.FloatNullableFilter<"Coin"> | number | null
+  marketCapChangePercentage24h?: Prisma.FloatNullableFilter<"Coin"> | number | null
+  sparkline?: Prisma.FloatNullableListFilter<"Coin">
   favorites?: Prisma.FavoriteListRelationFilter
   alerts?: Prisma.AlertListRelationFilter
   ohlcvs?: Prisma.OhlcvListRelationFilter
@@ -501,6 +525,8 @@ export type CoinOrderByWithAggregationInput = {
   marketCapRank?: Prisma.SortOrderInput | Prisma.SortOrder
   ath?: Prisma.SortOrderInput | Prisma.SortOrder
   atl?: Prisma.SortOrderInput | Prisma.SortOrder
+  marketCapChangePercentage24h?: Prisma.SortOrderInput | Prisma.SortOrder
+  sparkline?: Prisma.SortOrder
   _count?: Prisma.CoinCountOrderByAggregateInput
   _avg?: Prisma.CoinAvgOrderByAggregateInput
   _max?: Prisma.CoinMaxOrderByAggregateInput
@@ -534,6 +560,8 @@ export type CoinScalarWhereWithAggregatesInput = {
   marketCapRank?: Prisma.IntNullableWithAggregatesFilter<"Coin"> | number | null
   ath?: Prisma.FloatNullableWithAggregatesFilter<"Coin"> | number | null
   atl?: Prisma.FloatNullableWithAggregatesFilter<"Coin"> | number | null
+  marketCapChangePercentage24h?: Prisma.FloatNullableWithAggregatesFilter<"Coin"> | number | null
+  sparkline?: Prisma.FloatNullableListFilter<"Coin">
 }
 
 export type CoinCreateInput = {
@@ -559,6 +587,8 @@ export type CoinCreateInput = {
   marketCapRank?: number | null
   ath?: number | null
   atl?: number | null
+  marketCapChangePercentage24h?: number | null
+  sparkline?: Prisma.CoinCreatesparklineInput | number[]
   favorites?: Prisma.FavoriteCreateNestedManyWithoutCoinInput
   alerts?: Prisma.AlertCreateNestedManyWithoutCoinInput
   ohlcvs?: Prisma.OhlcvCreateNestedManyWithoutCoinInput
@@ -589,6 +619,8 @@ export type CoinUncheckedCreateInput = {
   marketCapRank?: number | null
   ath?: number | null
   atl?: number | null
+  marketCapChangePercentage24h?: number | null
+  sparkline?: Prisma.CoinCreatesparklineInput | number[]
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutCoinInput
   alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutCoinInput
   ohlcvs?: Prisma.OhlcvUncheckedCreateNestedManyWithoutCoinInput
@@ -619,6 +651,8 @@ export type CoinUpdateInput = {
   marketCapRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   ath?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   atl?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCapChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  sparkline?: Prisma.CoinUpdatesparklineInput | number[]
   favorites?: Prisma.FavoriteUpdateManyWithoutCoinNestedInput
   alerts?: Prisma.AlertUpdateManyWithoutCoinNestedInput
   ohlcvs?: Prisma.OhlcvUpdateManyWithoutCoinNestedInput
@@ -649,6 +683,8 @@ export type CoinUncheckedUpdateInput = {
   marketCapRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   ath?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   atl?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCapChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  sparkline?: Prisma.CoinUpdatesparklineInput | number[]
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutCoinNestedInput
   alerts?: Prisma.AlertUncheckedUpdateManyWithoutCoinNestedInput
   ohlcvs?: Prisma.OhlcvUncheckedUpdateManyWithoutCoinNestedInput
@@ -679,6 +715,8 @@ export type CoinCreateManyInput = {
   marketCapRank?: number | null
   ath?: number | null
   atl?: number | null
+  marketCapChangePercentage24h?: number | null
+  sparkline?: Prisma.CoinCreatesparklineInput | number[]
 }
 
 export type CoinUpdateManyMutationInput = {
@@ -704,6 +742,8 @@ export type CoinUpdateManyMutationInput = {
   marketCapRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   ath?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   atl?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCapChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  sparkline?: Prisma.CoinUpdatesparklineInput | number[]
 }
 
 export type CoinUncheckedUpdateManyInput = {
@@ -729,6 +769,16 @@ export type CoinUncheckedUpdateManyInput = {
   marketCapRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   ath?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   atl?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCapChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  sparkline?: Prisma.CoinUpdatesparklineInput | number[]
+}
+
+export type FloatNullableListFilter<$PrismaModel = never> = {
+  equals?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
+  has?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
+  hasEvery?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>
+  hasSome?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
 }
 
 export type CoinCountOrderByAggregateInput = {
@@ -754,6 +804,8 @@ export type CoinCountOrderByAggregateInput = {
   marketCapRank?: Prisma.SortOrder
   ath?: Prisma.SortOrder
   atl?: Prisma.SortOrder
+  marketCapChangePercentage24h?: Prisma.SortOrder
+  sparkline?: Prisma.SortOrder
 }
 
 export type CoinAvgOrderByAggregateInput = {
@@ -772,6 +824,8 @@ export type CoinAvgOrderByAggregateInput = {
   marketCapRank?: Prisma.SortOrder
   ath?: Prisma.SortOrder
   atl?: Prisma.SortOrder
+  marketCapChangePercentage24h?: Prisma.SortOrder
+  sparkline?: Prisma.SortOrder
 }
 
 export type CoinMaxOrderByAggregateInput = {
@@ -797,6 +851,7 @@ export type CoinMaxOrderByAggregateInput = {
   marketCapRank?: Prisma.SortOrder
   ath?: Prisma.SortOrder
   atl?: Prisma.SortOrder
+  marketCapChangePercentage24h?: Prisma.SortOrder
 }
 
 export type CoinMinOrderByAggregateInput = {
@@ -822,6 +877,7 @@ export type CoinMinOrderByAggregateInput = {
   marketCapRank?: Prisma.SortOrder
   ath?: Prisma.SortOrder
   atl?: Prisma.SortOrder
+  marketCapChangePercentage24h?: Prisma.SortOrder
 }
 
 export type CoinSumOrderByAggregateInput = {
@@ -840,6 +896,8 @@ export type CoinSumOrderByAggregateInput = {
   marketCapRank?: Prisma.SortOrder
   ath?: Prisma.SortOrder
   atl?: Prisma.SortOrder
+  marketCapChangePercentage24h?: Prisma.SortOrder
+  sparkline?: Prisma.SortOrder
 }
 
 export type CoinScalarRelationFilter = {
@@ -850,6 +908,10 @@ export type CoinScalarRelationFilter = {
 export type CoinNullableScalarRelationFilter = {
   is?: Prisma.CoinWhereInput | null
   isNot?: Prisma.CoinWhereInput | null
+}
+
+export type CoinCreatesparklineInput = {
+  set: number[]
 }
 
 export type NullableFloatFieldUpdateOperationsInput = {
@@ -866,6 +928,11 @@ export type NullableIntFieldUpdateOperationsInput = {
   decrement?: number
   multiply?: number
   divide?: number
+}
+
+export type CoinUpdatesparklineInput = {
+  set?: number[]
+  push?: number | number[]
 }
 
 export type CoinCreateNestedOneWithoutFavoritesInput = {
@@ -969,6 +1036,8 @@ export type CoinCreateWithoutFavoritesInput = {
   marketCapRank?: number | null
   ath?: number | null
   atl?: number | null
+  marketCapChangePercentage24h?: number | null
+  sparkline?: Prisma.CoinCreatesparklineInput | number[]
   alerts?: Prisma.AlertCreateNestedManyWithoutCoinInput
   ohlcvs?: Prisma.OhlcvCreateNestedManyWithoutCoinInput
   marketDatas?: Prisma.MarketDataCreateNestedManyWithoutCoinInput
@@ -998,6 +1067,8 @@ export type CoinUncheckedCreateWithoutFavoritesInput = {
   marketCapRank?: number | null
   ath?: number | null
   atl?: number | null
+  marketCapChangePercentage24h?: number | null
+  sparkline?: Prisma.CoinCreatesparklineInput | number[]
   alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutCoinInput
   ohlcvs?: Prisma.OhlcvUncheckedCreateNestedManyWithoutCoinInput
   marketDatas?: Prisma.MarketDataUncheckedCreateNestedManyWithoutCoinInput
@@ -1043,6 +1114,8 @@ export type CoinUpdateWithoutFavoritesInput = {
   marketCapRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   ath?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   atl?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCapChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  sparkline?: Prisma.CoinUpdatesparklineInput | number[]
   alerts?: Prisma.AlertUpdateManyWithoutCoinNestedInput
   ohlcvs?: Prisma.OhlcvUpdateManyWithoutCoinNestedInput
   marketDatas?: Prisma.MarketDataUpdateManyWithoutCoinNestedInput
@@ -1072,6 +1145,8 @@ export type CoinUncheckedUpdateWithoutFavoritesInput = {
   marketCapRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   ath?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   atl?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCapChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  sparkline?: Prisma.CoinUpdatesparklineInput | number[]
   alerts?: Prisma.AlertUncheckedUpdateManyWithoutCoinNestedInput
   ohlcvs?: Prisma.OhlcvUncheckedUpdateManyWithoutCoinNestedInput
   marketDatas?: Prisma.MarketDataUncheckedUpdateManyWithoutCoinNestedInput
@@ -1101,6 +1176,8 @@ export type CoinCreateWithoutAlertsInput = {
   marketCapRank?: number | null
   ath?: number | null
   atl?: number | null
+  marketCapChangePercentage24h?: number | null
+  sparkline?: Prisma.CoinCreatesparklineInput | number[]
   favorites?: Prisma.FavoriteCreateNestedManyWithoutCoinInput
   ohlcvs?: Prisma.OhlcvCreateNestedManyWithoutCoinInput
   marketDatas?: Prisma.MarketDataCreateNestedManyWithoutCoinInput
@@ -1130,6 +1207,8 @@ export type CoinUncheckedCreateWithoutAlertsInput = {
   marketCapRank?: number | null
   ath?: number | null
   atl?: number | null
+  marketCapChangePercentage24h?: number | null
+  sparkline?: Prisma.CoinCreatesparklineInput | number[]
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutCoinInput
   ohlcvs?: Prisma.OhlcvUncheckedCreateNestedManyWithoutCoinInput
   marketDatas?: Prisma.MarketDataUncheckedCreateNestedManyWithoutCoinInput
@@ -1175,6 +1254,8 @@ export type CoinUpdateWithoutAlertsInput = {
   marketCapRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   ath?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   atl?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCapChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  sparkline?: Prisma.CoinUpdatesparklineInput | number[]
   favorites?: Prisma.FavoriteUpdateManyWithoutCoinNestedInput
   ohlcvs?: Prisma.OhlcvUpdateManyWithoutCoinNestedInput
   marketDatas?: Prisma.MarketDataUpdateManyWithoutCoinNestedInput
@@ -1204,6 +1285,8 @@ export type CoinUncheckedUpdateWithoutAlertsInput = {
   marketCapRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   ath?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   atl?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCapChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  sparkline?: Prisma.CoinUpdatesparklineInput | number[]
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutCoinNestedInput
   ohlcvs?: Prisma.OhlcvUncheckedUpdateManyWithoutCoinNestedInput
   marketDatas?: Prisma.MarketDataUncheckedUpdateManyWithoutCoinNestedInput
@@ -1233,6 +1316,8 @@ export type CoinCreateWithoutOhlcvsInput = {
   marketCapRank?: number | null
   ath?: number | null
   atl?: number | null
+  marketCapChangePercentage24h?: number | null
+  sparkline?: Prisma.CoinCreatesparklineInput | number[]
   favorites?: Prisma.FavoriteCreateNestedManyWithoutCoinInput
   alerts?: Prisma.AlertCreateNestedManyWithoutCoinInput
   marketDatas?: Prisma.MarketDataCreateNestedManyWithoutCoinInput
@@ -1262,6 +1347,8 @@ export type CoinUncheckedCreateWithoutOhlcvsInput = {
   marketCapRank?: number | null
   ath?: number | null
   atl?: number | null
+  marketCapChangePercentage24h?: number | null
+  sparkline?: Prisma.CoinCreatesparklineInput | number[]
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutCoinInput
   alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutCoinInput
   marketDatas?: Prisma.MarketDataUncheckedCreateNestedManyWithoutCoinInput
@@ -1307,6 +1394,8 @@ export type CoinUpdateWithoutOhlcvsInput = {
   marketCapRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   ath?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   atl?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCapChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  sparkline?: Prisma.CoinUpdatesparklineInput | number[]
   favorites?: Prisma.FavoriteUpdateManyWithoutCoinNestedInput
   alerts?: Prisma.AlertUpdateManyWithoutCoinNestedInput
   marketDatas?: Prisma.MarketDataUpdateManyWithoutCoinNestedInput
@@ -1336,6 +1425,8 @@ export type CoinUncheckedUpdateWithoutOhlcvsInput = {
   marketCapRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   ath?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   atl?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCapChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  sparkline?: Prisma.CoinUpdatesparklineInput | number[]
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutCoinNestedInput
   alerts?: Prisma.AlertUncheckedUpdateManyWithoutCoinNestedInput
   marketDatas?: Prisma.MarketDataUncheckedUpdateManyWithoutCoinNestedInput
@@ -1365,6 +1456,8 @@ export type CoinCreateWithoutMarketDatasInput = {
   marketCapRank?: number | null
   ath?: number | null
   atl?: number | null
+  marketCapChangePercentage24h?: number | null
+  sparkline?: Prisma.CoinCreatesparklineInput | number[]
   favorites?: Prisma.FavoriteCreateNestedManyWithoutCoinInput
   alerts?: Prisma.AlertCreateNestedManyWithoutCoinInput
   ohlcvs?: Prisma.OhlcvCreateNestedManyWithoutCoinInput
@@ -1394,6 +1487,8 @@ export type CoinUncheckedCreateWithoutMarketDatasInput = {
   marketCapRank?: number | null
   ath?: number | null
   atl?: number | null
+  marketCapChangePercentage24h?: number | null
+  sparkline?: Prisma.CoinCreatesparklineInput | number[]
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutCoinInput
   alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutCoinInput
   ohlcvs?: Prisma.OhlcvUncheckedCreateNestedManyWithoutCoinInput
@@ -1439,6 +1534,8 @@ export type CoinUpdateWithoutMarketDatasInput = {
   marketCapRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   ath?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   atl?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCapChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  sparkline?: Prisma.CoinUpdatesparklineInput | number[]
   favorites?: Prisma.FavoriteUpdateManyWithoutCoinNestedInput
   alerts?: Prisma.AlertUpdateManyWithoutCoinNestedInput
   ohlcvs?: Prisma.OhlcvUpdateManyWithoutCoinNestedInput
@@ -1468,6 +1565,8 @@ export type CoinUncheckedUpdateWithoutMarketDatasInput = {
   marketCapRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   ath?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   atl?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCapChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  sparkline?: Prisma.CoinUpdatesparklineInput | number[]
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutCoinNestedInput
   alerts?: Prisma.AlertUncheckedUpdateManyWithoutCoinNestedInput
   ohlcvs?: Prisma.OhlcvUncheckedUpdateManyWithoutCoinNestedInput
@@ -1497,6 +1596,8 @@ export type CoinCreateWithoutChatMessagesInput = {
   marketCapRank?: number | null
   ath?: number | null
   atl?: number | null
+  marketCapChangePercentage24h?: number | null
+  sparkline?: Prisma.CoinCreatesparklineInput | number[]
   favorites?: Prisma.FavoriteCreateNestedManyWithoutCoinInput
   alerts?: Prisma.AlertCreateNestedManyWithoutCoinInput
   ohlcvs?: Prisma.OhlcvCreateNestedManyWithoutCoinInput
@@ -1526,6 +1627,8 @@ export type CoinUncheckedCreateWithoutChatMessagesInput = {
   marketCapRank?: number | null
   ath?: number | null
   atl?: number | null
+  marketCapChangePercentage24h?: number | null
+  sparkline?: Prisma.CoinCreatesparklineInput | number[]
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutCoinInput
   alerts?: Prisma.AlertUncheckedCreateNestedManyWithoutCoinInput
   ohlcvs?: Prisma.OhlcvUncheckedCreateNestedManyWithoutCoinInput
@@ -1571,6 +1674,8 @@ export type CoinUpdateWithoutChatMessagesInput = {
   marketCapRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   ath?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   atl?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCapChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  sparkline?: Prisma.CoinUpdatesparklineInput | number[]
   favorites?: Prisma.FavoriteUpdateManyWithoutCoinNestedInput
   alerts?: Prisma.AlertUpdateManyWithoutCoinNestedInput
   ohlcvs?: Prisma.OhlcvUpdateManyWithoutCoinNestedInput
@@ -1600,6 +1705,8 @@ export type CoinUncheckedUpdateWithoutChatMessagesInput = {
   marketCapRank?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   ath?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   atl?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  marketCapChangePercentage24h?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  sparkline?: Prisma.CoinUpdatesparklineInput | number[]
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutCoinNestedInput
   alerts?: Prisma.AlertUncheckedUpdateManyWithoutCoinNestedInput
   ohlcvs?: Prisma.OhlcvUncheckedUpdateManyWithoutCoinNestedInput
@@ -1696,6 +1803,8 @@ export type CoinSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   marketCapRank?: boolean
   ath?: boolean
   atl?: boolean
+  marketCapChangePercentage24h?: boolean
+  sparkline?: boolean
   favorites?: boolean | Prisma.Coin$favoritesArgs<ExtArgs>
   alerts?: boolean | Prisma.Coin$alertsArgs<ExtArgs>
   ohlcvs?: boolean | Prisma.Coin$ohlcvsArgs<ExtArgs>
@@ -1727,6 +1836,8 @@ export type CoinSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   marketCapRank?: boolean
   ath?: boolean
   atl?: boolean
+  marketCapChangePercentage24h?: boolean
+  sparkline?: boolean
 }, ExtArgs["result"]["coin"]>
 
 export type CoinSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1752,6 +1863,8 @@ export type CoinSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   marketCapRank?: boolean
   ath?: boolean
   atl?: boolean
+  marketCapChangePercentage24h?: boolean
+  sparkline?: boolean
 }, ExtArgs["result"]["coin"]>
 
 export type CoinSelectScalar = {
@@ -1777,9 +1890,11 @@ export type CoinSelectScalar = {
   marketCapRank?: boolean
   ath?: boolean
   atl?: boolean
+  marketCapChangePercentage24h?: boolean
+  sparkline?: boolean
 }
 
-export type CoinOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "symbol" | "name" | "currentPrice" | "priceChangePercentage24h" | "priceChangePercentage7d" | "priceChangePercentage1h" | "fdv" | "marketCap" | "high24h" | "low24h" | "volume24h" | "description" | "image" | "createdAt" | "updatedAt" | "totalSupply" | "maxSupply" | "circulatingSupply" | "marketCapRank" | "ath" | "atl", ExtArgs["result"]["coin"]>
+export type CoinOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "symbol" | "name" | "currentPrice" | "priceChangePercentage24h" | "priceChangePercentage7d" | "priceChangePercentage1h" | "fdv" | "marketCap" | "high24h" | "low24h" | "volume24h" | "description" | "image" | "createdAt" | "updatedAt" | "totalSupply" | "maxSupply" | "circulatingSupply" | "marketCapRank" | "ath" | "atl" | "marketCapChangePercentage24h" | "sparkline", ExtArgs["result"]["coin"]>
 export type CoinInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   favorites?: boolean | Prisma.Coin$favoritesArgs<ExtArgs>
   alerts?: boolean | Prisma.Coin$alertsArgs<ExtArgs>
@@ -1823,6 +1938,8 @@ export type $CoinPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     marketCapRank: number | null
     ath: number | null
     atl: number | null
+    marketCapChangePercentage24h: number | null
+    sparkline: number[]
   }, ExtArgs["result"]["coin"]>
   composites: {}
 }
@@ -2273,6 +2390,8 @@ export interface CoinFieldRefs {
   readonly marketCapRank: Prisma.FieldRef<"Coin", 'Int'>
   readonly ath: Prisma.FieldRef<"Coin", 'Float'>
   readonly atl: Prisma.FieldRef<"Coin", 'Float'>
+  readonly marketCapChangePercentage24h: Prisma.FieldRef<"Coin", 'Float'>
+  readonly sparkline: Prisma.FieldRef<"Coin", 'Float[]'>
 }
     
 

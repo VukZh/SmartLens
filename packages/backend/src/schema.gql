@@ -24,9 +24,11 @@ type Coin {
   image: String
   isFavorite: Boolean
   latestMarketData: MarketData
+  marketCapChangePercentage24h: Float
   marketCapRank: Float
   maxSupply: Float
   name: String!
+  sparkline: [Float!]
   symbol: String!
   totalSupply: Float
 }

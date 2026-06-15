@@ -55,6 +55,12 @@ class Coin {
 
   @Field(() => Boolean, { nullable: true })
   isFavorite?: boolean;
+
+  @Field(() => Float, { nullable: true })
+  marketCapChangePercentage24h?: number;
+
+  @Field(() => [Float], { nullable: true })
+  sparkline?: number[];
 }
 
 @ObjectType()

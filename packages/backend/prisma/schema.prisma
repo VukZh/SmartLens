@@ -26,34 +26,36 @@ model User {
 }
 
 model Coin {
-  id                       String                       @id
-  symbol                   String                       @unique
-  name                     String
-  currentPrice             Float?
-  priceChangePercentage24h Float?
-  priceChangePercentage7d  Float?
-  priceChangePercentage1h  Float?
-  fdv                      Float?
-  marketCap                Float?
-  high24h                  Float?
-  low24h                   Float?
-  volume24h                Float?
-  description              String?
-  image                    String?
-  embeddings               Unsupported("vector(1536)")?
-  favorites                Favorite[]
-  alerts                   Alert[]
-  createdAt                DateTime                     @default(now())
-  updatedAt                DateTime                     @updatedAt
-  ohlcvs                   Ohlcv[]
-  totalSupply              Float?
-  maxSupply                Float?
-  circulatingSupply        Float?
-  marketCapRank            Int?
-  ath                      Float?
-  atl                      Float?
-  marketDatas              MarketData[]
-  chatMessages             ChatMessage[]
+  id                           String                       @id
+  symbol                       String                       @unique
+  name                         String
+  currentPrice                 Float?
+  priceChangePercentage24h     Float?
+  priceChangePercentage7d      Float?
+  priceChangePercentage1h      Float?
+  fdv                          Float?
+  marketCap                    Float?
+  high24h                      Float?
+  low24h                       Float?
+  volume24h                    Float?
+  description                  String?
+  image                        String?
+  embeddings                   Unsupported("vector(1536)")?
+  favorites                    Favorite[]
+  alerts                       Alert[]
+  createdAt                    DateTime                     @default(now())
+  updatedAt                    DateTime                     @updatedAt
+  ohlcvs                       Ohlcv[]
+  totalSupply                  Float?
+  maxSupply                    Float?
+  circulatingSupply            Float?
+  marketCapRank                Int?
+  ath                          Float?
+  atl                          Float?
+  marketDatas                  MarketData[]
+  chatMessages                 ChatMessage[]
+  marketCapChangePercentage24h Float?
+  sparkline                    Float[]
 }
 
 model Favorite {

@@ -40,9 +40,11 @@ export interface Coin {
   image?: Maybe<Scalars['String']['output']>;
   isFavorite?: Maybe<Scalars['Boolean']['output']>;
   latestMarketData?: Maybe<MarketData>;
+  marketCapChangePercentage24h?: Maybe<Scalars['Float']['output']>;
   marketCapRank?: Maybe<Scalars['Float']['output']>;
   maxSupply?: Maybe<Scalars['Float']['output']>;
   name: Scalars['String']['output'];
+  sparkline?: Maybe<Array<Scalars['Float']['output']>>;
   symbol: Scalars['String']['output'];
   totalSupply?: Maybe<Scalars['Float']['output']>;
 }
@@ -169,7 +171,7 @@ export interface DeleteNewsSourceMutation { deleteNewsSource: boolean }
 export type GetCoinsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export interface GetCoinsQuery { getCoins: Array<{ id: string, name: string, symbol: string, image: string | null, circulatingSupplyPercentage: number | null, isFavorite: boolean | null, latestMarketData: { price: number | null, priceChangePercentage24h: number | null, priceChangePercentage1h: number | null, priceChangePercentage7d: number | null, marketCap: number | null, volume24h: number | null, fdv: number | null, liquidityIndex: number | null, marketCapRank: number | null, high24h: number | null, low24h: number | null } | null }> }
+export interface GetCoinsQuery { getCoins: Array<{ id: string, name: string, symbol: string, image: string | null, circulatingSupplyPercentage: number | null, isFavorite: boolean | null, marketCapRank: number | null, marketCapChangePercentage24h: number | null, sparkline: Array<number> | null, latestMarketData: { price: number | null, priceChangePercentage24h: number | null, priceChangePercentage1h: number | null, priceChangePercentage7d: number | null, marketCap: number | null, volume24h: number | null, fdv: number | null, liquidityIndex: number | null, marketCapRank: number | null, high24h: number | null, low24h: number | null } | null }> }
 
 export type GetNewsSourcesQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -329,6 +331,9 @@ export const GetCoinsDocument = gql`
     image
     circulatingSupplyPercentage
     isFavorite
+    marketCapRank
+    marketCapChangePercentage24h
+    sparkline
     latestMarketData {
       price
       priceChangePercentage24h

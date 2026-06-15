@@ -35,7 +35,7 @@ export class CryptoService implements OnModuleInit {
             order: 'market_cap_desc',
             per_page: 100,
             page: 1,
-            sparkline: false,
+            sparkline: true,
             price_change_percentage: '1h,24h,7d',
           },
         }) as any
@@ -64,6 +64,8 @@ export class CryptoService implements OnModuleInit {
             marketCapRank: coinData.market_cap_rank,
             ath: coinData.ath,
             atl: coinData.atl,
+            marketCapChangePercentage24h: coinData.market_cap_change_percentage_24h,
+            sparkline: coinData.sparkline_in_7d?.price || [],
 
           },
           create: {
@@ -86,6 +88,8 @@ export class CryptoService implements OnModuleInit {
             marketCapRank: coinData.market_cap_rank,
             ath: coinData.ath,
             atl: coinData.atl,
+            marketCapChangePercentage24h: coinData.market_cap_change_percentage_24h,
+            sparkline: coinData.sparkline_in_7d?.price || [],
           },
         });
 

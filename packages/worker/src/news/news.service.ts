@@ -1,17 +1,22 @@
-import { Injectable } from "@nestjs/common";
+import { Injectable, Logger } from "@nestjs/common";
 import { DBService } from "../db/db.service";
 import { RssService } from "./rss.service";
 import { GeminiService } from "../ai/gemini.service";
 import { Cron, CronExpression } from "@nestjs/schedule";
+import { InjectQueue } from "@nestjs/bullmq";
+import { Queue } from "bullmq";
 
 @Injectable()
 export class NewsService {
-  constructor(private db: DBService, private rss: RssService, private gemini: GeminiService) {
+
+  private logger = new Logger(NewsService.name);
+
+  constructor(private db: DBService, private rss: RssService, @InjectQueue('news-sync') private newsQueue: Queue) {
   }
 
   @Cron(CronExpression.EVERY_30_MINUTES)
   async syncNews() {
-    console.log('🔄 Starting news synchronization...')
+    this.logger.log('🔄 Starting news synchronization (Queue-based)...')
     const sources = await this.db.newsSource.findMany({
       where: {
         isActive: true
@@ -19,10 +24,10 @@ export class NewsService {
     })
 
     for (const source of sources) {
-      console.log(`📡 Fetching from: ${source.name}`)
+      this.logger.log(`📡 Fetching from: ${source.name}`)
       const items = await this.rss.fetchFeed(source.url)
 
-      console.log(`📦 Processing ${items.length} news items...`);
+      this.logger.log(`📦 Processing ${items.length} news items...`);
 
       if (!items || items.length === 0) continue;
 
@@ -34,32 +39,40 @@ export class NewsService {
         })
         if (!exists && item.url) {
           try {
-            const textToEmbed = `${item.title}.${item.content}`
+            const savedNews = await this.db.news.create({
+              data: {
+                title: item.title || 'No title',
+                content: item.content || '',
+                url: item.url,
+                source: item.source,
+                publishedAt: item.publishedAt
+              }
+            })
+            this.logger.log(`✅ Saved: ${item.title}`)
 
-            const vector = await this.gemini.generateEmbedding(textToEmbed)
+            await this.newsQueue.add('process-news', {
+              id: savedNews.id,
+              title: savedNews.title,
+              content: savedNews.content
+            }, {
+              attempts: 3,
+              backoff: {
+                type: 'exponential',
+                delay: 10000
+              },
+              removeOnComplete: true
+            })
 
-            if (vector && vector.length > 0) {
-              await this.db.$executeRaw`
-                  INSERT INTO "News" ("id", "title", "content", "url", "source", "publishedAt", "embeddings")
-                  VALUES (gen_random_uuid(),
-                          ${item.title || 'No title'},
-                          ${item.content || ''},
-                          ${item.url},
-                          ${item.source},
-                          ${item.publishedAt},
-                          ${`[${vector.join(',')}]`}::vector)
-              `
+            this.logger.log(`📦 Queued for embedding: ${item.title}`);
 
-            }
-            console.log(`✅ Saved: ${item.title}`)
           } catch (err: any) {
-            console.log(`❌ Failed to save news ${item.title}:`, err.message)
+            this.logger.error(`❌ Failed to queue news ${item.title}:`, err.message)
           }
 
 
         }
       }
     }
-    console.log('✨ Sync finished')
+    this.logger.log('✨ Producer finished: All new items are in queue')
   }
 }

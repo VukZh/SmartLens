@@ -7,13 +7,18 @@ import { MacroService } from "./macro.service";
 import { ScheduleModule } from "@nestjs/schedule";
 import { HttpModule } from "@nestjs/axios";
 import { CryptoService } from "../crypto/crypto.service";
+import { BullModule } from "@nestjs/bullmq";
+import { NewsProcessor } from "../queue/news.processor";
 
 @Module({
   imports: [
     HttpModule,
-    ScheduleModule.forRoot()
+    ScheduleModule.forRoot(),
+    BullModule.registerQueue({
+      name: 'news-sync'
+    })
   ],
-  providers: [NewsService, RssService, DBService, GeminiService, MacroService, CryptoService],
+  providers: [NewsService, RssService, DBService, GeminiService, MacroService, CryptoService, NewsProcessor],
   exports: [NewsService, MacroService, CryptoService]
 })
 

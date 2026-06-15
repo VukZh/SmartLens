@@ -11,6 +11,7 @@
   "dependencies": {
     "@google/genai": "^2.7.0",
     "@nestjs/axios": "^4.0.1",
+    "@nestjs/bullmq": "^11.0.4",
     "@nestjs/common": "^11.1.24",
     "@nestjs/core": "^11.1.24",
     "@nestjs/microservices": "^11.1.24",

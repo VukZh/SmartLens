@@ -132,6 +132,7 @@ export function TableCoins() {
           <Table verticalSpacing="sm" highlightOnHover>
             <Table.Thead>
               <Table.Tr>
+                <Table.Th w={30}>#</Table.Th>
                 <Table.Th>Asset</Table.Th>
                 <Table.Th>Price</Table.Th>
                 <Table.Th>1h Change</Table.Th>
@@ -139,7 +140,7 @@ export function TableCoins() {
                 <Table.Th>7d Change</Table.Th>
                 <Table.Th>Market Cap / FDV</Table.Th>
                 <Table.Th>Liquidity / Vol</Table.Th>
-                <Table.Th>Circ. Supply</Table.Th>
+                <Table.Th w={100}>Circ. Supply</Table.Th>
                 <Table.Th>Market Health</Table.Th>
               </Table.Tr>
             </Table.Thead>

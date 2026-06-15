@@ -21,6 +21,7 @@ export const GET_COINS = gql`
                 marketCapRank
                 high24h
                 low24h
+                marketCapRank
             }
         }
     }

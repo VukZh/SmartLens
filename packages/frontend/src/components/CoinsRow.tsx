@@ -18,7 +18,8 @@ import {
   getVolColor,
   getLiquidityScore,
   getVolatility,
-  getVolatilityScore
+  getVolatilityScore,
+  formatPrice
 } from "../lib/utils.tsx";
 
 
@@ -36,6 +37,9 @@ export const CoinRow = React.memo(({coin, onToggle, onAnalyse, t}: any) => {
 
   return (
     <Table.Tr>
+      <Table.Td>
+        <Text size='sm' c='dimmed' fw={700}>{marketData?.marketCapRank || '-'}</Text>
+      </Table.Td>
       <Table.Td style={{minWidth: '300px'}}>
         <Group gap="sm">
           <ActionIcon
@@ -71,7 +75,7 @@ export const CoinRow = React.memo(({coin, onToggle, onAnalyse, t}: any) => {
 
       <Table.Td>
         <Text fw={700}>
-          ${marketData?.price?.toLocaleString() || '0.00'}
+          {formatPrice(marketData?.price)}
         </Text>
       </Table.Td>
 
@@ -103,7 +107,7 @@ export const CoinRow = React.memo(({coin, onToggle, onAnalyse, t}: any) => {
 
       <Table.Td>
         <Badge variant="light" color={coin?.circulatingSupplyPercentage === 100 ? "gray" : "blue"}>
-          {coin?.circulatingSupplyPercentage?.toFixed(1) || '0.0'}
+          {coin?.circulatingSupplyPercentage?.toFixed(1) || '0.0'}%
         </Badge>
       </Table.Td>
 

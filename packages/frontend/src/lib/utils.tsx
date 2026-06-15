@@ -1,7 +1,8 @@
 import { Text } from '@mantine/core';
 
 export function formatNumber(num: number|null|undefined) {
-  if (!num) return '$00';
+  if (num === null || num === undefined) return '-';
+  if (num === 0) return '$0';
   return Intl.NumberFormat('en-US', {
     notation: 'compact',
     compactDisplay: 'short',
@@ -11,21 +12,18 @@ export function formatNumber(num: number|null|undefined) {
 }
 
 export function ColorText({num}: {num: number|null|undefined}) {
-  const cleanedNum = num || 0;
-  const color = cleanedNum > 0 ? 'green' : 'red';
+  if (num === null || num === undefined) return <Text size='sm' c='dimmed'>-</Text>;
+
+  const val = Number(num.toFixed(2));
+  let color = 'dimmed'
+  if (val > 0) color = 'green';
+  else if (val < 0) color = 'red';
+
   return (
     <Text c={color} fw={500} size="sm">
-      {cleanedNum > 0 ? '+' : ''}{cleanedNum.toFixed(2)}
+      {val > 0 ? '+' : ''}{val.toFixed(2)}
     </Text>
   )
-}
-
-export function getLiquidityColor(num: number) {
-  if (num < 0.01) return 'red';
-  if (num < 0.03) return 'orange';
-  if (num < 0.1) return 'blue';
-  if (num < 0.3) return 'green';
-  return 'cyan';
 }
 
 export function getVolatility(high: number|null, low: number|null, price: number|null) {
@@ -51,5 +49,17 @@ export function getScoreColor(score: number) {
   if (score >= 70) return 'green';
   if (score >= 30) return 'orange';
   return 'red';
+}
+
+export function formatPrice(num: number|null|undefined) {
+  if (num === null || num === undefined) return '-';
+  if (num === 0) return '$0.00';
+  const minFractionDigits = num < 1 ? (num < 0.0001 ? 8 : 4) : 2
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: minFractionDigits,
+    maximumFractionDigits: minFractionDigits,
+  }).format(num);
 }
 

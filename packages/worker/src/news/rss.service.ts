@@ -3,7 +3,13 @@ import Parser from "rss-parser";
 
 @Injectable()
 export class RssService {
-  private parser = new Parser()
+  private parser = new Parser({
+    timeout: 15000,
+    headers: {
+      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36',
+      'Accept': 'application/rss+xml, application/xml, text/xml; q=0.9, */*; q=0.8',
+    }
+  })
   async fetchFeed(url: string) {
     try {
       console.log(`🔍 RSS: Requesting ${url}...`)

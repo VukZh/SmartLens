@@ -9,7 +9,7 @@ export class NewsService {
     private gemini: GeminiService,
   ) {}
 
-  async getSemanticContext(query: string, limit: number = 4) {
+  async getSemanticContext(query: string, limit: number = 6) {
     const queryVector = await this.gemini.generateEmbedding(query);
     if (queryVector.length === 0) return [];
     const vectorStr = `[${queryVector.join(',')}]`;
@@ -18,7 +18,7 @@ export class NewsService {
       SELECT title, embeddings <=> ${vectorStr}::vector as distance
       FROM "News"
       WHERE "publishedAt" > NOW() - INTERVAL '7 days'
-      ORDER BY distance ASC LIMIT 4
+      ORDER BY distance ASC LIMIT 6
     `;
      console.log('RAG Distances:', results.map(r => `${r.title.substring(0,20)}...: ${r.distance}`));
 

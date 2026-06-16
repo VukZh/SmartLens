@@ -20,35 +20,27 @@ type Coin {
 
   """How many % currently in circulation"""
   circulatingSupplyPercentage: Float
+  currentPrice: Float
+  fdv: Float
+  high24h: Float
   id: ID!
   image: String
   isFavorite: Boolean
-  latestMarketData: MarketData
+
+  """Volume to market cap ratio"""
+  liquidityIndex: Float
+  low24h: Float
+  marketCap: Float
   marketCapChangePercentage24h: Float
   marketCapRank: Float
   maxSupply: Float
   name: String!
-  sparkline: [Float!]
-  symbol: String!
-  totalSupply: Float
-}
-
-type MarketData {
-  buyVolume: Float
-  fdv: Float
-  high24h: Float
-
-  """Volume to market cap ratio (Liquidity index)"""
-  liquidityIndex: Float
-  low24h: Float
-  marketCap: Float
-  marketCapRank: Int
-  openInterest: Float
-  price: Float
   priceChangePercentage1h: Float
   priceChangePercentage7d: Float
   priceChangePercentage24h: Float
-  sellVolume: Float
+  sparkline: [Float!]
+  symbol: String!
+  totalSupply: Float
   volume24h: Float
 }
 

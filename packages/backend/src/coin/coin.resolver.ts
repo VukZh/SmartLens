@@ -7,13 +7,13 @@ import {
   Float,
   Int,
   ResolveField,
-  Parent
+  Parent,
 } from '@nestjs/graphql';
 import { DBService } from '../db/db.service';
-import { CurrentUser } from "../auth/current-user.decorator";
+import { CurrentUser } from '../auth/current-user.decorator';
 import { Inject, UseGuards } from '@nestjs/common';
-import { GqlAuthOptionalGuard } from "../auth/gql-auth-optional.guard";
-import Redis from "ioredis";
+import { GqlAuthOptionalGuard } from '../auth/gql-auth-optional.guard';
+import Redis from 'ioredis';
 
 @ObjectType()
 class Coin {
@@ -47,11 +47,11 @@ class Coin {
   @Field(() => Float, { nullable: true })
   atl?: number;
 
-  @Field(() => Float, { nullable: true, description: 'How many % currently in circulation' })
+  @Field(() => Float, {
+    nullable: true,
+    description: 'How many % currently in circulation',
+  })
   circulatingSupplyPercentage?: number;
-
-  @Field(() => MarketData, { nullable: true })
-  latestMarketData?: any;
 
   @Field(() => Boolean, { nullable: true })
   isFavorite?: boolean;
@@ -61,30 +61,9 @@ class Coin {
 
   @Field(() => [Float], { nullable: true })
   sparkline?: number[];
-}
-
-@ObjectType()
-class MarketData {
-  @Field(() => Float, { nullable: true })
-  price?: number;
 
   @Field(() => Float, { nullable: true })
-  marketCap?: number;
-
-  @Field(() => Float, { nullable: true })
-  fdv?: number;
-
-  @Field(() => Float, { nullable: true })
-  volume24h?: number;
-
-  @Field(() => Float, { nullable: true })
-  openInterest?: number;
-
-  @Field(() => Float, { nullable: true })
-  buyVolume?: number;
-
-  @Field(() => Float, { nullable: true })
-  sellVolume?: number;
+  currentPrice?: number;
 
   @Field(() => Float, { nullable: true })
   priceChangePercentage24h?: number;
@@ -95,8 +74,14 @@ class MarketData {
   @Field(() => Float, { nullable: true })
   priceChangePercentage7d?: number;
 
-  @Field(() => Int, { nullable: true })
-  marketCapRank?: number;
+  @Field(() => Float, { nullable: true })
+  marketCap?: number;
+
+  @Field(() => Float, { nullable: true })
+  volume24h?: number;
+
+  @Field(() => Float, { nullable: true })
+  fdv?: number;
 
   @Field(() => Float, { nullable: true })
   high24h?: number;
@@ -104,18 +89,24 @@ class MarketData {
   @Field(() => Float, { nullable: true })
   low24h?: number;
 
-  @Field(() => Float, { nullable: true, description: 'Volume to market cap ratio (Liquidity index)' })
+  @Field(() => Float, {
+    nullable: true,
+    description: 'Volume to market cap ratio',
+  })
   liquidityIndex?: number;
 }
 
+
 @Resolver(() => Coin)
 export class CoinResolver {
-  constructor(private db: DBService, @Inject('REDIS_CLIENT') private readonly redis: Redis) {}
+  constructor(
+    private db: DBService,
+    @Inject('REDIS_CLIENT') private readonly redis: Redis,
+  ) {}
 
   @Query(() => [Coin])
   @UseGuards(GqlAuthOptionalGuard)
   async getCoins(@CurrentUser() user: any) {
-
     const cachedKey = user ? `coins:user:${user.id}` : 'coins:guest';
 
     try {
@@ -129,11 +120,12 @@ export class CoinResolver {
       console.error('Redis get error:', error);
     }
 
-    const coins = await this.db.coin.findMany({orderBy: {
+    const coins = await this.db.coin.findMany({
+      orderBy: {
         marketCapRank: 'asc',
-      }
+      },
     });
-    let favoriteIds: Set<string> = new Set()
+    let favoriteIds: Set<string> = new Set();
     if (user) {
       const favorites = await this.db.favorite.findMany({
         where: {
@@ -143,25 +135,12 @@ export class CoinResolver {
       });
       favoriteIds = new Set(favorites.map((fav) => fav.coinId));
     }
-    const result = coins
-      .map((coin) => {
-        return {
-          ...coin,
-          isFavorite: favoriteIds.has(coin.id),
-          latestMarketData: {
-            price: coin.currentPrice,
-            marketCap: coin.marketCap,
-            volume24h: coin.volume24h,
-            priceChangePercentage24h: coin.priceChangePercentage24h,
-            priceChangePercentage1h: coin.priceChangePercentage1h,
-            priceChangePercentage7d: coin.priceChangePercentage7d,
-            fdv: coin.fdv,
-            marketCapRank: coin.marketCapRank,
-            high24h: coin.high24h,
-            low24h: coin.low24h,
-          },
-        };
-      })
+    const result = coins.map((coin) => {
+      return {
+        ...coin,
+        isFavorite: favoriteIds.has(coin.id),
+      };
+    });
 
     try {
       await this.redis.set(cachedKey, JSON.stringify(result), 'EX', 60);
@@ -178,21 +157,17 @@ export class CoinResolver {
     if (!total || !coin.circulatingSupply) return 0;
     return (coin.circulatingSupply / total) * 100;
   }
-}
-
-@Resolver(() => MarketData)
-export class MarketDataResolver {
-  constructor(private db: DBService) {}
 
   @ResolveField(() => Float, { nullable: true })
-  liquidityIndex (@Parent() marketData: MarketData) {
-    if (!marketData.marketCap || !marketData.volume24h || marketData.marketCap === 0) return 0;
-    return marketData.volume24h/ marketData.marketCap;
+  liquidityIndex(@Parent() coin: Coin) {
+    if (
+      !coin.marketCap ||
+      !coin.volume24h ||
+      coin.marketCap === 0
+    )
+      return 0;
+    return coin.volume24h / coin.marketCap;
   }
-
 }
-
-
-
 
 

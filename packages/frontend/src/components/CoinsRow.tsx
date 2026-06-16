@@ -25,14 +25,13 @@ import { SparkTrend } from "./SparkTrend.tsx";
 
 
 export const CoinRow = React.memo(({coin, onToggle, onAnalyse}: any) => {
-  const marketData = coin.latestMarketData;
 
   const volValue = getVolatility(
-    marketData?.high24h || 0,
-    marketData?.low24h || 0,
-    marketData?.price || 0
+    coin?.high24h || 0,
+    coin?.low24h || 0,
+    coin?.currentPrice || 0
   );
-  const liq = marketData?.liquidityIndex || 0;
+  const liq = coin?.liquidityIndex || 0;
   const liqScore = getLiquidityScore(liq);
   const volScore = getVolatilityScore(volValue);
 
@@ -75,7 +74,7 @@ export const CoinRow = React.memo(({coin, onToggle, onAnalyse}: any) => {
       </Table.Td>
 
       <Table.Td>
-        <SparkTrend data={coin?.sparkline || []} color={marketData?.priceChangePercentage7d > 0 ? 'green' : 'red'}/>
+        <SparkTrend data={coin?.sparkline || []} color={coin?.priceChangePercentage7d > 0 ? 'green' : 'red'}/>
       </Table.Td>
 
       <Table.Td>
@@ -84,34 +83,34 @@ export const CoinRow = React.memo(({coin, onToggle, onAnalyse}: any) => {
 
       <Table.Td>
         <Text fw={700}>
-          {formatPrice(marketData?.price)}
+          {formatPrice(coin?.currentPrice)}
         </Text>
       </Table.Td>
 
       <Table.Td>
-        <ColorText num={marketData?.priceChangePercentage1h}/>
+        <ColorText num={coin?.priceChangePercentage1h}/>
       </Table.Td>
 
       <Table.Td>
-        <ColorText num={marketData?.priceChangePercentage24h}/>
+        <ColorText num={coin?.priceChangePercentage24h}/>
       </Table.Td>
 
       <Table.Td>
-        <ColorText num={marketData?.priceChangePercentage7d}/>
+        <ColorText num={coin?.priceChangePercentage7d}/>
       </Table.Td>
 
       <Table.Td>
-        <Tooltip label={`Exact: $${marketData?.marketCap?.toLocaleString() || '0.00'}`}>
+        <Tooltip label={`Exact: $${coin?.marketCap?.toLocaleString() || '0.00'}`}>
           <Text size='sm'>
-            {formatNumber(marketData?.marketCap)}
+            {formatNumber(coin?.marketCap)}
           </Text>
         </Tooltip>
-        <Text size='xs' c='dimmed'>FDV: {formatNumber(marketData?.fdv)}</Text>
+        <Text size='xs' c='dimmed'>FDV: {formatNumber(coin?.fdv)}</Text>
       </Table.Td>
 
       <Table.Td>
-        <Text size='sm' fw={700}>{(marketData?.liquidityIndex || 0).toFixed(4)}</Text>
-        <Text size='xs' c='dimmed'>Vol: {formatNumber(marketData?.volume24h)}</Text>
+        <Text size='sm' fw={700}>{(coin?.liquidityIndex || 0).toFixed(4)}</Text>
+        <Text size='xs' c='dimmed'>Vol: {formatNumber(coin?.volume24h)}</Text>
       </Table.Td>
 
       <Table.Td>

@@ -5,7 +5,7 @@ import { DbModule } from './db/db.module';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { join } from 'node:path';
-import { CoinResolver, MarketDataResolver } from './coin/coin.resolver';
+import { CoinResolver } from './coin/coin.resolver';
 import { CryptoModule } from './crypto/crypto.module';
 import { AuthModule } from './auth/auth.module';
 import { AiModule } from './ai/ai.module';
@@ -30,6 +30,6 @@ import { RedisModule } from "./redis/redis.module";
     }),
   ],
   controllers: [AppController],
-  providers: [AppService, CoinResolver, MarketDataResolver, FavoriteResolver],
+  providers: [AppService, CoinResolver, FavoriteResolver],
 })
 export class AppModule {}

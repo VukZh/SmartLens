@@ -36,17 +36,28 @@ export interface Coin {
   circulatingSupply?: Maybe<Scalars['Float']['output']>;
   /** How many % currently in circulation */
   circulatingSupplyPercentage?: Maybe<Scalars['Float']['output']>;
+  currentPrice?: Maybe<Scalars['Float']['output']>;
+  fdv?: Maybe<Scalars['Float']['output']>;
+  high24h?: Maybe<Scalars['Float']['output']>;
   id: Scalars['ID']['output'];
   image?: Maybe<Scalars['String']['output']>;
   isFavorite?: Maybe<Scalars['Boolean']['output']>;
   latestMarketData?: Maybe<MarketData>;
+  /** Volume to market cap ratio */
+  liquidityIndex?: Maybe<Scalars['Float']['output']>;
+  low24h?: Maybe<Scalars['Float']['output']>;
+  marketCap?: Maybe<Scalars['Float']['output']>;
   marketCapChangePercentage24h?: Maybe<Scalars['Float']['output']>;
   marketCapRank?: Maybe<Scalars['Float']['output']>;
   maxSupply?: Maybe<Scalars['Float']['output']>;
   name: Scalars['String']['output'];
+  priceChangePercentage1h?: Maybe<Scalars['Float']['output']>;
+  priceChangePercentage7d?: Maybe<Scalars['Float']['output']>;
+  priceChangePercentage24h?: Maybe<Scalars['Float']['output']>;
   sparkline?: Maybe<Array<Scalars['Float']['output']>>;
   symbol: Scalars['String']['output'];
   totalSupply?: Maybe<Scalars['Float']['output']>;
+  volume24h?: Maybe<Scalars['Float']['output']>;
 }
 
 export interface MarketData {
@@ -171,7 +182,7 @@ export interface DeleteNewsSourceMutation { deleteNewsSource: boolean }
 export type GetCoinsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export interface GetCoinsQuery { getCoins: Array<{ id: string, name: string, symbol: string, image: string | null, circulatingSupplyPercentage: number | null, isFavorite: boolean | null, marketCapRank: number | null, marketCapChangePercentage24h: number | null, sparkline: Array<number> | null, latestMarketData: { price: number | null, priceChangePercentage24h: number | null, priceChangePercentage1h: number | null, priceChangePercentage7d: number | null, marketCap: number | null, volume24h: number | null, fdv: number | null, liquidityIndex: number | null, marketCapRank: number | null, high24h: number | null, low24h: number | null } | null }> }
+export interface GetCoinsQuery { getCoins: Array<{ id: string, name: string, symbol: string, image: string | null, marketCapRank: number | null, currentPrice: number | null, priceChangePercentage1h: number | null, priceChangePercentage24h: number | null, priceChangePercentage7d: number | null, marketCap: number | null, volume24h: number | null, fdv: number | null, high24h: number | null, low24h: number | null, liquidityIndex: number | null, circulatingSupplyPercentage: number | null, marketCapChangePercentage24h: number | null, sparkline: Array<number> | null, isFavorite: boolean | null }> }
 
 export type GetNewsSourcesQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -329,24 +340,21 @@ export const GetCoinsDocument = gql`
     name
     symbol
     image
-    circulatingSupplyPercentage
-    isFavorite
     marketCapRank
+    currentPrice
+    priceChangePercentage1h
+    priceChangePercentage24h
+    priceChangePercentage7d
+    marketCap
+    volume24h
+    fdv
+    high24h
+    low24h
+    liquidityIndex
+    circulatingSupplyPercentage
     marketCapChangePercentage24h
     sparkline
-    latestMarketData {
-      price
-      priceChangePercentage24h
-      priceChangePercentage1h
-      priceChangePercentage7d
-      marketCap
-      volume24h
-      fdv
-      liquidityIndex
-      marketCapRank
-      high24h
-      low24h
-    }
+    isFavorite
   }
 }
     `;

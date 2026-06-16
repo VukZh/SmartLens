@@ -24,7 +24,7 @@ import {
 import { SparkTrend } from "./SparkTrend.tsx";
 
 
-export const CoinRow = React.memo(({coin, onToggle, onAnalyse, t}: any) => {
+export const CoinRow = React.memo(({coin, onToggle, onAnalyse}: any) => {
   const marketData = coin.latestMarketData;
 
   const volValue = getVolatility(
@@ -121,24 +121,24 @@ export const CoinRow = React.memo(({coin, onToggle, onAnalyse, t}: any) => {
       </Table.Td>
 
       <Table.Td style={{minWidth: '150px'}}>
-        <Tooltip
-          multiline
-          w={220}
-          withArrow
-          label={
-            <Stack gap={6} p={4}>
-              <Text size="xs" fw={700} c="blue">{t.title}</Text>
-              <div>
-                <Text size="xs" fw={700}>{t.liqTitle}</Text>
-                <Text size="xs" c="dimmed">{t.liqDesc}</Text>
-              </div>
-              <div>
-                <Text size="xs" fw={700}>{t.volTitle}</Text>
-                <Text size="xs" c="dimmed">{t.volDesc(volValue.toFixed(1))}</Text>
-              </div>
-            </Stack>
-          }
-        >
+        {/*<Tooltip*/}
+        {/*  multiline*/}
+        {/*  w={220}*/}
+        {/*  withArrow*/}
+        {/*  label={*/}
+        {/*    <Stack gap={6} p={4}>*/}
+        {/*      <Text size="xs" fw={700} c="blue">{t.title}</Text>*/}
+        {/*      <div>*/}
+        {/*        <Text size="xs" fw={700}>{t.liqTitle}</Text>*/}
+        {/*        <Text size="xs" c="dimmed">{t.liqDesc}</Text>*/}
+        {/*      </div>*/}
+        {/*      <div>*/}
+        {/*        <Text size="xs" fw={700}>{t.volTitle}</Text>*/}
+        {/*        <Text size="xs" c="dimmed">{t.volDesc(volValue.toFixed(1))}</Text>*/}
+        {/*      </div>*/}
+        {/*    </Stack>*/}
+        {/*  }*/}
+        {/*>*/}
           <Stack gap={4}>
             <div>
               <Group justify="space-between" mb={2}>
@@ -155,7 +155,7 @@ export const CoinRow = React.memo(({coin, onToggle, onAnalyse, t}: any) => {
               </Group>
             </div>
           </Stack>
-        </Tooltip>
+        {/*</Tooltip>*/}
       </Table.Td>
     </Table.Tr>
   );

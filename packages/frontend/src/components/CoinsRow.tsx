@@ -79,7 +79,7 @@ export const CoinRow = React.memo(({coin, onToggle, onAnalyse, t}: any) => {
       </Table.Td>
 
       <Table.Td>
-        <ColorText num={marketData?.priceChangePercentage24h}/>
+        <ColorText num={coin?.marketCapChangePercentage24h}/>
       </Table.Td>
 
       <Table.Td>

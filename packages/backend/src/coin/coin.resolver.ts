@@ -121,8 +121,9 @@ export class CoinResolver {
     try {
       const cachedCoins = await this.redis.get(cachedKey);
       if (cachedCoins) {
-        console.log('--- Cache Hit! ---');
-        return JSON.parse(cachedCoins);
+        const parsed = JSON.parse(cachedCoins);
+        console.log(`--- Cache Hit for ${user ? 'User' : 'Guest'} ---`);
+        return parsed;
       }
     } catch (error) {
       console.error('Redis get error:', error);

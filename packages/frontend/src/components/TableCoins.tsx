@@ -31,7 +31,9 @@ const tooltipMarketHealthTranslations = {
 };
 
 export function TableCoins() {
-  const {data, loading, error} = useGetCoinsQuery();
+  const {data, loading, error} = useGetCoinsQuery({
+    fetchPolicy: "cache-and-network",
+  });
   const logout = useAuthStore(state => state.logout);
 
   const [selectedCoin, setSelectedCoin] = useState<string|null>(null)

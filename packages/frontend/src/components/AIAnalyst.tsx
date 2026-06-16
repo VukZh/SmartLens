@@ -84,7 +84,7 @@ export function AiAnalyst({coinId, coinName, onClose, lang}: AiAnalystProps) {
             mr='20px'
             overlayProps={{
               backgroundOpacity: 0.5,
-              blur: 4
+              blur: 1
             }}
     >
       <Stack h='calc(100vh - 100px)' justify='space-between'>

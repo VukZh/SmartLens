@@ -93,26 +93,56 @@ export class CryptoService implements OnModuleInit {
           },
         });
 
-        await this.db.marketData.create({
-          data: {
-            coin: {
-              connect: {
-                id: coinData.id,
-              },
-            },
-            price: coinData.current_price,
-            marketCap: coinData.market_cap,
-            fdv: coinData.fully_diluted_valuation || null,
-            volume24h: coinData.total_volume,
-            priceChangePercentage24h: coinData.price_change_percentage_24h,
-            priceChangePercentage1h: coinData.price_change_percentage_1h_in_currency,
-            priceChangePercentage7d: coinData.price_change_percentage_7d_in_currency,
-            marketCapRank: coinData.market_cap_rank,
-            high24h: coinData.high_24h,
-            low24h: coinData.low_24h,
-          },
-        })
+        // await this.db.marketData.create({
+        //   data: {
+        //     coin: {
+        //       connect: {
+        //         id: coinData.id,
+        //       },
+        //     },
+        //     price: coinData.current_price,
+        //     marketCap: coinData.market_cap,
+        //     fdv: coinData.fully_diluted_valuation || null,
+        //     volume24h: coinData.total_volume,
+        //     priceChangePercentage24h: coinData.price_change_percentage_24h,
+        //     priceChangePercentage1h: coinData.price_change_percentage_1h_in_currency,
+        //     priceChangePercentage7d: coinData.price_change_percentage_7d_in_currency,
+        //     marketCapRank: coinData.market_cap_rank,
+        //     high24h: coinData.high_24h,
+        //     low24h: coinData.low_24h,
+        //   },
+        // })
       }
+
+      const currentTopIds = data.map((coinData: any) => coinData.id);
+
+      await this.db.coin.updateMany({
+        where: {
+          id: {
+            notIn: currentTopIds,
+          },
+          marketCapRank: {
+            not: null,
+          }
+        },
+        data: {
+          marketCapRank: null,
+        },
+      });
+
+      await this.db.coin.deleteMany({
+        where: {
+          id: {
+            notIn: currentTopIds,
+          },
+          favorites: {
+            none: {}
+          },
+          alerts: {
+            none: {}
+          }
+        },
+      });
 
       this.logger.log("Top coins data saved to database");
 

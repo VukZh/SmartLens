@@ -9,6 +9,7 @@ import { HttpModule } from "@nestjs/axios";
 import { CryptoService } from "../crypto/crypto.service";
 import { BullModule } from "@nestjs/bullmq";
 import { NewsProcessor } from "../queue/news.processor";
+import { EconomicCalendarService } from "./economic-calendar.service";
 
 @Module({
   imports: [
@@ -18,7 +19,7 @@ import { NewsProcessor } from "../queue/news.processor";
       name: 'news-sync'
     })
   ],
-  providers: [NewsService, RssService, DBService, GeminiService, MacroService, CryptoService, NewsProcessor],
+  providers: [NewsService, RssService, DBService, GeminiService, MacroService, CryptoService, NewsProcessor, EconomicCalendarService],
   exports: [NewsService, MacroService, CryptoService]
 })
 

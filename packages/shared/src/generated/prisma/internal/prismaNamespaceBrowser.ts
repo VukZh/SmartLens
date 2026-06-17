@@ -60,7 +60,8 @@ export const ModelName = {
   MarketData: 'MarketData',
   NewsSource: 'NewsSource',
   ChatMessage: 'ChatMessage',
-  GlobalMacro: 'GlobalMacro'
+  GlobalMacro: 'GlobalMacro',
+  EconomicEvent: 'EconomicEvent'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -228,6 +229,21 @@ export const GlobalMacroScalarFieldEnum = {
 } as const
 
 export type GlobalMacroScalarFieldEnum = (typeof GlobalMacroScalarFieldEnum)[keyof typeof GlobalMacroScalarFieldEnum]
+
+
+export const EconomicEventScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  country: 'country',
+  date: 'date',
+  impact: 'impact',
+  forecast: 'forecast',
+  previous: 'previous',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EconomicEventScalarFieldEnum = (typeof EconomicEventScalarFieldEnum)[keyof typeof EconomicEventScalarFieldEnum]
 
 
 export const SortOrder = {

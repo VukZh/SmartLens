@@ -161,3 +161,18 @@ model GlobalMacro {
   oil               Float?
   updatedAt         DateTime @updatedAt
 }
+
+model EconomicEvent {
+  id        String   @id @default(uuid())
+  title     String
+  country   String
+  date      DateTime
+  impact    String
+  forecast  String?
+  previous  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([title, date])
+  @@index([date])
+}

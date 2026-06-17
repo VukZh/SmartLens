@@ -153,24 +153,39 @@ export class AiService {
       console.error('Error fetching macro context from Redis:', error);
     }
 
-    // const macro = await this.db.globalMacro.findUnique({
-    //   where: {
-    //     id: 'singleton',
-    //   },
-    // });
+    const calendarKey = `global:calendar`;
+    let calendarContext = '';
 
-    // macroContext = macro
-    //   ? `
-    //   GLOBAL MARKET CONTEXT (Macro):
-    //   - Fear & Greed Index: ${macro.fearAndGreedIndex}/100
-    //   - S&P 500: ${macro.sp500}
-    //   - Nasdaq 100: ${macro.nasdaq}
-    //   - Russell 2000: ${macro.russell}
-    //   - US Dollar Index (DXY): ${macro.dxy}
-    //   - Gold: $${macro.gold}
-    //   - Oil (WTI): $${macro.oil}
-    // `
-    //   : 'Global macro data is currently unavailable.';
+    try {
+
+      const cachedCalendar = await this.redis.get(calendarKey);
+      if (cachedCalendar) {
+        calendarContext = cachedCalendar;
+        console.log('Using cached calendar context');
+      } else {
+
+        const now = new Date();
+        const futureDate = new Date(now.getTime() + 4 * 24 * 60 * 60 * 1000);
+
+        const events = await this.db.economicEvent.findMany({
+          where: {
+            date : {
+              gte: now,
+              lte: futureDate,
+            },
+          },
+          orderBy: {
+            date: 'asc',
+          },
+          take: 5,
+        });
+        calendarContext = events.length > 0 ? `UPCOMING HIGH-IMPACT ECONOMIC EVENTS:\n${events.map((event) => `- ${event.date.toISOString().split('T')[0]}: ${event.title} (USD). Forecast: ${event.forecast || 'N/A'}, Prev: ${event.previous || 'N/A'}`).join('\n')}` : 'No upcoming high-impact economic events.';
+        await this.redis.set(calendarKey, calendarContext, 'EX', 600)
+      }
+
+    } catch (error) {
+      console.error('Error fetching calendar context:', error);
+    }
 
     while (attempts < maxAttempts) {
       try {
@@ -187,6 +202,7 @@ export class AiService {
                     marketContext,
                     newsContext,
                     macroContext,
+                    calendarContext,
                   ),
                 },
               ],
@@ -227,6 +243,7 @@ export class AiService {
     marketContext: string,
     newsContext: string,
     macroContext: string,
+    calendarContext: string,
   ) {
     const now = new Date().toISOString().split('T')[0];
 
@@ -237,6 +254,8 @@ export class AiService {
           Today's date: ${now}
    
           ${macroContext}
+          
+          ${calendarContext}
    
           MARKET DATA (Current values):
           ${marketContext}

@@ -393,7 +393,8 @@ export const ModelName = {
   MarketData: 'MarketData',
   NewsSource: 'NewsSource',
   ChatMessage: 'ChatMessage',
-  GlobalMacro: 'GlobalMacro'
+  GlobalMacro: 'GlobalMacro',
+  EconomicEvent: 'EconomicEvent'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -409,7 +410,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "coin" | "favorite" | "alert" | "news" | "ohlcv" | "marketData" | "newsSource" | "chatMessage" | "globalMacro"
+    modelProps: "user" | "coin" | "favorite" | "alert" | "news" | "ohlcv" | "marketData" | "newsSource" | "chatMessage" | "globalMacro" | "economicEvent"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1153,6 +1154,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    EconomicEvent: {
+      payload: Prisma.$EconomicEventPayload<ExtArgs>
+      fields: Prisma.EconomicEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EconomicEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EconomicEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EconomicEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EconomicEventPayload>
+        }
+        findFirst: {
+          args: Prisma.EconomicEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EconomicEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EconomicEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EconomicEventPayload>
+        }
+        findMany: {
+          args: Prisma.EconomicEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EconomicEventPayload>[]
+        }
+        create: {
+          args: Prisma.EconomicEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EconomicEventPayload>
+        }
+        createMany: {
+          args: Prisma.EconomicEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EconomicEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EconomicEventPayload>[]
+        }
+        delete: {
+          args: Prisma.EconomicEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EconomicEventPayload>
+        }
+        update: {
+          args: Prisma.EconomicEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EconomicEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.EconomicEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EconomicEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EconomicEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EconomicEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.EconomicEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EconomicEventPayload>
+        }
+        aggregate: {
+          args: Prisma.EconomicEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEconomicEvent>
+        }
+        groupBy: {
+          args: Prisma.EconomicEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EconomicEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EconomicEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EconomicEventCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1341,6 +1416,21 @@ export const GlobalMacroScalarFieldEnum = {
 } as const
 
 export type GlobalMacroScalarFieldEnum = (typeof GlobalMacroScalarFieldEnum)[keyof typeof GlobalMacroScalarFieldEnum]
+
+
+export const EconomicEventScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  country: 'country',
+  date: 'date',
+  impact: 'impact',
+  forecast: 'forecast',
+  previous: 'previous',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EconomicEventScalarFieldEnum = (typeof EconomicEventScalarFieldEnum)[keyof typeof EconomicEventScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1555,6 +1645,7 @@ export type GlobalOmitConfig = {
   newsSource?: Prisma.NewsSourceOmit
   chatMessage?: Prisma.ChatMessageOmit
   globalMacro?: Prisma.GlobalMacroOmit
+  economicEvent?: Prisma.EconomicEventOmit
 }
 
 /* Types for Logging */

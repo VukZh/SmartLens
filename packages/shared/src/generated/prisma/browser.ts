@@ -67,3 +67,8 @@ export type ChatMessage = Prisma.ChatMessageModel
  * 
  */
 export type GlobalMacro = Prisma.GlobalMacroModel
+/**
+ * Model EconomicEvent
+ * 
+ */
+export type EconomicEvent = Prisma.EconomicEventModel

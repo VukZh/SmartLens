@@ -8,27 +8,16 @@ import { useAuthStore } from "../store/authStore.ts";
 import { useCallback, useMemo, useState } from "react";
 import { AiAnalyst } from "./AIAnalyst.tsx";
 import { useLocalStorage } from "@mantine/hooks";
-import { IconInfoCircle, IconSettings, IconStar, IconStarFilled } from "@tabler/icons-react";
+import {
+  IconChevronDown,
+  IconChevronUp,
+  IconInfoCircle, IconSelector,
+  IconSettings,
+  IconStar,
+  IconStarFilled
+} from "@tabler/icons-react";
 import { SourceModal } from "./SourceModal.tsx";
 import { CoinRow } from "./CoinsRow.tsx";
-
-
-// const tooltipMarketHealthTranslations = {
-//   en: {
-//     title: "MARKET HEALTH ANALYSIS",
-//     liqTitle: "💧 LIQUIDITY (Market Depth)",
-//     liqDesc: "High % means it's safe to buy/sell large amounts. Low % means your trade might 'crash' the price.",
-//     volTitle: "⚡ VOLATILITY (Price Swing)",
-//     volDesc: (val: string) => `Daily range: ${val}%. High % = Rollercoaster (High risk/reward). Low % = Stable price.`
-//   },
-//   ru: {
-//     title: "АНАЛИЗ ЗДОРОВЬЯ РЫНКА",
-//     liqTitle: "💧 ЛИКВИДНОСТЬ (Глубина рынка)",
-//     liqDesc: "Высокий % означает безопасность крупных сделок. Низкий % — риск сильного влияния на цену.",
-//     volTitle: "⚡ ВОЛАТИЛЬНОСТЬ (Колебания цены)",
-//     volDesc: (val: string) => `Размах дня: ${val}%. Высокий % = «Американские горки» (Высокий риск/доход). Низкий % = Стабильная цена.`
-//   }
-// };
 
 export function TableCoins() {
   const {data, loading, error} = useGetCoinsQuery({
@@ -39,17 +28,31 @@ export function TableCoins() {
   const [selectedCoin, setSelectedCoin] = useState<string|null>(null)
   const [selectedCoinId, setSelectedCoinId] = useState<string|null>(null)
 
+  const [sortKey, setSortKey] = useState<string>('marketCapRank');
+  const [sortOrder, setSortOrder] = useState<'asc'|'desc'>('asc');
+
   const [showFavorite, setShowFavorite] = useState<boolean>(false);
 
-  const filteredCoins = useMemo(() => {
-    return data?.getCoins.filter((coin) => {
-      return (!(showFavorite && !coin.isFavorite))
+
+  const sortedAndFilteredCoins = useMemo(() => {
+    if (!data?.getCoins) return [];
+    const filteredCoins = data?.getCoins.filter((coin) => {
+      return (!showFavorite || coin.isFavorite)
     })
-  }, [data?.getCoins, showFavorite])
+    return [...filteredCoins].sort((a, b) => {
+      const valA = (a as any)[sortKey] ?? 0;
+      const valB = (b as any)[sortKey] ?? 0;
+      if (sortOrder === 'asc') {
+        return valA > valB ? 1 : -1;
+      } else {
+        return valA < valB ? 1 : -1;
+      }
+    })
+  }, [data?.getCoins, showFavorite, sortKey, sortOrder])
 
   const [handleToggleFavorite] = useToggleFavoriteMutation({
     optimisticResponse: (vars) => ({
-      toggleFavorite: !filteredCoins?.find(coin => coin.id === vars.coinId)?.isFavorite
+      toggleFavorite: !sortedAndFilteredCoins?.find(coin => coin.id === vars.coinId)?.isFavorite
     }),
     update(cache, {data}, {variables}) {
       if (!variables?.coinId) return;
@@ -72,14 +75,19 @@ export function TableCoins() {
     setSelectedCoinId(id);
   }, []);
 
-  // const t = useMemo(() => {
-  //   return lang === 'en' ? tooltipMarketHealthTranslations.en : tooltipMarketHealthTranslations.ru;
-  // }, [lang])
+  const handleSort = (key: string) => {
+    if (sortKey === key) {
+      setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortKey(key);
+      setSortOrder('desc');
+    }
+  }
 
   if (loading) return <Center h="100vh"><Loader size="xl"/></Center>;
   if (error) return <Center h="100vh"><Text c="red">Error: {error.message}</Text></Center>;
 
-  const rows = (filteredCoins ?? []).map((coin) => {
+  const rows = (sortedAndFilteredCoins ?? []).map((coin) => {
     return <CoinRow
       key={coin.id}
       coin={coin}
@@ -135,17 +143,17 @@ export function TableCoins() {
           <Table verticalSpacing="sm" highlightOnHover>
             <Table.Thead>
               <Table.Tr>
-                <Table.Th w={30}>#11</Table.Th>
+                <SortableHeader label="#" sortKey="marketCapRank" currentSortKey={sortKey} sortOrder={sortOrder} onSort={handleSort}/>
                 <Table.Th>Asset</Table.Th>
                 <Table.Th>Last 7 Days</Table.Th>
                 <Table.Th>Market Cap Change (24h)</Table.Th>
                 <Table.Th>Price</Table.Th>
-                <Table.Th>1h Change</Table.Th>
-                <Table.Th>24h Change</Table.Th>
-                <Table.Th>7d Change</Table.Th>
+                <SortableHeader label="1h Change" sortKey="priceChangePercentage1h" currentSortKey={sortKey} sortOrder={sortOrder} onSort={handleSort}/>
+                <SortableHeader label="24h Change" sortKey="priceChangePercentage24h" currentSortKey={sortKey} sortOrder={sortOrder} onSort={handleSort}/>
+                <SortableHeader label="7d Change" sortKey="priceChangePercentage7d" currentSortKey={sortKey} sortOrder={sortOrder} onSort={handleSort}/>
                 <Table.Th><HeaderInfo label="Market Cap / FDV" info={ci.mcap}/></Table.Th>
                 <Table.Th><HeaderInfo label="Liquidity / Vol" info={ci.liquidity}/></Table.Th>
-                <Table.Th><HeaderInfo label="Circ. Supply" info={ci.supply}/></Table.Th>
+                <SortableHeader label="Circ. Supply" sortKey="circulatingSupplyPercentage" currentSortKey={sortKey} sortOrder={sortOrder} onSort={handleSort}/>
                 <Table.Th><HeaderInfo label="Market Health" info={ci.health}/></Table.Th>
               </Table.Tr>
             </Table.Thead>
@@ -192,3 +200,26 @@ const columnInfo = (lang: 'en'|'ru') => {
 
   })
 };
+
+function SortableHeader({label, sortKey, currentSortKey, sortOrder, onSort}: any) {
+  const isSorted = sortKey === currentSortKey;
+
+  return (
+    <Table.Th
+      onClick={() => onSort(sortKey)}
+      style={{cursor: 'pointer', userSelect: 'none'}}
+    >
+      <Group gap={4} wrap="nowrap" align='center'>
+        <Text size="sm" fw={700}>{label}</Text>
+        <div style={{display: 'inline-flex', flexShrink: 0}}>
+          {isSorted ? (
+            sortOrder === 'asc' ? <IconChevronUp size={16} color='cyan'/> : <IconChevronDown size={16} color='cyan'/>
+          ) : (
+            <IconSelector size={18} />
+          )}
+        </div>
+
+      </Group>
+    </Table.Th>
+  );
+}

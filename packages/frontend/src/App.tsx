@@ -1,7 +1,7 @@
 import './App.css'
-import { TableCoins } from "./components/tableCoins.tsx";
+import { TableCoins } from "./components/TableCoins.tsx";
 import { useAuthStore } from "./store/authStore.ts";
-import { AuthForm } from "./components/authForm.tsx";
+import { AuthForm } from "./components/AuthForm.tsx";
 
 function App() {
 

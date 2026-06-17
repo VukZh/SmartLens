@@ -42,7 +42,6 @@ export interface Coin {
   id: Scalars['ID']['output'];
   image?: Maybe<Scalars['String']['output']>;
   isFavorite?: Maybe<Scalars['Boolean']['output']>;
-  latestMarketData?: Maybe<MarketData>;
   /** Volume to market cap ratio */
   liquidityIndex?: Maybe<Scalars['Float']['output']>;
   low24h?: Maybe<Scalars['Float']['output']>;
@@ -57,24 +56,6 @@ export interface Coin {
   sparkline?: Maybe<Array<Scalars['Float']['output']>>;
   symbol: Scalars['String']['output'];
   totalSupply?: Maybe<Scalars['Float']['output']>;
-  volume24h?: Maybe<Scalars['Float']['output']>;
-}
-
-export interface MarketData {
-  buyVolume?: Maybe<Scalars['Float']['output']>;
-  fdv?: Maybe<Scalars['Float']['output']>;
-  high24h?: Maybe<Scalars['Float']['output']>;
-  /** Volume to market cap ratio (Liquidity index) */
-  liquidityIndex?: Maybe<Scalars['Float']['output']>;
-  low24h?: Maybe<Scalars['Float']['output']>;
-  marketCap?: Maybe<Scalars['Float']['output']>;
-  marketCapRank?: Maybe<Scalars['Int']['output']>;
-  openInterest?: Maybe<Scalars['Float']['output']>;
-  price?: Maybe<Scalars['Float']['output']>;
-  priceChangePercentage1h?: Maybe<Scalars['Float']['output']>;
-  priceChangePercentage7d?: Maybe<Scalars['Float']['output']>;
-  priceChangePercentage24h?: Maybe<Scalars['Float']['output']>;
-  sellVolume?: Maybe<Scalars['Float']['output']>;
   volume24h?: Maybe<Scalars['Float']['output']>;
 }
 
@@ -195,6 +176,11 @@ export type LoginMutationVariables = Exact<{
 
 
 export interface LoginMutation { login: { accessToken: string, refreshToken: string, user: { id: string, email: string } } }
+
+export type MeQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export interface MeQuery { me: { id: string } }
 
 export type RefreshTokenMutationVariables = Exact<{
   refreshToken: string;
@@ -476,6 +462,48 @@ export function useLoginMutation(baseOptions?: ApolloReactHooks.MutationHookOpti
 export type LoginMutationHookResult = ReturnType<typeof useLoginMutation>;
 export type LoginMutationResult = ApolloReactCommon.MutationResult<LoginMutation>;
 export type LoginMutationOptions = ApolloReactCommon.BaseMutationOptions<LoginMutation, LoginMutationVariables>;
+export const MeDocument = gql`
+    query Me {
+  me {
+    id
+  }
+}
+    `;
+
+/**
+ * __useMeQuery__
+ *
+ * To run a query within a React component, call `useMeQuery` and pass it any options that fit your needs.
+ * When your component renders, `useMeQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useMeQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useMeQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<MeQuery, MeQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return ApolloReactHooks.useQuery<MeQuery, MeQueryVariables>(MeDocument, options);
+      }
+export function useMeLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<MeQuery, MeQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useLazyQuery<MeQuery, MeQueryVariables>(MeDocument, options);
+        }
+// @ts-ignore
+export function useMeSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<MeQuery, MeQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<MeQuery, MeQueryVariables>;
+export function useMeSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<MeQuery, MeQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<MeQuery | undefined, MeQueryVariables>;
+export function useMeSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<MeQuery, MeQueryVariables>) {
+          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useSuspenseQuery<MeQuery, MeQueryVariables>(MeDocument, options);
+        }
+export type MeQueryHookResult = ReturnType<typeof useMeQuery>;
+export type MeLazyQueryHookResult = ReturnType<typeof useMeLazyQuery>;
+export type MeSuspenseQueryHookResult = ReturnType<typeof useMeSuspenseQuery>;
+export type MeQueryResult = ApolloReactCommon.QueryResult<MeQuery, MeQueryVariables>;
 export const RefreshTokenDocument = gql`
     mutation RefreshToken($refreshToken: String!, $userId: String!) {
   refreshTokens(refreshToken: $refreshToken, userId: $userId) {

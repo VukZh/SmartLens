@@ -8,7 +8,7 @@ const httpLink = new HttpLink({
 
 const authLink = new ApolloLink((operation, forward) => {
   const token = useAuthStore.getState().accessToken;
-  operation.setContext(({ headers = {} }) => ({
+  operation.setContext(({headers = {}}) => ({
     headers: {
       ...headers,
       Authorization: token ? `Bearer ${token}` : '',
@@ -17,23 +17,34 @@ const authLink = new ApolloLink((operation, forward) => {
   return forward(operation);
 });
 
-let pendingRefreshPromise: Promise<any> | null = null;
+let pendingRefreshPromise: Promise<any>|null = null;
 
 const errorLink = new ApolloLink((operation, forward) => {
+
+  if (operation.operationName === 'RefreshToken') {
+    return forward(operation);
+  }
+
   return new Observable((observer) => {
     let handle: any;
     let isRefreshing = false;
-    
+
     handle = forward(operation).subscribe({
       next: (result) => {
         const hasAuthError = result.errors?.some(
-          (err) => err.message === 'Unauthorized' || err.extensions?.code === 'UNAUTHENTICATED'
+          (err) => {
+            const msg = err.message.toLowerCase();
+            return msg.includes('unauthorized') ||
+              msg.includes('user not found') ||
+              msg.includes('access denied') ||
+              err.extensions?.code === 'UNAUTHENTICATED'
+          }
         );
 
         if (hasAuthError) {
           isRefreshing = true;
-          const { refreshToken, user, logout, setAuth } = useAuthStore.getState();
-          
+          const {refreshToken, user, logout, setAuth} = useAuthStore.getState();
+
           if (!refreshToken || !user) {
             logout();
             observer.next(result);
@@ -57,7 +68,7 @@ const errorLink = new ApolloLink((operation, forward) => {
             });
           }
 
-          pendingRefreshPromise!.then(({ data }: {data: any}) => {
+          pendingRefreshPromise!.then(({data}: {data: any}) => {
             if (data?.refreshTokens) {
               const {
                 accessToken: newAccessToken,
@@ -67,7 +78,7 @@ const errorLink = new ApolloLink((operation, forward) => {
 
               setAuth(newUser, newAccessToken, newRefreshToken);
 
-              operation.setContext(({ headers = {} }) => ({
+              operation.setContext(({headers = {}}) => ({
                 headers: {
                   ...headers,
                   Authorization: `Bearer ${newAccessToken}`,
@@ -81,10 +92,10 @@ const errorLink = new ApolloLink((operation, forward) => {
               observer.complete();
             }
           })
-          .catch((err: Error) => {
-            logout();
-            observer.error(err);
-          });
+            .catch((err: Error) => {
+              logout();
+              observer.error(err);
+            });
         } else {
           observer.next(result);
         }

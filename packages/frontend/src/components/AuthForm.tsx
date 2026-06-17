@@ -58,7 +58,7 @@ export function AuthForm() {
   }
 
   return (
-    <Container size="md" my="md">
+    <Container size="xs" my="md">
       <Title ta="center" fw={900}>
         SmartLens
       </Title>

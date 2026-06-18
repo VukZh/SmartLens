@@ -18,6 +18,7 @@ import {
 } from "@tabler/icons-react";
 import { SourceModal } from "./SourceModal.tsx";
 import { CoinRow } from "./CoinsRow.tsx";
+import { MacroPanel } from "./MacroPanel.tsx";
 
 export function TableCoins() {
   const {data, loading, error} = useGetCoinsQuery({
@@ -99,9 +100,9 @@ export function TableCoins() {
   const ci = columnInfo(lang);
 
   return (
-    <AppShell header={{height: 60}} padding="md">
+    <AppShell header={{height: 60}} padding="md" layout='alt'>
       <AppShell.Header p="sm">
-        <Container size="lg">
+        <Container fluid>
           <Group justify="space-between">
             <Title order={3}>SmartLens</Title>
             <Group gap="md">
@@ -137,10 +138,25 @@ export function TableCoins() {
           </Group>
         </Container>
       </AppShell.Header>
-
       <AppShell.Main>
-        <Container size="xl" mt="md">
-          <Table verticalSpacing="sm" highlightOnHover>
+        <Container fluid mt="md">
+          <MacroPanel />
+
+          <Table verticalSpacing="sm" highlightOnHover layout="fixed" stickyHeader stickyHeaderOffset={60}>
+            <colgroup>
+              <col style={{ width: '50px' }} />
+              <col style={{ width: '180px' }} />
+              <col style={{ width: '140px' }} />
+              <col style={{ width: '130px' }} />
+              <col style={{ width: '130px' }} />
+              <col style={{ width: '100px' }} />
+              <col style={{ width: '100px' }} />
+              <col style={{ width: '100px' }} />
+              <col style={{ width: '160px' }} />
+              <col style={{ width: '160px' }} />
+              <col style={{ width: '120px' }} />
+              <col style={{ width: '160px' }} />
+            </colgroup>
             <Table.Thead>
               <Table.Tr>
                 <SortableHeader label="#" sortKey="marketCapRank" currentSortKey={sortKey} sortOrder={sortOrder} onSort={handleSort}/>
@@ -159,6 +175,7 @@ export function TableCoins() {
             </Table.Thead>
             <Table.Tbody>{rows}</Table.Tbody>
           </Table>
+
         </Container>
       </AppShell.Main>
       <SourceModal opened={sourcesOpened} onClose={() => setSourcesOpened(false)}/>

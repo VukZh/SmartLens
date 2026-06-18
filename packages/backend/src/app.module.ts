@@ -11,6 +11,7 @@ import { AuthModule } from './auth/auth.module';
 import { AiModule } from './ai/ai.module';
 import { FavoriteResolver } from "./coin/favorite.resolver";
 import { RedisModule } from "./redis/redis.module";
+import { MacroModule } from "./macro/macro.module";
 
 @Module({
   imports: [
@@ -19,6 +20,7 @@ import { RedisModule } from "./redis/redis.module";
     AiModule,
     AuthModule,
     RedisModule,
+    MacroModule,
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
       autoSchemaFile: join('src/schema.gql'),

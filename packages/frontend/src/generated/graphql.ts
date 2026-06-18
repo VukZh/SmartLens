@@ -17,6 +17,8 @@ export interface Scalars {
   Boolean: { input: boolean; output: boolean; }
   Int: { input: number; output: number; }
   Float: { input: number; output: number; }
+  /** A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format. */
+  DateTime: { input: unknown; output: unknown; }
 }
 
 export interface AuthInput {
@@ -57,6 +59,27 @@ export interface Coin {
   symbol: Scalars['String']['output'];
   totalSupply?: Maybe<Scalars['Float']['output']>;
   volume24h?: Maybe<Scalars['Float']['output']>;
+}
+
+export interface EconomicEvent {
+  country: Scalars['String']['output'];
+  date: Scalars['DateTime']['output'];
+  forecast?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  impact: Scalars['String']['output'];
+  previous?: Maybe<Scalars['String']['output']>;
+  title: Scalars['String']['output'];
+}
+
+export interface GlobalMacro {
+  dxy?: Maybe<Scalars['Float']['output']>;
+  fearAndGreedIndex?: Maybe<Scalars['Int']['output']>;
+  gold?: Maybe<Scalars['Float']['output']>;
+  nasdaq?: Maybe<Scalars['Float']['output']>;
+  oil?: Maybe<Scalars['Float']['output']>;
+  russell?: Maybe<Scalars['Float']['output']>;
+  sp500?: Maybe<Scalars['Float']['output']>;
+  updatedAt: Scalars['DateTime']['output'];
 }
 
 export interface Mutation {
@@ -117,6 +140,8 @@ export interface NewsSource {
 export interface Query {
   askAI: Scalars['String']['output'];
   getCoins: Array<Coin>;
+  getEconomicCalendar: Array<EconomicEvent>;
+  getGlobalMacro: GlobalMacro;
   getNewsSources: Array<NewsSource>;
   me: UserType;
 }
@@ -176,6 +201,11 @@ export type LoginMutationVariables = Exact<{
 
 
 export interface LoginMutation { login: { accessToken: string, refreshToken: string, user: { id: string, email: string } } }
+
+export type GetMacroQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export interface GetMacroQuery { getGlobalMacro: { dxy: number | null, gold: number | null, oil: number | null, sp500: number | null, russell: number | null, nasdaq: number | null, fearAndGreedIndex: number | null, updatedAt: unknown }, getEconomicCalendar: Array<{ id: string, title: string, country: string, date: unknown, impact: string, forecast: string | null, previous: string | null }> }
 
 export type MeQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -462,6 +492,64 @@ export function useLoginMutation(baseOptions?: ApolloReactHooks.MutationHookOpti
 export type LoginMutationHookResult = ReturnType<typeof useLoginMutation>;
 export type LoginMutationResult = ApolloReactCommon.MutationResult<LoginMutation>;
 export type LoginMutationOptions = ApolloReactCommon.BaseMutationOptions<LoginMutation, LoginMutationVariables>;
+export const GetMacroDocument = gql`
+    query GetMacro {
+  getGlobalMacro {
+    dxy
+    gold
+    oil
+    sp500
+    russell
+    nasdaq
+    fearAndGreedIndex
+    updatedAt
+  }
+  getEconomicCalendar {
+    id
+    title
+    country
+    date
+    impact
+    forecast
+    previous
+  }
+}
+    `;
+
+/**
+ * __useGetMacroQuery__
+ *
+ * To run a query within a React component, call `useGetMacroQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetMacroQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetMacroQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetMacroQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<GetMacroQuery, GetMacroQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return ApolloReactHooks.useQuery<GetMacroQuery, GetMacroQueryVariables>(GetMacroDocument, options);
+      }
+export function useGetMacroLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<GetMacroQuery, GetMacroQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useLazyQuery<GetMacroQuery, GetMacroQueryVariables>(GetMacroDocument, options);
+        }
+// @ts-ignore
+export function useGetMacroSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<GetMacroQuery, GetMacroQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<GetMacroQuery, GetMacroQueryVariables>;
+export function useGetMacroSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<GetMacroQuery, GetMacroQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<GetMacroQuery | undefined, GetMacroQueryVariables>;
+export function useGetMacroSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<GetMacroQuery, GetMacroQueryVariables>) {
+          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useSuspenseQuery<GetMacroQuery, GetMacroQueryVariables>(GetMacroDocument, options);
+        }
+export type GetMacroQueryHookResult = ReturnType<typeof useGetMacroQuery>;
+export type GetMacroLazyQueryHookResult = ReturnType<typeof useGetMacroLazyQuery>;
+export type GetMacroSuspenseQueryHookResult = ReturnType<typeof useGetMacroSuspenseQuery>;
+export type GetMacroQueryResult = ApolloReactCommon.QueryResult<GetMacroQuery, GetMacroQueryVariables>;
 export const MeDocument = gql`
     query Me {
   me {

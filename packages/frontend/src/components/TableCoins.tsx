@@ -5,7 +5,7 @@ import {
   SegmentedControl, ActionIcon, Tooltip
 } from "@mantine/core";
 import { useAuthStore } from "../store/authStore.ts";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useState } from "react";
 import { AiAnalyst } from "./AIAnalyst.tsx";
 import { useLocalStorage } from "@mantine/hooks";
 import {
@@ -21,9 +21,7 @@ import { CoinRow } from "./CoinsRow.tsx";
 import { MacroPanel } from "./MacroPanel.tsx";
 
 export function TableCoins() {
-  const {data, loading, error} = useGetCoinsQuery({
-    fetchPolicy: "cache-and-network",
-  });
+
   const logout = useAuthStore(state => state.logout);
 
   const [selectedCoin, setSelectedCoin] = useState<string|null>(null)
@@ -34,26 +32,69 @@ export function TableCoins() {
 
   const [showFavorite, setShowFavorite] = useState<boolean>(false);
 
+  const [page, setPage] = useState<number>(1);
+  const [limit, setLimit] = useState<number>(50);
 
-  const sortedAndFilteredCoins = useMemo(() => {
-    if (!data?.getCoins) return [];
-    const filteredCoins = data?.getCoins.filter((coin) => {
-      return (!showFavorite || coin.isFavorite)
-    })
-    return [...filteredCoins].sort((a, b) => {
-      const valA = (a as any)[sortKey] ?? 0;
-      const valB = (b as any)[sortKey] ?? 0;
-      if (sortOrder === 'asc') {
-        return valA > valB ? 1 : -1;
-      } else {
-        return valA < valB ? 1 : -1;
-      }
-    })
-  }, [data?.getCoins, showFavorite, sortKey, sortOrder])
+  const [filterIsOpened, setFilterIsOpened] = useState<boolean>(false);
+
+  const [minMarketCap, setMinMarketCap] = useState<number|null>(null);
+  const [maxMarketCap, setMaxMarketCap] = useState<number|null>(null);
+  const [minChange1h, setMinChange1h] = useState<number|null>(null);
+  const [maxChange1h, setMaxChange1h] = useState<number|null>(null);
+  const [minChange24h, setMinChange24h] = useState<number|null>(null);
+  const [maxChange24h, setMaxChange24h] = useState<number|null>(null);
+  const [minChange7d, setMinChange7d] = useState<number|null>(null);
+  const [maxChange7d, setMaxChange7d] = useState<number|null>(null);
+  const [minVolume24h, setMinVolume24h] = useState<number|null>(null);
+  const [maxVolume24h, setMaxVolume24h] = useState<number|null>(null);
+  const [minVolatility, setMinVolatility] = useState<number|null>(null);
+  const [maxVolatility, setMaxVolatility] = useState<number|null>(null);
+  const [minLiquidity, setMinLiquidity] = useState<number|null>(null);
+  const [maxLiquidity, setMaxLiquidity] = useState<number|null>(null);
+  const [onlyFavorites, setOnlyFavorites] = useState<boolean>(false);
+
+  const handleLimitChange = (newLimit: number) => {
+    setLimit(newLimit);
+    setPage(1);
+  }
+
+  const {data, loading, error} = useGetCoinsQuery({
+    variables: {
+      pagination: {
+        page,
+        limit
+      },
+      sort: {
+        field: sortKey,
+        order: sortOrder === 'asc' ? 'ASC' : 'DESC'
+      },
+      filter: {
+        onlyFavorites: showFavorite || onlyFavorites || null,
+        minMarketCap,
+        maxMarketCap,
+        minChange1h,
+        maxChange1h,
+        minChange24h,
+        maxChange24h,
+        minChange7d,
+        maxChange7d,
+        minVolume24h,
+        maxVolume24h,
+        minVolatility,
+        maxVolatility,
+        minLiquidity,
+        maxLiquidity,
+      },
+    },
+    fetchPolicy: "cache-and-network",
+  });
+
+
+  const coins = data?.getCoins;
 
   const [handleToggleFavorite] = useToggleFavoriteMutation({
-    optimisticResponse: (vars) => ({
-      toggleFavorite: !sortedAndFilteredCoins?.find(coin => coin.id === vars.coinId)?.isFavorite
+    optimisticResponse: (vars: {coinId: string}) => ({
+      toggleFavorite: !coins?.find((coin: {id: string}) => coin.id === vars.coinId)?.isFavorite
     }),
     update(cache, {data}, {variables}) {
       if (!variables?.coinId) return;
@@ -77,18 +118,22 @@ export function TableCoins() {
   }, []);
 
   const handleSort = (key: string) => {
-    if (sortKey === key) {
+
+    const actualKey = key === 'circulatingSupplyPercentage' ? 'circulatingSupply' : key;
+
+    if (sortKey === actualKey) {
       setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
     } else {
-      setSortKey(key);
+      setSortKey(actualKey);
       setSortOrder('desc');
     }
+    setPage(1);
   }
 
   if (loading) return <Center h="100vh"><Loader size="xl"/></Center>;
   if (error) return <Center h="100vh"><Text c="red">Error: {error.message}</Text></Center>;
 
-  const rows = (sortedAndFilteredCoins ?? []).map((coin) => {
+  const rows = (coins ?? []).map((coin: {id: string}) => {
     return <CoinRow
       key={coin.id}
       coin={coin}
@@ -107,7 +152,10 @@ export function TableCoins() {
             <Title order={3}>SmartLens</Title>
             <Group gap="md">
               <Button variant={showFavorite ? "filled" : "light"} color="yellow" size="xs"
-                      onClick={() => setShowFavorite(!showFavorite)}
+                      onClick={() => {
+                        setShowFavorite(!showFavorite)
+                        setPage(1)
+                      }}
                       leftSection={showFavorite ? <IconStarFilled size={12}/> : <IconStar size={12}/>}
               >
                 {showFavorite ? 'Show All' : 'Show Favorites'}
@@ -140,36 +188,41 @@ export function TableCoins() {
       </AppShell.Header>
       <AppShell.Main>
         <Container fluid mt="md">
-          <MacroPanel />
+          <MacroPanel/>
 
           <Table verticalSpacing="sm" highlightOnHover layout="fixed" stickyHeader stickyHeaderOffset={60}>
             <colgroup>
-              <col style={{ width: '50px' }} />
-              <col style={{ width: '180px' }} />
-              <col style={{ width: '140px' }} />
-              <col style={{ width: '130px' }} />
-              <col style={{ width: '130px' }} />
-              <col style={{ width: '100px' }} />
-              <col style={{ width: '100px' }} />
-              <col style={{ width: '100px' }} />
-              <col style={{ width: '160px' }} />
-              <col style={{ width: '160px' }} />
-              <col style={{ width: '120px' }} />
-              <col style={{ width: '160px' }} />
+              <col style={{width: '50px'}}/>
+              <col style={{width: '180px'}}/>
+              <col style={{width: '140px'}}/>
+              <col style={{width: '130px'}}/>
+              <col style={{width: '130px'}}/>
+              <col style={{width: '100px'}}/>
+              <col style={{width: '100px'}}/>
+              <col style={{width: '100px'}}/>
+              <col style={{width: '160px'}}/>
+              <col style={{width: '160px'}}/>
+              <col style={{width: '120px'}}/>
+              <col style={{width: '160px'}}/>
             </colgroup>
             <Table.Thead>
               <Table.Tr>
-                <SortableHeader label="#" sortKey="marketCapRank" currentSortKey={sortKey} sortOrder={sortOrder} onSort={handleSort}/>
+                <SortableHeader label="#" sortKey="marketCapRank" currentSortKey={sortKey} sortOrder={sortOrder}
+                                onSort={handleSort}/>
                 <Table.Th>Asset</Table.Th>
                 <Table.Th>Last 7 Days</Table.Th>
                 <Table.Th>Market Cap Change (24h)</Table.Th>
                 <Table.Th>Price</Table.Th>
-                <SortableHeader label="1h Change" sortKey="priceChangePercentage1h" currentSortKey={sortKey} sortOrder={sortOrder} onSort={handleSort}/>
-                <SortableHeader label="24h Change" sortKey="priceChangePercentage24h" currentSortKey={sortKey} sortOrder={sortOrder} onSort={handleSort}/>
-                <SortableHeader label="7d Change" sortKey="priceChangePercentage7d" currentSortKey={sortKey} sortOrder={sortOrder} onSort={handleSort}/>
+                <SortableHeader label="1h Change" sortKey="priceChangePercentage1h" currentSortKey={sortKey}
+                                sortOrder={sortOrder} onSort={handleSort}/>
+                <SortableHeader label="24h Change" sortKey="priceChangePercentage24h" currentSortKey={sortKey}
+                                sortOrder={sortOrder} onSort={handleSort}/>
+                <SortableHeader label="7d Change" sortKey="priceChangePercentage7d" currentSortKey={sortKey}
+                                sortOrder={sortOrder} onSort={handleSort}/>
                 <Table.Th><HeaderInfo label="Market Cap / FDV" info={ci.mcap}/></Table.Th>
                 <Table.Th><HeaderInfo label="Liquidity / Vol" info={ci.liquidity}/></Table.Th>
-                <SortableHeader label="Circ. Supply" sortKey="circulatingSupplyPercentage" currentSortKey={sortKey} sortOrder={sortOrder} onSort={handleSort}/>
+                <SortableHeader label="Circ. Supply" sortKey="circulatingSupplyPercentage" currentSortKey={sortKey}
+                                sortOrder={sortOrder} onSort={handleSort}/>
                 <Table.Th><HeaderInfo label="Market Health" info={ci.health}/></Table.Th>
               </Table.Tr>
             </Table.Thead>
@@ -232,7 +285,7 @@ function SortableHeader({label, sortKey, currentSortKey, sortOrder, onSort}: any
           {isSorted ? (
             sortOrder === 'asc' ? <IconChevronUp size={16} color='cyan'/> : <IconChevronDown size={16} color='cyan'/>
           ) : (
-            <IconSelector size={18} />
+            <IconSelector size={18}/>
           )}
         </div>
 

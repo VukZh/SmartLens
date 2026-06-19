@@ -39,7 +39,10 @@ export class FavoriteResolver {
     }
 
     try {
-      await this.redis.del(`coins:user:${user.id}`);
+      const keys = await this.redis.keys(`coins:user:${user.id}:*`);
+      if (keys.length > 0) {
+        await this.redis.del(...keys);
+      }
     } catch (e) {
       console.error('Redis del error:', e);
     }

@@ -4,206 +4,18 @@
 type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 /** Internal type. DO NOT USE DIRECTLY. */
 export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
+import * as Types from './types';
+
 import { gql } from '@apollo/client/core';
 import * as ApolloReactCommon from '@apollo/client/react';
 import * as ApolloReactHooks from '@apollo/client/react';
-export type Maybe<T> = T | null;
-export type InputMaybe<T> = Maybe<T>;
 const defaultOptions = {} as const;
-/** All built-in and custom scalars, mapped to their actual values */
-export interface Scalars {
-  ID: { input: string; output: string; }
-  String: { input: string; output: string; }
-  Boolean: { input: boolean; output: boolean; }
-  Int: { input: number; output: number; }
-  Float: { input: number; output: number; }
-  /** A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format. */
-  DateTime: { input: unknown; output: unknown; }
-}
-
-export interface AuthInput {
-  email: Scalars['String']['input'];
-  password: Scalars['String']['input'];
-}
-
-export interface AuthResponse {
-  accessToken: Scalars['String']['output'];
-  refreshToken: Scalars['String']['output'];
-  user: UserType;
-}
-
-export interface Coin {
-  ath?: Maybe<Scalars['Float']['output']>;
-  atl?: Maybe<Scalars['Float']['output']>;
-  circulatingSupply?: Maybe<Scalars['Float']['output']>;
-  /** How many % currently in circulation */
-  circulatingSupplyPercentage?: Maybe<Scalars['Float']['output']>;
-  currentPrice?: Maybe<Scalars['Float']['output']>;
-  fdv?: Maybe<Scalars['Float']['output']>;
-  high24h?: Maybe<Scalars['Float']['output']>;
-  id: Scalars['ID']['output'];
-  image?: Maybe<Scalars['String']['output']>;
-  isFavorite?: Maybe<Scalars['Boolean']['output']>;
-  /** Volume to market cap ratio */
-  liquidityIndex?: Maybe<Scalars['Float']['output']>;
-  low24h?: Maybe<Scalars['Float']['output']>;
-  marketCap?: Maybe<Scalars['Float']['output']>;
-  marketCapChangePercentage24h?: Maybe<Scalars['Float']['output']>;
-  marketCapRank?: Maybe<Scalars['Float']['output']>;
-  maxSupply?: Maybe<Scalars['Float']['output']>;
-  name: Scalars['String']['output'];
-  priceChangePercentage1h?: Maybe<Scalars['Float']['output']>;
-  priceChangePercentage7d?: Maybe<Scalars['Float']['output']>;
-  priceChangePercentage24h?: Maybe<Scalars['Float']['output']>;
-  sparkline?: Maybe<Array<Scalars['Float']['output']>>;
-  symbol: Scalars['String']['output'];
-  totalSupply?: Maybe<Scalars['Float']['output']>;
-  volatility?: Maybe<Scalars['Float']['output']>;
-  volume24h?: Maybe<Scalars['Float']['output']>;
-}
-
-export interface CoinFilterInput {
-  maxChange1h?: InputMaybe<Scalars['Float']['input']>;
-  maxChange7d?: InputMaybe<Scalars['Float']['input']>;
-  maxChange24h?: InputMaybe<Scalars['Float']['input']>;
-  maxLiquidity?: InputMaybe<Scalars['Float']['input']>;
-  maxMarketCap?: InputMaybe<Scalars['Float']['input']>;
-  maxVolatility?: InputMaybe<Scalars['Float']['input']>;
-  maxVolume24h?: InputMaybe<Scalars['Float']['input']>;
-  minChange1h?: InputMaybe<Scalars['Float']['input']>;
-  minChange7d?: InputMaybe<Scalars['Float']['input']>;
-  minChange24h?: InputMaybe<Scalars['Float']['input']>;
-  minLiquidity?: InputMaybe<Scalars['Float']['input']>;
-  minMarketCap?: InputMaybe<Scalars['Float']['input']>;
-  minVolatility?: InputMaybe<Scalars['Float']['input']>;
-  minVolume24h?: InputMaybe<Scalars['Float']['input']>;
-  onlyFavorites?: InputMaybe<Scalars['Boolean']['input']>;
-}
-
-export interface CoinPaginationInput {
-  limit?: Scalars['Int']['input'];
-  page?: Scalars['Int']['input'];
-}
-
-export interface CoinSortInput {
-  field: Scalars['String']['input'];
-  order: SortOrder;
-}
-
-export interface EconomicEvent {
-  country: Scalars['String']['output'];
-  date: Scalars['DateTime']['output'];
-  forecast?: Maybe<Scalars['String']['output']>;
-  id: Scalars['ID']['output'];
-  impact: Scalars['String']['output'];
-  previous?: Maybe<Scalars['String']['output']>;
-  title: Scalars['String']['output'];
-}
-
-export interface GlobalMacro {
-  dxy?: Maybe<Scalars['Float']['output']>;
-  fearAndGreedIndex?: Maybe<Scalars['Int']['output']>;
-  gold?: Maybe<Scalars['Float']['output']>;
-  nasdaq?: Maybe<Scalars['Float']['output']>;
-  oil?: Maybe<Scalars['Float']['output']>;
-  russell?: Maybe<Scalars['Float']['output']>;
-  sp500?: Maybe<Scalars['Float']['output']>;
-  updatedAt: Scalars['DateTime']['output'];
-}
-
-export interface Mutation {
-  addNewsSource: NewsSource;
-  deleteNewsSource: Scalars['Boolean']['output'];
-  login: AuthResponse;
-  logout: Scalars['Boolean']['output'];
-  refreshTokens: AuthResponse;
-  register: AuthResponse;
-  toggleFavorite: Scalars['Boolean']['output'];
-  toggleNewsSource: NewsSource;
-}
-
-
-export interface MutationAddNewsSourceArgs {
-  name: Scalars['String']['input'];
-  url: Scalars['String']['input'];
-}
-
-
-export interface MutationDeleteNewsSourceArgs {
-  id: Scalars['ID']['input'];
-}
-
-
-export interface MutationLoginArgs {
-  input: AuthInput;
-}
-
-
-export interface MutationRefreshTokensArgs {
-  refreshToken: Scalars['String']['input'];
-  userId: Scalars['String']['input'];
-}
-
-
-export interface MutationRegisterArgs {
-  input: AuthInput;
-}
-
-
-export interface MutationToggleFavoriteArgs {
-  coinId: Scalars['String']['input'];
-}
-
-
-export interface MutationToggleNewsSourceArgs {
-  id: Scalars['ID']['input'];
-}
-
-export interface NewsSource {
-  id: Scalars['ID']['output'];
-  isActive: Scalars['Boolean']['output'];
-  name: Scalars['String']['output'];
-  url: Scalars['String']['output'];
-}
-
-export interface Query {
-  askAI: Scalars['String']['output'];
-  getCoins: Array<Coin>;
-  getEconomicCalendar: Array<EconomicEvent>;
-  getGlobalMacro: GlobalMacro;
-  getNewsSources: Array<NewsSource>;
-  me: UserType;
-}
-
-
-export interface QueryAskAiArgs {
-  coinId: Scalars['String']['input'];
-  question: Scalars['String']['input'];
-}
-
-
-export interface QueryGetCoinsArgs {
-  filter?: InputMaybe<CoinFilterInput>;
-  pagination?: InputMaybe<CoinPaginationInput>;
-  sort?: InputMaybe<CoinSortInput>;
-}
-
-export enum SortOrder {
-  Asc = 'ASC',
-  Desc = 'DESC'
-}
-
-export interface UserType {
-  email: Scalars['String']['output'];
-  id: Scalars['String']['output'];
-}
-
-export interface AuthInput {
+export type AuthInput = {
   email: string;
   password: string;
-}
+};
 
-export interface CoinFilterInput {
+export type CoinFilterInput = {
   maxChange1h?: number | null | undefined;
   maxChange7d?: number | null | undefined;
   maxChange24h?: number | null | undefined;
@@ -219,17 +31,17 @@ export interface CoinFilterInput {
   minVolatility?: number | null | undefined;
   minVolume24h?: number | null | undefined;
   onlyFavorites?: boolean | null | undefined;
-}
+};
 
-export interface CoinPaginationInput {
+export type CoinPaginationInput = {
   limit?: number;
   page?: number;
-}
+};
 
-export interface CoinSortInput {
+export type CoinSortInput = {
   field: string;
   order: SortOrder;
-}
+};
 
 export type SortOrder =
   | 'ASC'
@@ -241,7 +53,7 @@ export type AddNewsSourceMutationVariables = Exact<{
 }>;
 
 
-export interface AddNewsSourceMutation { addNewsSource: { id: string } }
+export type AddNewsSourceMutation = { addNewsSource: { id: string } };
 
 export type AskAiQueryVariables = Exact<{
   question: string;
@@ -249,45 +61,45 @@ export type AskAiQueryVariables = Exact<{
 }>;
 
 
-export interface AskAiQuery { askAI: string }
+export type AskAiQuery = { askAI: string };
 
 export type DeleteNewsSourceMutationVariables = Exact<{
   id: string | number;
 }>;
 
 
-export interface DeleteNewsSourceMutation { deleteNewsSource: boolean }
+export type DeleteNewsSourceMutation = { deleteNewsSource: boolean };
 
 export type GetCoinsQueryVariables = Exact<{
-  pagination?: CoinPaginationInput | null | undefined;
-  filter?: CoinFilterInput | null | undefined;
-  sort?: CoinSortInput | null | undefined;
+  pagination?: Types.CoinPaginationInput | null | undefined;
+  filter?: Types.CoinFilterInput | null | undefined;
+  sort?: Types.CoinSortInput | null | undefined;
 }>;
 
 
-export interface GetCoinsQuery { getCoins: Array<{ id: string, name: string, symbol: string, image: string | null, marketCapRank: number | null, currentPrice: number | null, priceChangePercentage1h: number | null, priceChangePercentage24h: number | null, priceChangePercentage7d: number | null, marketCap: number | null, volume24h: number | null, fdv: number | null, high24h: number | null, low24h: number | null, liquidityIndex: number | null, circulatingSupplyPercentage: number | null, marketCapChangePercentage24h: number | null, sparkline: Array<number> | null, isFavorite: boolean | null, volatility: number | null }> }
+export type GetCoinsQuery = { getCoins: Array<{ id: string, name: string, symbol: string, image: string | null, marketCapRank: number | null, currentPrice: number | null, priceChangePercentage1h: number | null, priceChangePercentage24h: number | null, priceChangePercentage7d: number | null, marketCap: number | null, volume24h: number | null, fdv: number | null, high24h: number | null, low24h: number | null, liquidityIndex: number | null, circulatingSupplyPercentage: number | null, marketCapChangePercentage24h: number | null, sparkline: Array<number> | null, isFavorite: boolean | null, volatility: number | null }> };
 
 export type GetNewsSourcesQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export interface GetNewsSourcesQuery { getNewsSources: Array<{ id: string, name: string, url: string, isActive: boolean }> }
+export type GetNewsSourcesQuery = { getNewsSources: Array<{ id: string, name: string, url: string, isActive: boolean }> };
 
 export type LoginMutationVariables = Exact<{
-  input: AuthInput;
+  input: Types.AuthInput;
 }>;
 
 
-export interface LoginMutation { login: { accessToken: string, refreshToken: string, user: { id: string, email: string } } }
+export type LoginMutation = { login: { accessToken: string, refreshToken: string, user: { id: string, email: string } } };
 
 export type GetMacroQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export interface GetMacroQuery { getGlobalMacro: { dxy: number | null, gold: number | null, oil: number | null, sp500: number | null, russell: number | null, nasdaq: number | null, fearAndGreedIndex: number | null, updatedAt: unknown }, getEconomicCalendar: Array<{ id: string, title: string, country: string, date: unknown, impact: string, forecast: string | null, previous: string | null }> }
+export type GetMacroQuery = { getGlobalMacro: { dxy: number | null, gold: number | null, oil: number | null, sp500: number | null, russell: number | null, nasdaq: number | null, fearAndGreedIndex: number | null, updatedAt: unknown }, getEconomicCalendar: Array<{ id: string, title: string, country: string, date: unknown, impact: string, forecast: string | null, previous: string | null }> };
 
 export type MeQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export interface MeQuery { me: { id: string } }
+export type MeQuery = { me: { id: string } };
 
 export type RefreshTokenMutationVariables = Exact<{
   refreshToken: string;
@@ -295,28 +107,28 @@ export type RefreshTokenMutationVariables = Exact<{
 }>;
 
 
-export interface RefreshTokenMutation { refreshTokens: { accessToken: string, refreshToken: string, user: { id: string, email: string } } }
+export type RefreshTokenMutation = { refreshTokens: { accessToken: string, refreshToken: string, user: { id: string, email: string } } };
 
 export type RegisterMutationVariables = Exact<{
-  input: AuthInput;
+  input: Types.AuthInput;
 }>;
 
 
-export interface RegisterMutation { register: { accessToken: string, refreshToken: string, user: { id: string, email: string } } }
+export type RegisterMutation = { register: { accessToken: string, refreshToken: string, user: { id: string, email: string } } };
 
 export type ToggleFavoriteMutationVariables = Exact<{
   coinId: string;
 }>;
 
 
-export interface ToggleFavoriteMutation { toggleFavorite: boolean }
+export type ToggleFavoriteMutation = { toggleFavorite: boolean };
 
 export type ToggleNewsSourceMutationVariables = Exact<{
   id: string | number;
 }>;
 
 
-export interface ToggleNewsSourceMutation { toggleNewsSource: { id: string, isActive: boolean } }
+export type ToggleNewsSourceMutation = { toggleNewsSource: { id: string, isActive: boolean } };
 
 
 export const AddNewsSourceDocument = gql`
@@ -326,7 +138,7 @@ export const AddNewsSourceDocument = gql`
   }
 }
     `;
-export type AddNewsSourceMutationFn = ApolloReactCommon.MutationFunction<AddNewsSourceMutation, AddNewsSourceMutationVariables>;
+export type AddNewsSourceMutationFn = ApolloReactCommon.MutationFunction<Types.AddNewsSourceMutation, Types.AddNewsSourceMutationVariables>;
 
 /**
  * __useAddNewsSourceMutation__
@@ -346,13 +158,13 @@ export type AddNewsSourceMutationFn = ApolloReactCommon.MutationFunction<AddNews
  *   },
  * });
  */
-export function useAddNewsSourceMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<AddNewsSourceMutation, AddNewsSourceMutationVariables>) {
+export function useAddNewsSourceMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<Types.AddNewsSourceMutation, Types.AddNewsSourceMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return ApolloReactHooks.useMutation<AddNewsSourceMutation, AddNewsSourceMutationVariables>(AddNewsSourceDocument, options);
+        return ApolloReactHooks.useMutation<Types.AddNewsSourceMutation, Types.AddNewsSourceMutationVariables>(AddNewsSourceDocument, options);
       }
 export type AddNewsSourceMutationHookResult = ReturnType<typeof useAddNewsSourceMutation>;
-export type AddNewsSourceMutationResult = ApolloReactCommon.MutationResult<AddNewsSourceMutation>;
-export type AddNewsSourceMutationOptions = ApolloReactCommon.BaseMutationOptions<AddNewsSourceMutation, AddNewsSourceMutationVariables>;
+export type AddNewsSourceMutationResult = ApolloReactCommon.MutationResult<Types.AddNewsSourceMutation>;
+export type AddNewsSourceMutationOptions = ApolloReactCommon.BaseMutationOptions<Types.AddNewsSourceMutation, Types.AddNewsSourceMutationVariables>;
 export const AskAiDocument = gql`
     query AskAI($question: String!, $coinId: String!) {
   askAI(question: $question, coinId: $coinId)
@@ -376,31 +188,31 @@ export const AskAiDocument = gql`
  *   },
  * });
  */
-export function useAskAiQuery(baseOptions: ApolloReactHooks.QueryHookOptions<AskAiQuery, AskAiQueryVariables> & ({ variables: AskAiQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+export function useAskAiQuery(baseOptions: ApolloReactHooks.QueryHookOptions<Types.AskAiQuery, Types.AskAiQueryVariables> & ({ variables: Types.AskAiQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
-        return ApolloReactHooks.useQuery<AskAiQuery, AskAiQueryVariables>(AskAiDocument, options);
+        return ApolloReactHooks.useQuery<Types.AskAiQuery, Types.AskAiQueryVariables>(AskAiDocument, options);
       }
-export function useAskAiLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<AskAiQuery, AskAiQueryVariables>) {
+export function useAskAiLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<Types.AskAiQuery, Types.AskAiQueryVariables>) {
           const options = {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useLazyQuery<AskAiQuery, AskAiQueryVariables>(AskAiDocument, options);
+          return ApolloReactHooks.useLazyQuery<Types.AskAiQuery, Types.AskAiQueryVariables>(AskAiDocument, options);
         }
 // @ts-ignore
-export function useAskAiSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<AskAiQuery, AskAiQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<AskAiQuery, AskAiQueryVariables>;
-export function useAskAiSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<AskAiQuery, AskAiQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<AskAiQuery | undefined, AskAiQueryVariables>;
-export function useAskAiSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<AskAiQuery, AskAiQueryVariables>) {
+export function useAskAiSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<Types.AskAiQuery, Types.AskAiQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<Types.AskAiQuery, Types.AskAiQueryVariables>;
+export function useAskAiSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<Types.AskAiQuery, Types.AskAiQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<Types.AskAiQuery | undefined, Types.AskAiQueryVariables>;
+export function useAskAiSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<Types.AskAiQuery, Types.AskAiQueryVariables>) {
           const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<AskAiQuery, AskAiQueryVariables>(AskAiDocument, options);
+          return ApolloReactHooks.useSuspenseQuery<Types.AskAiQuery, Types.AskAiQueryVariables>(AskAiDocument, options);
         }
 export type AskAiQueryHookResult = ReturnType<typeof useAskAiQuery>;
 export type AskAiLazyQueryHookResult = ReturnType<typeof useAskAiLazyQuery>;
 export type AskAiSuspenseQueryHookResult = ReturnType<typeof useAskAiSuspenseQuery>;
-export type AskAiQueryResult = ApolloReactCommon.QueryResult<AskAiQuery, AskAiQueryVariables>;
+export type AskAiQueryResult = ApolloReactCommon.QueryResult<Types.AskAiQuery, Types.AskAiQueryVariables>;
 export const DeleteNewsSourceDocument = gql`
     mutation DeleteNewsSource($id: ID!) {
   deleteNewsSource(id: $id)
 }
     `;
-export type DeleteNewsSourceMutationFn = ApolloReactCommon.MutationFunction<DeleteNewsSourceMutation, DeleteNewsSourceMutationVariables>;
+export type DeleteNewsSourceMutationFn = ApolloReactCommon.MutationFunction<Types.DeleteNewsSourceMutation, Types.DeleteNewsSourceMutationVariables>;
 
 /**
  * __useDeleteNewsSourceMutation__
@@ -419,13 +231,13 @@ export type DeleteNewsSourceMutationFn = ApolloReactCommon.MutationFunction<Dele
  *   },
  * });
  */
-export function useDeleteNewsSourceMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<DeleteNewsSourceMutation, DeleteNewsSourceMutationVariables>) {
+export function useDeleteNewsSourceMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<Types.DeleteNewsSourceMutation, Types.DeleteNewsSourceMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return ApolloReactHooks.useMutation<DeleteNewsSourceMutation, DeleteNewsSourceMutationVariables>(DeleteNewsSourceDocument, options);
+        return ApolloReactHooks.useMutation<Types.DeleteNewsSourceMutation, Types.DeleteNewsSourceMutationVariables>(DeleteNewsSourceDocument, options);
       }
 export type DeleteNewsSourceMutationHookResult = ReturnType<typeof useDeleteNewsSourceMutation>;
-export type DeleteNewsSourceMutationResult = ApolloReactCommon.MutationResult<DeleteNewsSourceMutation>;
-export type DeleteNewsSourceMutationOptions = ApolloReactCommon.BaseMutationOptions<DeleteNewsSourceMutation, DeleteNewsSourceMutationVariables>;
+export type DeleteNewsSourceMutationResult = ApolloReactCommon.MutationResult<Types.DeleteNewsSourceMutation>;
+export type DeleteNewsSourceMutationOptions = ApolloReactCommon.BaseMutationOptions<Types.DeleteNewsSourceMutation, Types.DeleteNewsSourceMutationVariables>;
 export const GetCoinsDocument = gql`
     query GetCoins($pagination: CoinPaginationInput, $filter: CoinFilterInput, $sort: CoinSortInput) {
   getCoins(pagination: $pagination, filter: $filter, sort: $sort) {
@@ -471,25 +283,25 @@ export const GetCoinsDocument = gql`
  *   },
  * });
  */
-export function useGetCoinsQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<GetCoinsQuery, GetCoinsQueryVariables>) {
+export function useGetCoinsQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<Types.GetCoinsQuery, Types.GetCoinsQueryVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return ApolloReactHooks.useQuery<GetCoinsQuery, GetCoinsQueryVariables>(GetCoinsDocument, options);
+        return ApolloReactHooks.useQuery<Types.GetCoinsQuery, Types.GetCoinsQueryVariables>(GetCoinsDocument, options);
       }
-export function useGetCoinsLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<GetCoinsQuery, GetCoinsQueryVariables>) {
+export function useGetCoinsLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<Types.GetCoinsQuery, Types.GetCoinsQueryVariables>) {
           const options = {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useLazyQuery<GetCoinsQuery, GetCoinsQueryVariables>(GetCoinsDocument, options);
+          return ApolloReactHooks.useLazyQuery<Types.GetCoinsQuery, Types.GetCoinsQueryVariables>(GetCoinsDocument, options);
         }
 // @ts-ignore
-export function useGetCoinsSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<GetCoinsQuery, GetCoinsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<GetCoinsQuery, GetCoinsQueryVariables>;
-export function useGetCoinsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<GetCoinsQuery, GetCoinsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<GetCoinsQuery | undefined, GetCoinsQueryVariables>;
-export function useGetCoinsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<GetCoinsQuery, GetCoinsQueryVariables>) {
+export function useGetCoinsSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<Types.GetCoinsQuery, Types.GetCoinsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<Types.GetCoinsQuery, Types.GetCoinsQueryVariables>;
+export function useGetCoinsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<Types.GetCoinsQuery, Types.GetCoinsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<Types.GetCoinsQuery | undefined, Types.GetCoinsQueryVariables>;
+export function useGetCoinsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<Types.GetCoinsQuery, Types.GetCoinsQueryVariables>) {
           const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<GetCoinsQuery, GetCoinsQueryVariables>(GetCoinsDocument, options);
+          return ApolloReactHooks.useSuspenseQuery<Types.GetCoinsQuery, Types.GetCoinsQueryVariables>(GetCoinsDocument, options);
         }
 export type GetCoinsQueryHookResult = ReturnType<typeof useGetCoinsQuery>;
 export type GetCoinsLazyQueryHookResult = ReturnType<typeof useGetCoinsLazyQuery>;
 export type GetCoinsSuspenseQueryHookResult = ReturnType<typeof useGetCoinsSuspenseQuery>;
-export type GetCoinsQueryResult = ApolloReactCommon.QueryResult<GetCoinsQuery, GetCoinsQueryVariables>;
+export type GetCoinsQueryResult = ApolloReactCommon.QueryResult<Types.GetCoinsQuery, Types.GetCoinsQueryVariables>;
 export const GetNewsSourcesDocument = gql`
     query GetNewsSources {
   getNewsSources {
@@ -516,25 +328,25 @@ export const GetNewsSourcesDocument = gql`
  *   },
  * });
  */
-export function useGetNewsSourcesQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<GetNewsSourcesQuery, GetNewsSourcesQueryVariables>) {
+export function useGetNewsSourcesQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<Types.GetNewsSourcesQuery, Types.GetNewsSourcesQueryVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return ApolloReactHooks.useQuery<GetNewsSourcesQuery, GetNewsSourcesQueryVariables>(GetNewsSourcesDocument, options);
+        return ApolloReactHooks.useQuery<Types.GetNewsSourcesQuery, Types.GetNewsSourcesQueryVariables>(GetNewsSourcesDocument, options);
       }
-export function useGetNewsSourcesLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<GetNewsSourcesQuery, GetNewsSourcesQueryVariables>) {
+export function useGetNewsSourcesLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<Types.GetNewsSourcesQuery, Types.GetNewsSourcesQueryVariables>) {
           const options = {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useLazyQuery<GetNewsSourcesQuery, GetNewsSourcesQueryVariables>(GetNewsSourcesDocument, options);
+          return ApolloReactHooks.useLazyQuery<Types.GetNewsSourcesQuery, Types.GetNewsSourcesQueryVariables>(GetNewsSourcesDocument, options);
         }
 // @ts-ignore
-export function useGetNewsSourcesSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<GetNewsSourcesQuery, GetNewsSourcesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<GetNewsSourcesQuery, GetNewsSourcesQueryVariables>;
-export function useGetNewsSourcesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<GetNewsSourcesQuery, GetNewsSourcesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<GetNewsSourcesQuery | undefined, GetNewsSourcesQueryVariables>;
-export function useGetNewsSourcesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<GetNewsSourcesQuery, GetNewsSourcesQueryVariables>) {
+export function useGetNewsSourcesSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<Types.GetNewsSourcesQuery, Types.GetNewsSourcesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<Types.GetNewsSourcesQuery, Types.GetNewsSourcesQueryVariables>;
+export function useGetNewsSourcesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<Types.GetNewsSourcesQuery, Types.GetNewsSourcesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<Types.GetNewsSourcesQuery | undefined, Types.GetNewsSourcesQueryVariables>;
+export function useGetNewsSourcesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<Types.GetNewsSourcesQuery, Types.GetNewsSourcesQueryVariables>) {
           const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<GetNewsSourcesQuery, GetNewsSourcesQueryVariables>(GetNewsSourcesDocument, options);
+          return ApolloReactHooks.useSuspenseQuery<Types.GetNewsSourcesQuery, Types.GetNewsSourcesQueryVariables>(GetNewsSourcesDocument, options);
         }
 export type GetNewsSourcesQueryHookResult = ReturnType<typeof useGetNewsSourcesQuery>;
 export type GetNewsSourcesLazyQueryHookResult = ReturnType<typeof useGetNewsSourcesLazyQuery>;
 export type GetNewsSourcesSuspenseQueryHookResult = ReturnType<typeof useGetNewsSourcesSuspenseQuery>;
-export type GetNewsSourcesQueryResult = ApolloReactCommon.QueryResult<GetNewsSourcesQuery, GetNewsSourcesQueryVariables>;
+export type GetNewsSourcesQueryResult = ApolloReactCommon.QueryResult<Types.GetNewsSourcesQuery, Types.GetNewsSourcesQueryVariables>;
 export const LoginDocument = gql`
     mutation Login($input: AuthInput!) {
   login(input: $input) {
@@ -547,7 +359,7 @@ export const LoginDocument = gql`
   }
 }
     `;
-export type LoginMutationFn = ApolloReactCommon.MutationFunction<LoginMutation, LoginMutationVariables>;
+export type LoginMutationFn = ApolloReactCommon.MutationFunction<Types.LoginMutation, Types.LoginMutationVariables>;
 
 /**
  * __useLoginMutation__
@@ -566,13 +378,13 @@ export type LoginMutationFn = ApolloReactCommon.MutationFunction<LoginMutation, 
  *   },
  * });
  */
-export function useLoginMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<LoginMutation, LoginMutationVariables>) {
+export function useLoginMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<Types.LoginMutation, Types.LoginMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return ApolloReactHooks.useMutation<LoginMutation, LoginMutationVariables>(LoginDocument, options);
+        return ApolloReactHooks.useMutation<Types.LoginMutation, Types.LoginMutationVariables>(LoginDocument, options);
       }
 export type LoginMutationHookResult = ReturnType<typeof useLoginMutation>;
-export type LoginMutationResult = ApolloReactCommon.MutationResult<LoginMutation>;
-export type LoginMutationOptions = ApolloReactCommon.BaseMutationOptions<LoginMutation, LoginMutationVariables>;
+export type LoginMutationResult = ApolloReactCommon.MutationResult<Types.LoginMutation>;
+export type LoginMutationOptions = ApolloReactCommon.BaseMutationOptions<Types.LoginMutation, Types.LoginMutationVariables>;
 export const GetMacroDocument = gql`
     query GetMacro {
   getGlobalMacro {
@@ -612,25 +424,25 @@ export const GetMacroDocument = gql`
  *   },
  * });
  */
-export function useGetMacroQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<GetMacroQuery, GetMacroQueryVariables>) {
+export function useGetMacroQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<Types.GetMacroQuery, Types.GetMacroQueryVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return ApolloReactHooks.useQuery<GetMacroQuery, GetMacroQueryVariables>(GetMacroDocument, options);
+        return ApolloReactHooks.useQuery<Types.GetMacroQuery, Types.GetMacroQueryVariables>(GetMacroDocument, options);
       }
-export function useGetMacroLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<GetMacroQuery, GetMacroQueryVariables>) {
+export function useGetMacroLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<Types.GetMacroQuery, Types.GetMacroQueryVariables>) {
           const options = {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useLazyQuery<GetMacroQuery, GetMacroQueryVariables>(GetMacroDocument, options);
+          return ApolloReactHooks.useLazyQuery<Types.GetMacroQuery, Types.GetMacroQueryVariables>(GetMacroDocument, options);
         }
 // @ts-ignore
-export function useGetMacroSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<GetMacroQuery, GetMacroQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<GetMacroQuery, GetMacroQueryVariables>;
-export function useGetMacroSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<GetMacroQuery, GetMacroQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<GetMacroQuery | undefined, GetMacroQueryVariables>;
-export function useGetMacroSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<GetMacroQuery, GetMacroQueryVariables>) {
+export function useGetMacroSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<Types.GetMacroQuery, Types.GetMacroQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<Types.GetMacroQuery, Types.GetMacroQueryVariables>;
+export function useGetMacroSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<Types.GetMacroQuery, Types.GetMacroQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<Types.GetMacroQuery | undefined, Types.GetMacroQueryVariables>;
+export function useGetMacroSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<Types.GetMacroQuery, Types.GetMacroQueryVariables>) {
           const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<GetMacroQuery, GetMacroQueryVariables>(GetMacroDocument, options);
+          return ApolloReactHooks.useSuspenseQuery<Types.GetMacroQuery, Types.GetMacroQueryVariables>(GetMacroDocument, options);
         }
 export type GetMacroQueryHookResult = ReturnType<typeof useGetMacroQuery>;
 export type GetMacroLazyQueryHookResult = ReturnType<typeof useGetMacroLazyQuery>;
 export type GetMacroSuspenseQueryHookResult = ReturnType<typeof useGetMacroSuspenseQuery>;
-export type GetMacroQueryResult = ApolloReactCommon.QueryResult<GetMacroQuery, GetMacroQueryVariables>;
+export type GetMacroQueryResult = ApolloReactCommon.QueryResult<Types.GetMacroQuery, Types.GetMacroQueryVariables>;
 export const MeDocument = gql`
     query Me {
   me {
@@ -654,25 +466,25 @@ export const MeDocument = gql`
  *   },
  * });
  */
-export function useMeQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<MeQuery, MeQueryVariables>) {
+export function useMeQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<Types.MeQuery, Types.MeQueryVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return ApolloReactHooks.useQuery<MeQuery, MeQueryVariables>(MeDocument, options);
+        return ApolloReactHooks.useQuery<Types.MeQuery, Types.MeQueryVariables>(MeDocument, options);
       }
-export function useMeLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<MeQuery, MeQueryVariables>) {
+export function useMeLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<Types.MeQuery, Types.MeQueryVariables>) {
           const options = {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useLazyQuery<MeQuery, MeQueryVariables>(MeDocument, options);
+          return ApolloReactHooks.useLazyQuery<Types.MeQuery, Types.MeQueryVariables>(MeDocument, options);
         }
 // @ts-ignore
-export function useMeSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<MeQuery, MeQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<MeQuery, MeQueryVariables>;
-export function useMeSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<MeQuery, MeQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<MeQuery | undefined, MeQueryVariables>;
-export function useMeSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<MeQuery, MeQueryVariables>) {
+export function useMeSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<Types.MeQuery, Types.MeQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<Types.MeQuery, Types.MeQueryVariables>;
+export function useMeSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<Types.MeQuery, Types.MeQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<Types.MeQuery | undefined, Types.MeQueryVariables>;
+export function useMeSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<Types.MeQuery, Types.MeQueryVariables>) {
           const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return ApolloReactHooks.useSuspenseQuery<MeQuery, MeQueryVariables>(MeDocument, options);
+          return ApolloReactHooks.useSuspenseQuery<Types.MeQuery, Types.MeQueryVariables>(MeDocument, options);
         }
 export type MeQueryHookResult = ReturnType<typeof useMeQuery>;
 export type MeLazyQueryHookResult = ReturnType<typeof useMeLazyQuery>;
 export type MeSuspenseQueryHookResult = ReturnType<typeof useMeSuspenseQuery>;
-export type MeQueryResult = ApolloReactCommon.QueryResult<MeQuery, MeQueryVariables>;
+export type MeQueryResult = ApolloReactCommon.QueryResult<Types.MeQuery, Types.MeQueryVariables>;
 export const RefreshTokenDocument = gql`
     mutation RefreshToken($refreshToken: String!, $userId: String!) {
   refreshTokens(refreshToken: $refreshToken, userId: $userId) {
@@ -685,7 +497,7 @@ export const RefreshTokenDocument = gql`
   }
 }
     `;
-export type RefreshTokenMutationFn = ApolloReactCommon.MutationFunction<RefreshTokenMutation, RefreshTokenMutationVariables>;
+export type RefreshTokenMutationFn = ApolloReactCommon.MutationFunction<Types.RefreshTokenMutation, Types.RefreshTokenMutationVariables>;
 
 /**
  * __useRefreshTokenMutation__
@@ -705,13 +517,13 @@ export type RefreshTokenMutationFn = ApolloReactCommon.MutationFunction<RefreshT
  *   },
  * });
  */
-export function useRefreshTokenMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<RefreshTokenMutation, RefreshTokenMutationVariables>) {
+export function useRefreshTokenMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<Types.RefreshTokenMutation, Types.RefreshTokenMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return ApolloReactHooks.useMutation<RefreshTokenMutation, RefreshTokenMutationVariables>(RefreshTokenDocument, options);
+        return ApolloReactHooks.useMutation<Types.RefreshTokenMutation, Types.RefreshTokenMutationVariables>(RefreshTokenDocument, options);
       }
 export type RefreshTokenMutationHookResult = ReturnType<typeof useRefreshTokenMutation>;
-export type RefreshTokenMutationResult = ApolloReactCommon.MutationResult<RefreshTokenMutation>;
-export type RefreshTokenMutationOptions = ApolloReactCommon.BaseMutationOptions<RefreshTokenMutation, RefreshTokenMutationVariables>;
+export type RefreshTokenMutationResult = ApolloReactCommon.MutationResult<Types.RefreshTokenMutation>;
+export type RefreshTokenMutationOptions = ApolloReactCommon.BaseMutationOptions<Types.RefreshTokenMutation, Types.RefreshTokenMutationVariables>;
 export const RegisterDocument = gql`
     mutation Register($input: AuthInput!) {
   register(input: $input) {
@@ -724,7 +536,7 @@ export const RegisterDocument = gql`
   }
 }
     `;
-export type RegisterMutationFn = ApolloReactCommon.MutationFunction<RegisterMutation, RegisterMutationVariables>;
+export type RegisterMutationFn = ApolloReactCommon.MutationFunction<Types.RegisterMutation, Types.RegisterMutationVariables>;
 
 /**
  * __useRegisterMutation__
@@ -743,19 +555,19 @@ export type RegisterMutationFn = ApolloReactCommon.MutationFunction<RegisterMuta
  *   },
  * });
  */
-export function useRegisterMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<RegisterMutation, RegisterMutationVariables>) {
+export function useRegisterMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<Types.RegisterMutation, Types.RegisterMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return ApolloReactHooks.useMutation<RegisterMutation, RegisterMutationVariables>(RegisterDocument, options);
+        return ApolloReactHooks.useMutation<Types.RegisterMutation, Types.RegisterMutationVariables>(RegisterDocument, options);
       }
 export type RegisterMutationHookResult = ReturnType<typeof useRegisterMutation>;
-export type RegisterMutationResult = ApolloReactCommon.MutationResult<RegisterMutation>;
-export type RegisterMutationOptions = ApolloReactCommon.BaseMutationOptions<RegisterMutation, RegisterMutationVariables>;
+export type RegisterMutationResult = ApolloReactCommon.MutationResult<Types.RegisterMutation>;
+export type RegisterMutationOptions = ApolloReactCommon.BaseMutationOptions<Types.RegisterMutation, Types.RegisterMutationVariables>;
 export const ToggleFavoriteDocument = gql`
     mutation ToggleFavorite($coinId: String!) {
   toggleFavorite(coinId: $coinId)
 }
     `;
-export type ToggleFavoriteMutationFn = ApolloReactCommon.MutationFunction<ToggleFavoriteMutation, ToggleFavoriteMutationVariables>;
+export type ToggleFavoriteMutationFn = ApolloReactCommon.MutationFunction<Types.ToggleFavoriteMutation, Types.ToggleFavoriteMutationVariables>;
 
 /**
  * __useToggleFavoriteMutation__
@@ -774,13 +586,13 @@ export type ToggleFavoriteMutationFn = ApolloReactCommon.MutationFunction<Toggle
  *   },
  * });
  */
-export function useToggleFavoriteMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<ToggleFavoriteMutation, ToggleFavoriteMutationVariables>) {
+export function useToggleFavoriteMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<Types.ToggleFavoriteMutation, Types.ToggleFavoriteMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return ApolloReactHooks.useMutation<ToggleFavoriteMutation, ToggleFavoriteMutationVariables>(ToggleFavoriteDocument, options);
+        return ApolloReactHooks.useMutation<Types.ToggleFavoriteMutation, Types.ToggleFavoriteMutationVariables>(ToggleFavoriteDocument, options);
       }
 export type ToggleFavoriteMutationHookResult = ReturnType<typeof useToggleFavoriteMutation>;
-export type ToggleFavoriteMutationResult = ApolloReactCommon.MutationResult<ToggleFavoriteMutation>;
-export type ToggleFavoriteMutationOptions = ApolloReactCommon.BaseMutationOptions<ToggleFavoriteMutation, ToggleFavoriteMutationVariables>;
+export type ToggleFavoriteMutationResult = ApolloReactCommon.MutationResult<Types.ToggleFavoriteMutation>;
+export type ToggleFavoriteMutationOptions = ApolloReactCommon.BaseMutationOptions<Types.ToggleFavoriteMutation, Types.ToggleFavoriteMutationVariables>;
 export const ToggleNewsSourceDocument = gql`
     mutation ToggleNewsSource($id: ID!) {
   toggleNewsSource(id: $id) {
@@ -789,7 +601,7 @@ export const ToggleNewsSourceDocument = gql`
   }
 }
     `;
-export type ToggleNewsSourceMutationFn = ApolloReactCommon.MutationFunction<ToggleNewsSourceMutation, ToggleNewsSourceMutationVariables>;
+export type ToggleNewsSourceMutationFn = ApolloReactCommon.MutationFunction<Types.ToggleNewsSourceMutation, Types.ToggleNewsSourceMutationVariables>;
 
 /**
  * __useToggleNewsSourceMutation__
@@ -808,10 +620,10 @@ export type ToggleNewsSourceMutationFn = ApolloReactCommon.MutationFunction<Togg
  *   },
  * });
  */
-export function useToggleNewsSourceMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<ToggleNewsSourceMutation, ToggleNewsSourceMutationVariables>) {
+export function useToggleNewsSourceMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<Types.ToggleNewsSourceMutation, Types.ToggleNewsSourceMutationVariables>) {
         const options = {...defaultOptions, ...baseOptions}
-        return ApolloReactHooks.useMutation<ToggleNewsSourceMutation, ToggleNewsSourceMutationVariables>(ToggleNewsSourceDocument, options);
+        return ApolloReactHooks.useMutation<Types.ToggleNewsSourceMutation, Types.ToggleNewsSourceMutationVariables>(ToggleNewsSourceDocument, options);
       }
 export type ToggleNewsSourceMutationHookResult = ReturnType<typeof useToggleNewsSourceMutation>;
-export type ToggleNewsSourceMutationResult = ApolloReactCommon.MutationResult<ToggleNewsSourceMutation>;
-export type ToggleNewsSourceMutationOptions = ApolloReactCommon.BaseMutationOptions<ToggleNewsSourceMutation, ToggleNewsSourceMutationVariables>;
+export type ToggleNewsSourceMutationResult = ApolloReactCommon.MutationResult<Types.ToggleNewsSourceMutation>;
+export type ToggleNewsSourceMutationOptions = ApolloReactCommon.BaseMutationOptions<Types.ToggleNewsSourceMutation, Types.ToggleNewsSourceMutationVariables>;

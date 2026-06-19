@@ -58,7 +58,36 @@ export interface Coin {
   sparkline?: Maybe<Array<Scalars['Float']['output']>>;
   symbol: Scalars['String']['output'];
   totalSupply?: Maybe<Scalars['Float']['output']>;
+  volatility?: Maybe<Scalars['Float']['output']>;
   volume24h?: Maybe<Scalars['Float']['output']>;
+}
+
+export interface CoinFilterInput {
+  maxChange1h?: InputMaybe<Scalars['Float']['input']>;
+  maxChange7d?: InputMaybe<Scalars['Float']['input']>;
+  maxChange24h?: InputMaybe<Scalars['Float']['input']>;
+  maxLiquidity?: InputMaybe<Scalars['Float']['input']>;
+  maxMarketCap?: InputMaybe<Scalars['Float']['input']>;
+  maxVolatility?: InputMaybe<Scalars['Float']['input']>;
+  maxVolume24h?: InputMaybe<Scalars['Float']['input']>;
+  minChange1h?: InputMaybe<Scalars['Float']['input']>;
+  minChange7d?: InputMaybe<Scalars['Float']['input']>;
+  minChange24h?: InputMaybe<Scalars['Float']['input']>;
+  minLiquidity?: InputMaybe<Scalars['Float']['input']>;
+  minMarketCap?: InputMaybe<Scalars['Float']['input']>;
+  minVolatility?: InputMaybe<Scalars['Float']['input']>;
+  minVolume24h?: InputMaybe<Scalars['Float']['input']>;
+  onlyFavorites?: InputMaybe<Scalars['Boolean']['input']>;
+}
+
+export interface CoinPaginationInput {
+  limit?: Scalars['Int']['input'];
+  page?: Scalars['Int']['input'];
+}
+
+export interface CoinSortInput {
+  field: Scalars['String']['input'];
+  order: SortOrder;
 }
 
 export interface EconomicEvent {
@@ -150,6 +179,18 @@ export interface Query {
 export interface QueryAskAiArgs {
   coinId: Scalars['String']['input'];
   question: Scalars['String']['input'];
+}
+
+
+export interface QueryGetCoinsArgs {
+  filter?: InputMaybe<CoinFilterInput>;
+  pagination?: InputMaybe<CoinPaginationInput>;
+  sort?: InputMaybe<CoinSortInput>;
+}
+
+export enum SortOrder {
+  Asc = 'ASC',
+  Desc = 'DESC'
 }
 
 export interface UserType {

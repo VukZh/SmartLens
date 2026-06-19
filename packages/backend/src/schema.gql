@@ -41,7 +41,36 @@ type Coin {
   sparkline: [Float!]
   symbol: String!
   totalSupply: Float
+  volatility: Float
   volume24h: Float
+}
+
+input CoinFilterInput {
+  maxChange1h: Float
+  maxChange7d: Float
+  maxChange24h: Float
+  maxLiquidity: Float
+  maxMarketCap: Float
+  maxVolatility: Float
+  maxVolume24h: Float
+  minChange1h: Float
+  minChange7d: Float
+  minChange24h: Float
+  minLiquidity: Float
+  minMarketCap: Float
+  minVolatility: Float
+  minVolume24h: Float
+  onlyFavorites: Boolean
+}
+
+input CoinPaginationInput {
+  limit: Int! = 50
+  page: Int! = 1
+}
+
+input CoinSortInput {
+  field: String!
+  order: SortOrder!
 }
 
 """
@@ -90,11 +119,16 @@ type NewsSource {
 
 type Query {
   askAI(coinId: String!, question: String!): String!
-  getCoins: [Coin!]!
+  getCoins(filter: CoinFilterInput, pagination: CoinPaginationInput, sort: CoinSortInput): [Coin!]!
   getEconomicCalendar: [EconomicEvent!]!
   getGlobalMacro: GlobalMacro!
   getNewsSources: [NewsSource!]!
   me: UserType!
+}
+
+enum SortOrder {
+  ASC
+  DESC
 }
 
 type UserType {

@@ -1,8 +1,8 @@
 import { gql } from '@apollo/client'
 
 export const GET_COINS = gql`
-    query GetCoins {
-        getCoins {
+    query GetCoins ($pagination: CoinPaginationInput, $filter: CoinFilterInput, $sort: CoinSortInput) {
+        getCoins (pagination: $pagination, filter: $filter, sort: $sort) {
             id
             name
             symbol
@@ -22,6 +22,7 @@ export const GET_COINS = gql`
             marketCapChangePercentage24h
             sparkline
             isFavorite
+            volatility
         }
     }
 `

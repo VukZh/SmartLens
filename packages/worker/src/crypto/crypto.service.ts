@@ -5,6 +5,7 @@ import { lastValueFrom } from "rxjs";
 import { AxiosResponse } from "axios";
 import { Cron, CronExpression } from "@nestjs/schedule";
 import dotenv from "dotenv";
+import { calculateLiquidity, calculateVolatility } from "@smartlens/shared";
 
 dotenv.config();
 
@@ -43,6 +44,11 @@ export class CryptoService implements OnModuleInit {
       this.logger.log("Top coins data received from CoinGecko API", data.length);
 
       for (const coinData of data) {
+
+        const volatility = calculateVolatility(coinData.high_24h, coinData.low_24h, coinData.current_price)
+
+        const liquidityIndex = calculateLiquidity(coinData.total_volume, coinData.market_cap)
+
         await this.db.coin.upsert({
           where: {id: coinData.id},
           update: {
@@ -66,6 +72,8 @@ export class CryptoService implements OnModuleInit {
             atl: coinData.atl,
             marketCapChangePercentage24h: coinData.market_cap_change_percentage_24h,
             sparkline: coinData.sparkline_in_7d?.price || [],
+            volatility,
+            liquidityIndex,
 
           },
           create: {
@@ -90,28 +98,10 @@ export class CryptoService implements OnModuleInit {
             atl: coinData.atl,
             marketCapChangePercentage24h: coinData.market_cap_change_percentage_24h,
             sparkline: coinData.sparkline_in_7d?.price || [],
+            volatility,
+            liquidityIndex,
           },
         });
-
-        // await this.db.marketData.create({
-        //   data: {
-        //     coin: {
-        //       connect: {
-        //         id: coinData.id,
-        //       },
-        //     },
-        //     price: coinData.current_price,
-        //     marketCap: coinData.market_cap,
-        //     fdv: coinData.fully_diluted_valuation || null,
-        //     volume24h: coinData.total_volume,
-        //     priceChangePercentage24h: coinData.price_change_percentage_24h,
-        //     priceChangePercentage1h: coinData.price_change_percentage_1h_in_currency,
-        //     priceChangePercentage7d: coinData.price_change_percentage_7d_in_currency,
-        //     marketCapRank: coinData.market_cap_rank,
-        //     high24h: coinData.high_24h,
-        //     low24h: coinData.low_24h,
-        //   },
-        // })
       }
 
       const currentTopIds = data.map((coinData: any) => coinData.id);

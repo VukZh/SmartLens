@@ -77,7 +77,7 @@ export type GetCoinsQueryVariables = Exact<{
 }>;
 
 
-export type GetCoinsQuery = { getCoins: Array<{ id: string, name: string, symbol: string, image: string | null, marketCapRank: number | null, currentPrice: number | null, priceChangePercentage1h: number | null, priceChangePercentage24h: number | null, priceChangePercentage7d: number | null, marketCap: number | null, volume24h: number | null, fdv: number | null, high24h: number | null, low24h: number | null, liquidityIndex: number | null, circulatingSupplyPercentage: number | null, marketCapChangePercentage24h: number | null, sparkline: Array<number> | null, isFavorite: boolean | null, volatility: number | null }> };
+export type GetCoinsQuery = { getCoins: Array<{ totalCount: number, items: Array<{ id: string, name: string, symbol: string, image: string | null, marketCapRank: number | null, currentPrice: number | null, priceChangePercentage1h: number | null, priceChangePercentage24h: number | null, priceChangePercentage7d: number | null, marketCap: number | null, volume24h: number | null, fdv: number | null, high24h: number | null, low24h: number | null, liquidityIndex: number | null, circulatingSupplyPercentage: number | null, marketCapChangePercentage24h: number | null, sparkline: Array<number> | null, isFavorite: boolean | null, volatility: number | null }> }> };
 
 export type GetNewsSourcesQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -241,26 +241,29 @@ export type DeleteNewsSourceMutationOptions = ApolloReactCommon.BaseMutationOpti
 export const GetCoinsDocument = gql`
     query GetCoins($pagination: CoinPaginationInput, $filter: CoinFilterInput, $sort: CoinSortInput) {
   getCoins(pagination: $pagination, filter: $filter, sort: $sort) {
-    id
-    name
-    symbol
-    image
-    marketCapRank
-    currentPrice
-    priceChangePercentage1h
-    priceChangePercentage24h
-    priceChangePercentage7d
-    marketCap
-    volume24h
-    fdv
-    high24h
-    low24h
-    liquidityIndex
-    circulatingSupplyPercentage
-    marketCapChangePercentage24h
-    sparkline
-    isFavorite
-    volatility
+    items {
+      id
+      name
+      symbol
+      image
+      marketCapRank
+      currentPrice
+      priceChangePercentage1h
+      priceChangePercentage24h
+      priceChangePercentage7d
+      marketCap
+      volume24h
+      fdv
+      high24h
+      low24h
+      liquidityIndex
+      circulatingSupplyPercentage
+      marketCapChangePercentage24h
+      sparkline
+      isFavorite
+      volatility
+    }
+    totalCount
   }
 }
     `;

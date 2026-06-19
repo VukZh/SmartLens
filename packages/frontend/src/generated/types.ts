@@ -164,10 +164,16 @@ export interface NewsSource {
   url: Scalars['String']['output'];
 }
 
+export interface PaginatedCoins {
+  __typename?: 'PaginatedCoins';
+  items: Array<Coin>;
+  totalCount: Scalars['Int']['output'];
+}
+
 export interface Query {
   __typename?: 'Query';
   askAI: Scalars['String']['output'];
-  getCoins: Array<Coin>;
+  getCoins: Array<PaginatedCoins>;
   getEconomicCalendar: Array<EconomicEvent>;
   getGlobalMacro: GlobalMacro;
   getNewsSources: Array<NewsSource>;

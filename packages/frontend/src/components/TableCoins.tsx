@@ -2,7 +2,7 @@ import { useGetCoinsQuery, useToggleFavoriteMutation } from "../generated/graphq
 import {
   Table, Container, Text, Loader, Center,
   Button, Group, AppShell, Title,
-  SegmentedControl, ActionIcon, Tooltip
+  SegmentedControl, ActionIcon, Tooltip, Select
 } from "@mantine/core";
 import { useAuthStore } from "../store/authStore.ts";
 import { useCallback, useState } from "react";
@@ -90,7 +90,8 @@ export function TableCoins() {
   });
 
 
-  const coins = data?.getCoins;
+  const coins = data?.getCoins?.items || [];
+  const totalCoins = data?.getCoins?.totalCount ?? 0;
 
   const [handleToggleFavorite] = useToggleFavoriteMutation({
     optimisticResponse: (vars: {coinId: string}) => ({
@@ -228,6 +229,36 @@ export function TableCoins() {
             </Table.Thead>
             <Table.Tbody>{rows}</Table.Tbody>
           </Table>
+
+          <Group justify="space-between" mt="xl" mb="xl">
+            <Group gap="xs">
+              <Text size="xs" c='dimmed'>Show per page</Text>
+              <Select
+                size="xs"
+                w={80}
+                value={String(limit)}
+                onChange={(value) => handleLimitChange(Number(value))}
+                data={['25', '50', '100']}
+                allowDeselect={false}
+              />
+            </Group>
+            <Group gap="md">
+              <Button variant="default" size="xs" onClick={() => {
+                setPage(page => Math.max(1, page - 1))
+              }} disabled={page === 1}>
+                Prev
+              </Button>
+              <Text size='sm' fw={500}>
+                {`Page ${page}`}
+              </Text>
+              <Button variant="default" size="xs" onClick={() => {
+                setPage(page => page + 1)
+              }} disabled={page >= Math.ceil(totalCoins / limit)}>
+                Next
+              </Button>
+            </Group>
+
+          </Group>
 
         </Container>
       </AppShell.Main>

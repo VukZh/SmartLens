@@ -117,9 +117,14 @@ type NewsSource {
   url: String!
 }
 
+type PaginatedCoins {
+  items: [Coin!]!
+  totalCount: Int!
+}
+
 type Query {
   askAI(coinId: String!, question: String!): String!
-  getCoins(filter: CoinFilterInput, pagination: CoinPaginationInput, sort: CoinSortInput): [Coin!]!
+  getCoins(filter: CoinFilterInput, pagination: CoinPaginationInput, sort: CoinSortInput): PaginatedCoins!
   getEconomicCalendar: [EconomicEvent!]!
   getGlobalMacro: GlobalMacro!
   getNewsSources: [NewsSource!]!

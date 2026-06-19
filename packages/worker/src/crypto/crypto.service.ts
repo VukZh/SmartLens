@@ -1,4 +1,4 @@
-import { Injectable, OnModuleInit, Logger } from "@nestjs/common";
+import { Injectable, OnModuleInit, Logger, Inject } from "@nestjs/common";
 import { HttpService } from "@nestjs/axios";
 import { DBService } from "../db/db.service";
 import { lastValueFrom } from "rxjs";
@@ -6,6 +6,7 @@ import { AxiosResponse } from "axios";
 import { Cron, CronExpression } from "@nestjs/schedule";
 import dotenv from "dotenv";
 import { calculateLiquidity, calculateVolatility } from "@smartlens/shared";
+import Redis from "ioredis";
 
 dotenv.config();
 
@@ -17,7 +18,11 @@ export class CryptoService implements OnModuleInit {
   private readonly logger = new Logger(CryptoService.name);
   private readonly CoinGeckoUrl = coingeckoApiUrl;
 
-  constructor(private readonly httpService: HttpService, private readonly db: DBService) {
+  constructor(
+    private readonly httpService: HttpService,
+    private readonly db: DBService,
+    @Inject('REDIS_CLIENT'
+    ) private readonly redis: Redis) {
   }
 
   async onModuleInit() {
@@ -145,6 +150,14 @@ export class CryptoService implements OnModuleInit {
 
       this.logger.log("Top coins data saved to database");
 
+      try {
+        const keys = await this.redis.keys('coins:*');
+        if (keys.length > 0) {
+          await this.redis.del(...keys);
+        }
+      } catch (err) {
+        this.logger.error("Error deleting old coins data from Redis", err);
+      }
 
     } catch (e) {
       this.logger.error("Error getting top coins data", e);

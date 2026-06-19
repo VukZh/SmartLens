@@ -177,6 +177,15 @@ class Coin {
   liquidityIndex?: number;
 }
 
+@ObjectType()
+class PaginatedCoins {
+  @Field(() => [Coin])
+  items!: Coin[];
+
+  @Field(() => Int)
+  totalCount!: number;
+}
+
 
 @Resolver(() => Coin)
 export class CoinResolver {
@@ -185,7 +194,7 @@ export class CoinResolver {
     @Inject('REDIS_CLIENT') private readonly redis: Redis,
   ) {}
 
-  @Query(() => [Coin])
+  @Query(() => PaginatedCoins)
   @UseGuards(GqlAuthOptionalGuard)
   async getCoins(
     @CurrentUser() user: any,
@@ -251,6 +260,8 @@ export class CoinResolver {
     const limit = pagination?.limit || 50;
     const skip = (page - 1) * limit;
 
+    const totalCount = await this.db.coin.count({ where });
+
     const coins = await this.db.coin.findMany({
       where,
       orderBy: sort ? {
@@ -269,12 +280,14 @@ export class CoinResolver {
       });
       favoriteIds = new Set(favorites.map((fav) => fav.coinId));
     }
-    let result = coins.map((coin) => {
+    let items = coins.map((coin) => {
       return {
         ...coin,
         isFavorite: favoriteIds.has(coin.id),
       };
     });
+
+    const result = { items, totalCount };
 
     try {
       await this.redis.set(cachedKey, JSON.stringify(result), 'EX', 60);

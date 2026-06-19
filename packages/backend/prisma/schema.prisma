@@ -27,7 +27,7 @@ model User {
 
 model Coin {
   id                           String                       @id
-  symbol                       String                       @unique
+  symbol                       String
   name                         String
   currentPrice                 Float?
   priceChangePercentage24h     Float?

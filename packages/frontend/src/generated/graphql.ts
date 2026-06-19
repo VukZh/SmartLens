@@ -203,6 +203,38 @@ export interface AuthInput {
   password: string;
 }
 
+export interface CoinFilterInput {
+  maxChange1h?: number | null | undefined;
+  maxChange7d?: number | null | undefined;
+  maxChange24h?: number | null | undefined;
+  maxLiquidity?: number | null | undefined;
+  maxMarketCap?: number | null | undefined;
+  maxVolatility?: number | null | undefined;
+  maxVolume24h?: number | null | undefined;
+  minChange1h?: number | null | undefined;
+  minChange7d?: number | null | undefined;
+  minChange24h?: number | null | undefined;
+  minLiquidity?: number | null | undefined;
+  minMarketCap?: number | null | undefined;
+  minVolatility?: number | null | undefined;
+  minVolume24h?: number | null | undefined;
+  onlyFavorites?: boolean | null | undefined;
+}
+
+export interface CoinPaginationInput {
+  limit?: number;
+  page?: number;
+}
+
+export interface CoinSortInput {
+  field: string;
+  order: SortOrder;
+}
+
+export type SortOrder =
+  | 'ASC'
+  | 'DESC';
+
 export type AddNewsSourceMutationVariables = Exact<{
   name: string;
   url: string;
@@ -226,10 +258,14 @@ export type DeleteNewsSourceMutationVariables = Exact<{
 
 export interface DeleteNewsSourceMutation { deleteNewsSource: boolean }
 
-export type GetCoinsQueryVariables = Exact<{ [key: string]: never; }>;
+export type GetCoinsQueryVariables = Exact<{
+  pagination?: CoinPaginationInput | null | undefined;
+  filter?: CoinFilterInput | null | undefined;
+  sort?: CoinSortInput | null | undefined;
+}>;
 
 
-export interface GetCoinsQuery { getCoins: Array<{ id: string, name: string, symbol: string, image: string | null, marketCapRank: number | null, currentPrice: number | null, priceChangePercentage1h: number | null, priceChangePercentage24h: number | null, priceChangePercentage7d: number | null, marketCap: number | null, volume24h: number | null, fdv: number | null, high24h: number | null, low24h: number | null, liquidityIndex: number | null, circulatingSupplyPercentage: number | null, marketCapChangePercentage24h: number | null, sparkline: Array<number> | null, isFavorite: boolean | null }> }
+export interface GetCoinsQuery { getCoins: Array<{ id: string, name: string, symbol: string, image: string | null, marketCapRank: number | null, currentPrice: number | null, priceChangePercentage1h: number | null, priceChangePercentage24h: number | null, priceChangePercentage7d: number | null, marketCap: number | null, volume24h: number | null, fdv: number | null, high24h: number | null, low24h: number | null, liquidityIndex: number | null, circulatingSupplyPercentage: number | null, marketCapChangePercentage24h: number | null, sparkline: Array<number> | null, isFavorite: boolean | null, volatility: number | null }> }
 
 export type GetNewsSourcesQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -391,8 +427,8 @@ export type DeleteNewsSourceMutationHookResult = ReturnType<typeof useDeleteNews
 export type DeleteNewsSourceMutationResult = ApolloReactCommon.MutationResult<DeleteNewsSourceMutation>;
 export type DeleteNewsSourceMutationOptions = ApolloReactCommon.BaseMutationOptions<DeleteNewsSourceMutation, DeleteNewsSourceMutationVariables>;
 export const GetCoinsDocument = gql`
-    query GetCoins {
-  getCoins {
+    query GetCoins($pagination: CoinPaginationInput, $filter: CoinFilterInput, $sort: CoinSortInput) {
+  getCoins(pagination: $pagination, filter: $filter, sort: $sort) {
     id
     name
     symbol
@@ -412,6 +448,7 @@ export const GetCoinsDocument = gql`
     marketCapChangePercentage24h
     sparkline
     isFavorite
+    volatility
   }
 }
     `;
@@ -428,6 +465,9 @@ export const GetCoinsDocument = gql`
  * @example
  * const { data, loading, error } = useGetCoinsQuery({
  *   variables: {
+ *      pagination: // value for 'pagination'
+ *      filter: // value for 'filter'
+ *      sort: // value for 'sort'
  *   },
  * });
  */

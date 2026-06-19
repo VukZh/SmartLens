@@ -495,10 +495,10 @@ export type CoinOrderByWithRelationInput = {
 
 export type CoinWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  symbol?: string
   AND?: Prisma.CoinWhereInput | Prisma.CoinWhereInput[]
   OR?: Prisma.CoinWhereInput[]
   NOT?: Prisma.CoinWhereInput | Prisma.CoinWhereInput[]
+  symbol?: Prisma.StringFilter<"Coin"> | string
   name?: Prisma.StringFilter<"Coin"> | string
   currentPrice?: Prisma.FloatNullableFilter<"Coin"> | number | null
   priceChangePercentage24h?: Prisma.FloatNullableFilter<"Coin"> | number | null
@@ -528,7 +528,7 @@ export type CoinWhereUniqueInput = Prisma.AtLeast<{
   ohlcvs?: Prisma.OhlcvListRelationFilter
   marketDatas?: Prisma.MarketDataListRelationFilter
   chatMessages?: Prisma.ChatMessageListRelationFilter
-}, "id" | "symbol">
+}, "id">
 
 export type CoinOrderByWithAggregationInput = {
   id?: Prisma.SortOrder

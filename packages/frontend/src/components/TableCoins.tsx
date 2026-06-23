@@ -238,7 +238,7 @@ export function TableCoins() {
                 w={80}
                 value={String(limit)}
                 onChange={(value) => handleLimitChange(Number(value))}
-                data={['25', '50', '100']}
+                data={['10', '25', '50', '100']}
                 allowDeselect={false}
               />
             </Group>

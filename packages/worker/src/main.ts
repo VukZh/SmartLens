@@ -12,6 +12,5 @@ async function bootstrap() {
 
   const macroService = app.get(MacroService)
   await macroService.updateMacroData()
-
 }
 bootstrap()

@@ -1,16 +1,18 @@
 import { Injectable, Logger } from '@nestjs/common';
 import * as dotenv from "dotenv";
+import { Field, Float, ObjectType } from '@nestjs/graphql';
 
 
 dotenv.config();
 
-export interface Candle {
-  time: number;
-  open: string;
-  high: string;
-  low: string;
-  close: string;
-  volume: string;
+@ObjectType()
+export class Candle {
+  @Field(() => Float) time!: number;
+  @Field(() => Float) open!: number;
+  @Field(() => Float) high!: number;
+  @Field(() => Float) low!: number;
+  @Field(() => Float) close!: number;
+  @Field(() => Float) volume!: number;
 }
 
 const BINANCE_FUTURES_URL  = process.env.BINANCE_FUTURES_URL  || "https://fapi.binance.com";

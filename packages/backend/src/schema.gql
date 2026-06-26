@@ -13,6 +13,15 @@ type AuthResponse {
   user: UserType!
 }
 
+type Candle {
+  close: Float!
+  high: Float!
+  low: Float!
+  open: Float!
+  time: Float!
+  volume: Float!
+}
+
 type Coin {
   ath: Float
   atl: Float
@@ -124,6 +133,7 @@ type PaginatedCoins {
 
 type Query {
   askAI(coinId: String!, question: String!): String!
+  coinKlines(interval: String!, symbol: String!): [Candle!]!
   getCoins(filter: CoinFilterInput, pagination: CoinPaginationInput, sort: CoinSortInput): PaginatedCoins!
   getEconomicCalendar: [EconomicEvent!]!
   getGlobalMacro: GlobalMacro!

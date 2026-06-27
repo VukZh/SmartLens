@@ -1,5 +1,5 @@
 import { useCoinKlinesQuery } from '../generated/graphql';
-import { useEffect, useRef } from "react";
+import { memo, useEffect, useRef } from "react";
 import { CandlestickSeries, createChart, UTCTimestamp } from "lightweight-charts";
 import { Card, Center, Group, Loader, Text } from "@mantine/core";
 
@@ -9,7 +9,7 @@ interface Props {
   interval: string
 }
 
-export function CandleChart ({symbol, name, interval}: Props) {
+export const CandleChart  = memo(({symbol, name, interval}: Props) => {
 
   const {data, error, loading} = useCoinKlinesQuery({variables: {symbol, interval}})
 
@@ -87,4 +87,6 @@ export function CandleChart ({symbol, name, interval}: Props) {
 
   </Card>
 
-}
+})
+
+CandleChart.displayName = "CandleChart";

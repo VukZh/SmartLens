@@ -5,6 +5,8 @@ import App from './App.tsx'
 import { apolloClient } from "./lib/apollo";
 import { ApolloProvider } from '@apollo/client/react';
 import { MantineProvider } from '@mantine/core';
+import { BrowserRouter } from 'react-router-dom';
+
 import '@mantine/core/styles.css';
 
 
@@ -12,7 +14,9 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ApolloProvider client={apolloClient}>
       <MantineProvider defaultColorScheme="dark">
-        <App/>
+        <BrowserRouter>
+          <App/>
+        </BrowserRouter>
       </MantineProvider>
     </ApolloProvider>
   </StrictMode>,

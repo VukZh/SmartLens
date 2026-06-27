@@ -6,9 +6,10 @@ import {
 } from "@mantine/core";
 import { useAuthStore } from "../store/authStore.ts";
 import { useCallback, useState } from "react";
-import { AiAnalyst } from "./AIAnalyst.tsx";
+import { AiAnalyst } from "../components/AIAnalyst.tsx";
 import { useLocalStorage } from "@mantine/hooks";
 import {
+  IconChartCandle,
   IconChevronDown,
   IconChevronUp,
   IconInfoCircle, IconSelector,
@@ -16,9 +17,9 @@ import {
   IconStar,
   IconStarFilled
 } from "@tabler/icons-react";
-import { SourceModal } from "./SourceModal.tsx";
-import { CoinRow } from "./CoinsRow.tsx";
-import { MacroPanel } from "./MacroPanel.tsx";
+import { SourceModal } from "../components/SourceModal.tsx";
+import { CoinRow } from "../components/CoinsRow.tsx";
+import { MacroPanel } from "../components/MacroPanel.tsx";
 
 export function TableCoins() {
 
@@ -160,6 +161,16 @@ export function TableCoins() {
                       leftSection={showFavorite ? <IconStarFilled size={12}/> : <IconStar size={12}/>}
               >
                 {showFavorite ? 'Show All' : 'Show Favorites'}
+              </Button>
+              <Button
+                component="a"
+                href="/charts"
+                target="_blank"
+                rel="noopener"
+                variant="light" size="xs"
+                leftSection={<IconChartCandle size={14} />}
+              >
+                Charts
               </Button>
             </Group>
             <Group gap="md">

@@ -1,10 +1,13 @@
 import './App.css'
-import { TableCoins } from "./components/TableCoins.tsx";
+import { TableCoins } from "./pages/TableCoins.tsx";
 import { useAuthStore } from "./store/authStore.ts";
-import { AuthForm } from "./components/AuthForm.tsx";
+import { AuthForm } from "./pages/AuthForm.tsx";
 import { useMeQuery } from "./generated/graphql.ts";
 import { Center, Loader } from "@mantine/core";
 import { useEffect } from "react";
+import { Routes, Route } from "react-router-dom";
+import { Charts } from "./pages/Charts.tsx";
+
 
 function App() {
 
@@ -34,8 +37,15 @@ function App() {
 
   const showTable = isAuthenticated && !!data?.me && !error;
 
+  if (!showTable) return <AuthForm/>
 
-  return showTable ? <TableCoins/> : <AuthForm/>
+
+  return (
+    <Routes>
+      <Route path="/" element={<TableCoins/>}/>
+      <Route path="/charts" element={<Charts/>}/>
+    </Routes>
+  )
 
 }
 

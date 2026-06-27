@@ -25,6 +25,16 @@ export interface AuthResponse {
   user: UserType;
 }
 
+export interface Candle {
+  __typename?: 'Candle';
+  close: Scalars['Float']['output'];
+  high: Scalars['Float']['output'];
+  low: Scalars['Float']['output'];
+  open: Scalars['Float']['output'];
+  time: Scalars['Float']['output'];
+  volume: Scalars['Float']['output'];
+}
+
 export interface Coin {
   __typename?: 'Coin';
   ath?: Maybe<Scalars['Float']['output']>;
@@ -173,7 +183,8 @@ export interface PaginatedCoins {
 export interface Query {
   __typename?: 'Query';
   askAI: Scalars['String']['output'];
-  getCoins: Array<PaginatedCoins>;
+  coinKlines: Array<Candle>;
+  getCoins: PaginatedCoins;
   getEconomicCalendar: Array<EconomicEvent>;
   getGlobalMacro: GlobalMacro;
   getNewsSources: Array<NewsSource>;
@@ -184,6 +195,12 @@ export interface Query {
 export interface QueryAskAiArgs {
   coinId: Scalars['String']['input'];
   question: Scalars['String']['input'];
+}
+
+
+export interface QueryCoinKlinesArgs {
+  interval: Scalars['String']['input'];
+  symbol: Scalars['String']['input'];
 }
 
 

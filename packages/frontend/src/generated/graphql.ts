@@ -77,7 +77,15 @@ export type GetCoinsQueryVariables = Exact<{
 }>;
 
 
-export type GetCoinsQuery = { getCoins: Array<{ totalCount: number, items: Array<{ id: string, name: string, symbol: string, image: string | null, marketCapRank: number | null, currentPrice: number | null, priceChangePercentage1h: number | null, priceChangePercentage24h: number | null, priceChangePercentage7d: number | null, marketCap: number | null, volume24h: number | null, fdv: number | null, high24h: number | null, low24h: number | null, liquidityIndex: number | null, circulatingSupplyPercentage: number | null, marketCapChangePercentage24h: number | null, sparkline: Array<number> | null, isFavorite: boolean | null, volatility: number | null }> }> };
+export type GetCoinsQuery = { getCoins: { totalCount: number, items: Array<{ id: string, name: string, symbol: string, image: string | null, marketCapRank: number | null, currentPrice: number | null, priceChangePercentage1h: number | null, priceChangePercentage24h: number | null, priceChangePercentage7d: number | null, marketCap: number | null, volume24h: number | null, fdv: number | null, high24h: number | null, low24h: number | null, liquidityIndex: number | null, circulatingSupplyPercentage: number | null, marketCapChangePercentage24h: number | null, sparkline: Array<number> | null, isFavorite: boolean | null, volatility: number | null }> } };
+
+export type CoinKlinesQueryVariables = Exact<{
+  symbol: string;
+  interval: string;
+}>;
+
+
+export type CoinKlinesQuery = { coinKlines: Array<{ time: number, open: number, high: number, low: number, close: number, volume: number }> };
 
 export type GetNewsSourcesQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -305,6 +313,55 @@ export type GetCoinsQueryHookResult = ReturnType<typeof useGetCoinsQuery>;
 export type GetCoinsLazyQueryHookResult = ReturnType<typeof useGetCoinsLazyQuery>;
 export type GetCoinsSuspenseQueryHookResult = ReturnType<typeof useGetCoinsSuspenseQuery>;
 export type GetCoinsQueryResult = ApolloReactCommon.QueryResult<Types.GetCoinsQuery, Types.GetCoinsQueryVariables>;
+export const CoinKlinesDocument = gql`
+    query CoinKlines($symbol: String!, $interval: String!) {
+  coinKlines(symbol: $symbol, interval: $interval) {
+    time
+    open
+    high
+    low
+    close
+    volume
+  }
+}
+    `;
+
+/**
+ * __useCoinKlinesQuery__
+ *
+ * To run a query within a React component, call `useCoinKlinesQuery` and pass it any options that fit your needs.
+ * When your component renders, `useCoinKlinesQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useCoinKlinesQuery({
+ *   variables: {
+ *      symbol: // value for 'symbol'
+ *      interval: // value for 'interval'
+ *   },
+ * });
+ */
+export function useCoinKlinesQuery(baseOptions: ApolloReactHooks.QueryHookOptions<Types.CoinKlinesQuery, Types.CoinKlinesQueryVariables> & ({ variables: Types.CoinKlinesQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return ApolloReactHooks.useQuery<Types.CoinKlinesQuery, Types.CoinKlinesQueryVariables>(CoinKlinesDocument, options);
+      }
+export function useCoinKlinesLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<Types.CoinKlinesQuery, Types.CoinKlinesQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useLazyQuery<Types.CoinKlinesQuery, Types.CoinKlinesQueryVariables>(CoinKlinesDocument, options);
+        }
+// @ts-ignore
+export function useCoinKlinesSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<Types.CoinKlinesQuery, Types.CoinKlinesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<Types.CoinKlinesQuery, Types.CoinKlinesQueryVariables>;
+export function useCoinKlinesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<Types.CoinKlinesQuery, Types.CoinKlinesQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<Types.CoinKlinesQuery | undefined, Types.CoinKlinesQueryVariables>;
+export function useCoinKlinesSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<Types.CoinKlinesQuery, Types.CoinKlinesQueryVariables>) {
+          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useSuspenseQuery<Types.CoinKlinesQuery, Types.CoinKlinesQueryVariables>(CoinKlinesDocument, options);
+        }
+export type CoinKlinesQueryHookResult = ReturnType<typeof useCoinKlinesQuery>;
+export type CoinKlinesLazyQueryHookResult = ReturnType<typeof useCoinKlinesLazyQuery>;
+export type CoinKlinesSuspenseQueryHookResult = ReturnType<typeof useCoinKlinesSuspenseQuery>;
+export type CoinKlinesQueryResult = ApolloReactCommon.QueryResult<Types.CoinKlinesQuery, Types.CoinKlinesQueryVariables>;
 export const GetNewsSourcesDocument = gql`
     query GetNewsSources {
   getNewsSources {

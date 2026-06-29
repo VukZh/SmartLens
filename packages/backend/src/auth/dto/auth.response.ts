@@ -7,6 +7,9 @@ export class UserType {
 
   @Field()
   email!: string
+
+  @Field(() => String, {nullable: true})
+  telegramChatId!: string
 }
 
 @ObjectType()
@@ -19,4 +22,7 @@ export class AuthResponse {
 
   @Field()
   refreshToken!: string
+
+  @Field(() => String, {nullable: true})
+  telegramChatId!: string
 }

@@ -38,4 +38,13 @@ export class AuthResolver {
     return this.authService.logout(user.id);
   }
 
+  @Mutation(() => Boolean, { name: 'setTelegramChatId' })
+  @UseGuards(GqlAuthGuard)
+  async setTelegramChatId(
+    @CurrentUser() user: User,
+    @Args('chatId', { type: () => String, nullable: true }) chatId: string,
+  ) {
+    return this.authService.setTelegramChatId(user.id, chatId);
+  }
+
 }

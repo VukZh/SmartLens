@@ -93,9 +93,6 @@ export class AuthService {
   }
 
   async validateUser(userId: string) {
-    // return await this.db.user.findUnique({
-    //   where: { id: userId },
-    // });
     const user = await this.db.user.findUnique({
       where: { id: userId },
     });
@@ -103,6 +100,7 @@ export class AuthService {
     return {
       id: user.id,
       email: user.email,
+      telegramChatId: user.telegramChatId,
     }
   }
 
@@ -111,5 +109,13 @@ export class AuthService {
       where: { id: userId },
       data: { refreshTokenHash: null },
     });
+  }
+
+  async setTelegramChatId(userId: string, chatId: string) {
+    await this.db.user.update({
+      where: { id: userId },
+      data: { telegramChatId: chatId || null },
+    });
+    return true;
   }
 }

@@ -26,6 +26,7 @@ input AuthInput {
 type AuthResponse {
   accessToken: String!
   refreshToken: String!
+  telegramChatId: String
   user: UserType!
 }
 
@@ -133,6 +134,7 @@ type Mutation {
   logout: Boolean!
   refreshTokens(refreshToken: String!, userId: String!): AuthResponse!
   register(input: AuthInput!): AuthResponse!
+  setTelegramChatId(chatId: String): Boolean!
   toggleFavorite(coinId: String!): Boolean!
   toggleNewsSource(id: ID!): NewsSource!
 }
@@ -168,4 +170,5 @@ enum SortOrder {
 type UserType {
   email: String!
   id: String!
+  telegramChatId: String
 }

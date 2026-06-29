@@ -1272,7 +1272,8 @@ export const UserScalarFieldEnum = {
   email: 'email',
   password: 'password',
   createdAt: 'createdAt',
-  refreshTokenHash: 'refreshTokenHash'
+  refreshTokenHash: 'refreshTokenHash',
+  telegramChatId: 'telegramChatId'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -1324,6 +1325,8 @@ export const AlertScalarFieldEnum = {
   symbol: 'symbol',
   condition: 'condition',
   value: 'value',
+  active: 'active',
+  triggeredAt: 'triggeredAt',
   coinId: 'coinId',
   createdAt: 'createdAt'
 } as const
@@ -1518,6 +1521,20 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'AlertCondition'
+ */
+export type EnumAlertConditionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AlertCondition'>
+    
+
+
+/**
+ * Reference to a field of type 'AlertCondition[]'
+ */
+export type ListEnumAlertConditionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AlertCondition[]'>
     
 
 

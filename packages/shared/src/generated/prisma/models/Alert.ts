@@ -38,8 +38,10 @@ export type AlertMinAggregateOutputType = {
   id: string | null
   userId: string | null
   symbol: string | null
-  condition: string | null
+  condition: $Enums.AlertCondition | null
   value: number | null
+  active: boolean | null
+  triggeredAt: Date | null
   coinId: string | null
   createdAt: Date | null
 }
@@ -48,8 +50,10 @@ export type AlertMaxAggregateOutputType = {
   id: string | null
   userId: string | null
   symbol: string | null
-  condition: string | null
+  condition: $Enums.AlertCondition | null
   value: number | null
+  active: boolean | null
+  triggeredAt: Date | null
   coinId: string | null
   createdAt: Date | null
 }
@@ -60,6 +64,8 @@ export type AlertCountAggregateOutputType = {
   symbol: number
   condition: number
   value: number
+  active: number
+  triggeredAt: number
   coinId: number
   createdAt: number
   _all: number
@@ -80,6 +86,8 @@ export type AlertMinAggregateInputType = {
   symbol?: true
   condition?: true
   value?: true
+  active?: true
+  triggeredAt?: true
   coinId?: true
   createdAt?: true
 }
@@ -90,6 +98,8 @@ export type AlertMaxAggregateInputType = {
   symbol?: true
   condition?: true
   value?: true
+  active?: true
+  triggeredAt?: true
   coinId?: true
   createdAt?: true
 }
@@ -100,6 +110,8 @@ export type AlertCountAggregateInputType = {
   symbol?: true
   condition?: true
   value?: true
+  active?: true
+  triggeredAt?: true
   coinId?: true
   createdAt?: true
   _all?: true
@@ -193,10 +205,12 @@ export type AlertGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 
 export type AlertGroupByOutputType = {
   id: string
-  userId: string | null
+  userId: string
   symbol: string
-  condition: string
+  condition: $Enums.AlertCondition
   value: number
+  active: boolean
+  triggeredAt: Date | null
   coinId: string | null
   createdAt: Date
   _count: AlertCountAggregateOutputType | null
@@ -226,22 +240,26 @@ export type AlertWhereInput = {
   OR?: Prisma.AlertWhereInput[]
   NOT?: Prisma.AlertWhereInput | Prisma.AlertWhereInput[]
   id?: Prisma.StringFilter<"Alert"> | string
-  userId?: Prisma.StringNullableFilter<"Alert"> | string | null
+  userId?: Prisma.StringFilter<"Alert"> | string
   symbol?: Prisma.StringFilter<"Alert"> | string
-  condition?: Prisma.StringFilter<"Alert"> | string
+  condition?: Prisma.EnumAlertConditionFilter<"Alert"> | $Enums.AlertCondition
   value?: Prisma.FloatFilter<"Alert"> | number
+  active?: Prisma.BoolFilter<"Alert"> | boolean
+  triggeredAt?: Prisma.DateTimeNullableFilter<"Alert"> | Date | string | null
   coinId?: Prisma.StringNullableFilter<"Alert"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Alert"> | Date | string
-  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   coin?: Prisma.XOR<Prisma.CoinNullableScalarRelationFilter, Prisma.CoinWhereInput> | null
 }
 
 export type AlertOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  userId?: Prisma.SortOrderInput | Prisma.SortOrder
+  userId?: Prisma.SortOrder
   symbol?: Prisma.SortOrder
   condition?: Prisma.SortOrder
   value?: Prisma.SortOrder
+  active?: Prisma.SortOrder
+  triggeredAt?: Prisma.SortOrderInput | Prisma.SortOrder
   coinId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -253,22 +271,26 @@ export type AlertWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.AlertWhereInput | Prisma.AlertWhereInput[]
   OR?: Prisma.AlertWhereInput[]
   NOT?: Prisma.AlertWhereInput | Prisma.AlertWhereInput[]
-  userId?: Prisma.StringNullableFilter<"Alert"> | string | null
+  userId?: Prisma.StringFilter<"Alert"> | string
   symbol?: Prisma.StringFilter<"Alert"> | string
-  condition?: Prisma.StringFilter<"Alert"> | string
+  condition?: Prisma.EnumAlertConditionFilter<"Alert"> | $Enums.AlertCondition
   value?: Prisma.FloatFilter<"Alert"> | number
+  active?: Prisma.BoolFilter<"Alert"> | boolean
+  triggeredAt?: Prisma.DateTimeNullableFilter<"Alert"> | Date | string | null
   coinId?: Prisma.StringNullableFilter<"Alert"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Alert"> | Date | string
-  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   coin?: Prisma.XOR<Prisma.CoinNullableScalarRelationFilter, Prisma.CoinWhereInput> | null
 }, "id">
 
 export type AlertOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  userId?: Prisma.SortOrderInput | Prisma.SortOrder
+  userId?: Prisma.SortOrder
   symbol?: Prisma.SortOrder
   condition?: Prisma.SortOrder
   value?: Prisma.SortOrder
+  active?: Prisma.SortOrder
+  triggeredAt?: Prisma.SortOrderInput | Prisma.SortOrder
   coinId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.AlertCountOrderByAggregateInput
@@ -283,10 +305,12 @@ export type AlertScalarWhereWithAggregatesInput = {
   OR?: Prisma.AlertScalarWhereWithAggregatesInput[]
   NOT?: Prisma.AlertScalarWhereWithAggregatesInput | Prisma.AlertScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Alert"> | string
-  userId?: Prisma.StringNullableWithAggregatesFilter<"Alert"> | string | null
+  userId?: Prisma.StringWithAggregatesFilter<"Alert"> | string
   symbol?: Prisma.StringWithAggregatesFilter<"Alert"> | string
-  condition?: Prisma.StringWithAggregatesFilter<"Alert"> | string
+  condition?: Prisma.EnumAlertConditionWithAggregatesFilter<"Alert"> | $Enums.AlertCondition
   value?: Prisma.FloatWithAggregatesFilter<"Alert"> | number
+  active?: Prisma.BoolWithAggregatesFilter<"Alert"> | boolean
+  triggeredAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Alert"> | Date | string | null
   coinId?: Prisma.StringNullableWithAggregatesFilter<"Alert"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Alert"> | Date | string
 }
@@ -294,19 +318,23 @@ export type AlertScalarWhereWithAggregatesInput = {
 export type AlertCreateInput = {
   id?: string
   symbol: string
-  condition: string
+  condition: $Enums.AlertCondition
   value: number
+  active?: boolean
+  triggeredAt?: Date | string | null
   createdAt?: Date | string
-  user?: Prisma.UserCreateNestedOneWithoutAlertsInput
+  user: Prisma.UserCreateNestedOneWithoutAlertsInput
   coin?: Prisma.CoinCreateNestedOneWithoutAlertsInput
 }
 
 export type AlertUncheckedCreateInput = {
   id?: string
-  userId?: string | null
+  userId: string
   symbol: string
-  condition: string
+  condition: $Enums.AlertCondition
   value: number
+  active?: boolean
+  triggeredAt?: Date | string | null
   coinId?: string | null
   createdAt?: Date | string
 }
@@ -314,29 +342,35 @@ export type AlertUncheckedCreateInput = {
 export type AlertUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
-  condition?: Prisma.StringFieldUpdateOperationsInput | string
+  condition?: Prisma.EnumAlertConditionFieldUpdateOperationsInput | $Enums.AlertCondition
   value?: Prisma.FloatFieldUpdateOperationsInput | number
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  triggeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneWithoutAlertsNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutAlertsNestedInput
   coin?: Prisma.CoinUpdateOneWithoutAlertsNestedInput
 }
 
 export type AlertUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
-  condition?: Prisma.StringFieldUpdateOperationsInput | string
+  condition?: Prisma.EnumAlertConditionFieldUpdateOperationsInput | $Enums.AlertCondition
   value?: Prisma.FloatFieldUpdateOperationsInput | number
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  triggeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   coinId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AlertCreateManyInput = {
   id?: string
-  userId?: string | null
+  userId: string
   symbol: string
-  condition: string
+  condition: $Enums.AlertCondition
   value: number
+  active?: boolean
+  triggeredAt?: Date | string | null
   coinId?: string | null
   createdAt?: Date | string
 }
@@ -344,17 +378,21 @@ export type AlertCreateManyInput = {
 export type AlertUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
-  condition?: Prisma.StringFieldUpdateOperationsInput | string
+  condition?: Prisma.EnumAlertConditionFieldUpdateOperationsInput | $Enums.AlertCondition
   value?: Prisma.FloatFieldUpdateOperationsInput | number
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  triggeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AlertUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
-  condition?: Prisma.StringFieldUpdateOperationsInput | string
+  condition?: Prisma.EnumAlertConditionFieldUpdateOperationsInput | $Enums.AlertCondition
   value?: Prisma.FloatFieldUpdateOperationsInput | number
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  triggeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   coinId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -375,6 +413,8 @@ export type AlertCountOrderByAggregateInput = {
   symbol?: Prisma.SortOrder
   condition?: Prisma.SortOrder
   value?: Prisma.SortOrder
+  active?: Prisma.SortOrder
+  triggeredAt?: Prisma.SortOrder
   coinId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -389,6 +429,8 @@ export type AlertMaxOrderByAggregateInput = {
   symbol?: Prisma.SortOrder
   condition?: Prisma.SortOrder
   value?: Prisma.SortOrder
+  active?: Prisma.SortOrder
+  triggeredAt?: Prisma.SortOrder
   coinId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -399,6 +441,8 @@ export type AlertMinOrderByAggregateInput = {
   symbol?: Prisma.SortOrder
   condition?: Prisma.SortOrder
   value?: Prisma.SortOrder
+  active?: Prisma.SortOrder
+  triggeredAt?: Prisma.SortOrder
   coinId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -491,6 +535,10 @@ export type AlertUncheckedUpdateManyWithoutCoinNestedInput = {
   deleteMany?: Prisma.AlertScalarWhereInput | Prisma.AlertScalarWhereInput[]
 }
 
+export type EnumAlertConditionFieldUpdateOperationsInput = {
+  set?: $Enums.AlertCondition
+}
+
 export type FloatFieldUpdateOperationsInput = {
   set?: number
   increment?: number
@@ -499,11 +547,21 @@ export type FloatFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
 export type AlertCreateWithoutUserInput = {
   id?: string
   symbol: string
-  condition: string
+  condition: $Enums.AlertCondition
   value: number
+  active?: boolean
+  triggeredAt?: Date | string | null
   createdAt?: Date | string
   coin?: Prisma.CoinCreateNestedOneWithoutAlertsInput
 }
@@ -511,8 +569,10 @@ export type AlertCreateWithoutUserInput = {
 export type AlertUncheckedCreateWithoutUserInput = {
   id?: string
   symbol: string
-  condition: string
+  condition: $Enums.AlertCondition
   value: number
+  active?: boolean
+  triggeredAt?: Date | string | null
   coinId?: string | null
   createdAt?: Date | string
 }
@@ -548,10 +608,12 @@ export type AlertScalarWhereInput = {
   OR?: Prisma.AlertScalarWhereInput[]
   NOT?: Prisma.AlertScalarWhereInput | Prisma.AlertScalarWhereInput[]
   id?: Prisma.StringFilter<"Alert"> | string
-  userId?: Prisma.StringNullableFilter<"Alert"> | string | null
+  userId?: Prisma.StringFilter<"Alert"> | string
   symbol?: Prisma.StringFilter<"Alert"> | string
-  condition?: Prisma.StringFilter<"Alert"> | string
+  condition?: Prisma.EnumAlertConditionFilter<"Alert"> | $Enums.AlertCondition
   value?: Prisma.FloatFilter<"Alert"> | number
+  active?: Prisma.BoolFilter<"Alert"> | boolean
+  triggeredAt?: Prisma.DateTimeNullableFilter<"Alert"> | Date | string | null
   coinId?: Prisma.StringNullableFilter<"Alert"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Alert"> | Date | string
 }
@@ -559,18 +621,22 @@ export type AlertScalarWhereInput = {
 export type AlertCreateWithoutCoinInput = {
   id?: string
   symbol: string
-  condition: string
+  condition: $Enums.AlertCondition
   value: number
+  active?: boolean
+  triggeredAt?: Date | string | null
   createdAt?: Date | string
-  user?: Prisma.UserCreateNestedOneWithoutAlertsInput
+  user: Prisma.UserCreateNestedOneWithoutAlertsInput
 }
 
 export type AlertUncheckedCreateWithoutCoinInput = {
   id?: string
-  userId?: string | null
+  userId: string
   symbol: string
-  condition: string
+  condition: $Enums.AlertCondition
   value: number
+  active?: boolean
+  triggeredAt?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -603,8 +669,10 @@ export type AlertUpdateManyWithWhereWithoutCoinInput = {
 export type AlertCreateManyUserInput = {
   id?: string
   symbol: string
-  condition: string
+  condition: $Enums.AlertCondition
   value: number
+  active?: boolean
+  triggeredAt?: Date | string | null
   coinId?: string | null
   createdAt?: Date | string
 }
@@ -612,8 +680,10 @@ export type AlertCreateManyUserInput = {
 export type AlertUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
-  condition?: Prisma.StringFieldUpdateOperationsInput | string
+  condition?: Prisma.EnumAlertConditionFieldUpdateOperationsInput | $Enums.AlertCondition
   value?: Prisma.FloatFieldUpdateOperationsInput | number
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  triggeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   coin?: Prisma.CoinUpdateOneWithoutAlertsNestedInput
 }
@@ -621,8 +691,10 @@ export type AlertUpdateWithoutUserInput = {
 export type AlertUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
-  condition?: Prisma.StringFieldUpdateOperationsInput | string
+  condition?: Prisma.EnumAlertConditionFieldUpdateOperationsInput | $Enums.AlertCondition
   value?: Prisma.FloatFieldUpdateOperationsInput | number
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  triggeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   coinId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -630,45 +702,55 @@ export type AlertUncheckedUpdateWithoutUserInput = {
 export type AlertUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
-  condition?: Prisma.StringFieldUpdateOperationsInput | string
+  condition?: Prisma.EnumAlertConditionFieldUpdateOperationsInput | $Enums.AlertCondition
   value?: Prisma.FloatFieldUpdateOperationsInput | number
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  triggeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   coinId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AlertCreateManyCoinInput = {
   id?: string
-  userId?: string | null
+  userId: string
   symbol: string
-  condition: string
+  condition: $Enums.AlertCondition
   value: number
+  active?: boolean
+  triggeredAt?: Date | string | null
   createdAt?: Date | string
 }
 
 export type AlertUpdateWithoutCoinInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
-  condition?: Prisma.StringFieldUpdateOperationsInput | string
+  condition?: Prisma.EnumAlertConditionFieldUpdateOperationsInput | $Enums.AlertCondition
   value?: Prisma.FloatFieldUpdateOperationsInput | number
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  triggeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneWithoutAlertsNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutAlertsNestedInput
 }
 
 export type AlertUncheckedUpdateWithoutCoinInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
-  condition?: Prisma.StringFieldUpdateOperationsInput | string
+  condition?: Prisma.EnumAlertConditionFieldUpdateOperationsInput | $Enums.AlertCondition
   value?: Prisma.FloatFieldUpdateOperationsInput | number
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  triggeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AlertUncheckedUpdateManyWithoutCoinInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   symbol?: Prisma.StringFieldUpdateOperationsInput | string
-  condition?: Prisma.StringFieldUpdateOperationsInput | string
+  condition?: Prisma.EnumAlertConditionFieldUpdateOperationsInput | $Enums.AlertCondition
   value?: Prisma.FloatFieldUpdateOperationsInput | number
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  triggeredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -680,9 +762,11 @@ export type AlertSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   symbol?: boolean
   condition?: boolean
   value?: boolean
+  active?: boolean
+  triggeredAt?: boolean
   coinId?: boolean
   createdAt?: boolean
-  user?: boolean | Prisma.Alert$userArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   coin?: boolean | Prisma.Alert$coinArgs<ExtArgs>
 }, ExtArgs["result"]["alert"]>
 
@@ -692,9 +776,11 @@ export type AlertSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   symbol?: boolean
   condition?: boolean
   value?: boolean
+  active?: boolean
+  triggeredAt?: boolean
   coinId?: boolean
   createdAt?: boolean
-  user?: boolean | Prisma.Alert$userArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   coin?: boolean | Prisma.Alert$coinArgs<ExtArgs>
 }, ExtArgs["result"]["alert"]>
 
@@ -704,9 +790,11 @@ export type AlertSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   symbol?: boolean
   condition?: boolean
   value?: boolean
+  active?: boolean
+  triggeredAt?: boolean
   coinId?: boolean
   createdAt?: boolean
-  user?: boolean | Prisma.Alert$userArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   coin?: boolean | Prisma.Alert$coinArgs<ExtArgs>
 }, ExtArgs["result"]["alert"]>
 
@@ -716,36 +804,40 @@ export type AlertSelectScalar = {
   symbol?: boolean
   condition?: boolean
   value?: boolean
+  active?: boolean
+  triggeredAt?: boolean
   coinId?: boolean
   createdAt?: boolean
 }
 
-export type AlertOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "symbol" | "condition" | "value" | "coinId" | "createdAt", ExtArgs["result"]["alert"]>
+export type AlertOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "symbol" | "condition" | "value" | "active" | "triggeredAt" | "coinId" | "createdAt", ExtArgs["result"]["alert"]>
 export type AlertInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.Alert$userArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   coin?: boolean | Prisma.Alert$coinArgs<ExtArgs>
 }
 export type AlertIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.Alert$userArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   coin?: boolean | Prisma.Alert$coinArgs<ExtArgs>
 }
 export type AlertIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.Alert$userArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   coin?: boolean | Prisma.Alert$coinArgs<ExtArgs>
 }
 
 export type $AlertPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Alert"
   objects: {
-    user: Prisma.$UserPayload<ExtArgs> | null
+    user: Prisma.$UserPayload<ExtArgs>
     coin: Prisma.$CoinPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    userId: string | null
+    userId: string
     symbol: string
-    condition: string
+    condition: $Enums.AlertCondition
     value: number
+    active: boolean
+    triggeredAt: Date | null
     coinId: string | null
     createdAt: Date
   }, ExtArgs["result"]["alert"]>
@@ -1142,7 +1234,7 @@ readonly fields: AlertFieldRefs;
  */
 export interface Prisma__AlertClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  user<T extends Prisma.Alert$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Alert$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   coin<T extends Prisma.Alert$coinArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Alert$coinArgs<ExtArgs>>): Prisma.Prisma__CoinClient<runtime.Types.Result.GetResult<Prisma.$CoinPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1176,8 +1268,10 @@ export interface AlertFieldRefs {
   readonly id: Prisma.FieldRef<"Alert", 'String'>
   readonly userId: Prisma.FieldRef<"Alert", 'String'>
   readonly symbol: Prisma.FieldRef<"Alert", 'String'>
-  readonly condition: Prisma.FieldRef<"Alert", 'String'>
+  readonly condition: Prisma.FieldRef<"Alert", 'AlertCondition'>
   readonly value: Prisma.FieldRef<"Alert", 'Float'>
+  readonly active: Prisma.FieldRef<"Alert", 'Boolean'>
+  readonly triggeredAt: Prisma.FieldRef<"Alert", 'DateTime'>
   readonly coinId: Prisma.FieldRef<"Alert", 'String'>
   readonly createdAt: Prisma.FieldRef<"Alert", 'DateTime'>
 }
@@ -1578,25 +1672,6 @@ export type AlertDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Limit how many Alerts to delete.
    */
   limit?: number
-}
-
-/**
- * Alert.user
- */
-export type Alert$userArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the User
-   */
-  select?: Prisma.UserSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the User
-   */
-  omit?: Prisma.UserOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.UserInclude<ExtArgs> | null
-  where?: Prisma.UserWhereInput
 }
 
 /**

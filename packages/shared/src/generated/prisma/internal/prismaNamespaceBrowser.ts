@@ -85,7 +85,8 @@ export const UserScalarFieldEnum = {
   email: 'email',
   password: 'password',
   createdAt: 'createdAt',
-  refreshTokenHash: 'refreshTokenHash'
+  refreshTokenHash: 'refreshTokenHash',
+  telegramChatId: 'telegramChatId'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -137,6 +138,8 @@ export const AlertScalarFieldEnum = {
   symbol: 'symbol',
   condition: 'condition',
   value: 'value',
+  active: 'active',
+  triggeredAt: 'triggeredAt',
   coinId: 'coinId',
   createdAt: 'createdAt'
 } as const

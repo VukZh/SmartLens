@@ -23,6 +23,7 @@ model User {
   createdAt        DateTime      @default(now())
   refreshTokenHash String?
   chatMessages     ChatMessage[]
+  telegramChatId   String?
 }
 
 model Coin {
@@ -70,15 +71,17 @@ model Favorite {
 }
 
 model Alert {
-  id        String   @id @default(uuid())
-  userId    String?
-  symbol    String
-  condition String
-  value     Float
-  user      User?    @relation(fields: [userId], references: [id])
-  coin      Coin?    @relation(fields: [coinId], references: [id])
-  coinId    String?
-  createdAt DateTime @default(now())
+  id          String         @id @default(uuid())
+  userId      String
+  symbol      String
+  condition   AlertCondition
+  value       Float
+  active      Boolean        @default(true)
+  triggeredAt DateTime?
+  user        User           @relation(fields: [userId], references: [id])
+  coin        Coin?          @relation(fields: [coinId], references: [id])
+  coinId      String?
+  createdAt   DateTime       @default(now())
 }
 
 model News {
@@ -177,4 +180,9 @@ model EconomicEvent {
 
   @@unique([title, date])
   @@index([date])
+}
+
+enum AlertCondition {
+  ABOVE
+  BELOW
 }

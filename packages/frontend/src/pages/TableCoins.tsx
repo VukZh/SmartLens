@@ -2,24 +2,26 @@ import { useGetCoinsQuery, useToggleFavoriteMutation } from "../generated/graphq
 import {
   Table, Container, Text, Loader, Center,
   Button, Group, AppShell, Title,
-  SegmentedControl, ActionIcon, Tooltip, Select
+  SegmentedControl, ActionIcon, Tooltip, Select, Menu
 } from "@mantine/core";
 import { useAuthStore } from "../store/authStore.ts";
 import { useCallback, useState } from "react";
 import { AiAnalyst } from "../components/AIAnalyst.tsx";
 import { useLocalStorage } from "@mantine/hooks";
 import {
+  IconBrandTelegram,
   IconChartCandle,
   IconChevronDown,
   IconChevronUp,
-  IconInfoCircle, IconSelector,
+  IconInfoCircle, IconLogout, IconSelector,
   IconSettings,
   IconStar,
-  IconStarFilled
+  IconStarFilled, IconUserCircle
 } from "@tabler/icons-react";
 import { SourceModal } from "../components/SourceModal.tsx";
 import { CoinRow } from "../components/CoinsRow.tsx";
 import { MacroPanel } from "../components/MacroPanel.tsx";
+import { TelegramModal } from "../components/TelegramModal.tsx";
 
 export function TableCoins() {
 
@@ -35,6 +37,8 @@ export function TableCoins() {
 
   const [page, setPage] = useState<number>(1);
   const [limit, setLimit] = useState<number>(50);
+
+  const [telegramOpened, setTelegramOpened] = useState<boolean>(false);
 
   const [filterIsOpened, setFilterIsOpened] = useState<boolean>(false);
 
@@ -168,7 +172,7 @@ export function TableCoins() {
                 target="_blank"
                 rel="noopener"
                 variant="light" size="xs"
-                leftSection={<IconChartCandle size={14} />}
+                leftSection={<IconChartCandle size={14}/>}
               >
                 Charts
               </Button>
@@ -190,9 +194,26 @@ export function TableCoins() {
               <ActionIcon variant='subtle' c='gray' onClick={() => setSourcesOpened(true)} title="News Sources">
                 <IconSettings size="20px"></IconSettings>
               </ActionIcon>
-              <Button variant="light" color="red" size="xs" onClick={() => logout()}>
-                Logout
-              </Button>
+
+              <Menu shadow="md" width={200} position="bottom-end">
+                <Menu.Target>
+                  <ActionIcon variant='subtle' c='gray' title="Account">
+                    <IconUserCircle size={22}/>
+                  </ActionIcon>
+                </Menu.Target>
+                <Menu.Dropdown>
+                  <Menu.Item onClick={() => setTelegramOpened(true)}
+                             leftSection={<IconBrandTelegram size={16}/>}>Telegram</Menu.Item>
+                  <Menu.Item
+                    color='red.5'
+                    onClick={() => logout()}
+                    leftSection={<IconLogout size={16}
+                    />}>Logout</Menu.Item>
+                </Menu.Dropdown>
+
+
+              </Menu>
+
             </Group>
 
           </Group>
@@ -273,11 +294,12 @@ export function TableCoins() {
 
         </Container>
       </AppShell.Main>
-      <SourceModal opened={sourcesOpened} onClose={() => setSourcesOpened(false)}/>
       <AiAnalyst coinName={selectedCoin} lang={lang} onClose={() => {
         setSelectedCoin(null);
         setSelectedCoinId(null);
       }} coinId={selectedCoinId}/>
+      <SourceModal opened={sourcesOpened} onClose={() => setSourcesOpened(false)}/>
+      <TelegramModal opened={telegramOpened} onClose={() => setTelegramOpened(false)}/>
     </AppShell>
   );
 }

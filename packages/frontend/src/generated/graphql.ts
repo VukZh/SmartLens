@@ -107,7 +107,7 @@ export type GetMacroQuery = { getGlobalMacro: { dxy: number | null, gold: number
 export type MeQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type MeQuery = { me: { id: string } };
+export type MeQuery = { me: { id: string, email: string, telegramChatId: string | null } };
 
 export type RefreshTokenMutationVariables = Exact<{
   refreshToken: string;
@@ -130,6 +130,13 @@ export type ToggleFavoriteMutationVariables = Exact<{
 
 
 export type ToggleFavoriteMutation = { toggleFavorite: boolean };
+
+export type SetTelegramChatIdMutationVariables = Exact<{
+  chatId?: string | null | undefined;
+}>;
+
+
+export type SetTelegramChatIdMutation = { setTelegramChatId: boolean };
 
 export type ToggleNewsSourceMutationVariables = Exact<{
   id: string | number;
@@ -507,6 +514,8 @@ export const MeDocument = gql`
     query Me {
   me {
     id
+    email
+    telegramChatId
   }
 }
     `;
@@ -653,6 +662,37 @@ export function useToggleFavoriteMutation(baseOptions?: ApolloReactHooks.Mutatio
 export type ToggleFavoriteMutationHookResult = ReturnType<typeof useToggleFavoriteMutation>;
 export type ToggleFavoriteMutationResult = ApolloReactCommon.MutationResult<Types.ToggleFavoriteMutation>;
 export type ToggleFavoriteMutationOptions = ApolloReactCommon.BaseMutationOptions<Types.ToggleFavoriteMutation, Types.ToggleFavoriteMutationVariables>;
+export const SetTelegramChatIdDocument = gql`
+    mutation SetTelegramChatId($chatId: String) {
+  setTelegramChatId(chatId: $chatId)
+}
+    `;
+export type SetTelegramChatIdMutationFn = ApolloReactCommon.MutationFunction<Types.SetTelegramChatIdMutation, Types.SetTelegramChatIdMutationVariables>;
+
+/**
+ * __useSetTelegramChatIdMutation__
+ *
+ * To run a mutation, you first call `useSetTelegramChatIdMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useSetTelegramChatIdMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [setTelegramChatIdMutation, { data, loading, error }] = useSetTelegramChatIdMutation({
+ *   variables: {
+ *      chatId: // value for 'chatId'
+ *   },
+ * });
+ */
+export function useSetTelegramChatIdMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<Types.SetTelegramChatIdMutation, Types.SetTelegramChatIdMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return ApolloReactHooks.useMutation<Types.SetTelegramChatIdMutation, Types.SetTelegramChatIdMutationVariables>(SetTelegramChatIdDocument, options);
+      }
+export type SetTelegramChatIdMutationHookResult = ReturnType<typeof useSetTelegramChatIdMutation>;
+export type SetTelegramChatIdMutationResult = ApolloReactCommon.MutationResult<Types.SetTelegramChatIdMutation>;
+export type SetTelegramChatIdMutationOptions = ApolloReactCommon.BaseMutationOptions<Types.SetTelegramChatIdMutation, Types.SetTelegramChatIdMutationVariables>;
 export const ToggleNewsSourceDocument = gql`
     mutation ToggleNewsSource($id: ID!) {
   toggleNewsSource(id: $id) {

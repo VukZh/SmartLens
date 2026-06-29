@@ -13,6 +13,22 @@ export interface Scalars {
   DateTime: { input: unknown; output: unknown; }
 }
 
+export type AlertCondition =
+  | 'ABOVE'
+  | 'BELOW';
+
+export interface AlertType {
+  __typename?: 'AlertType';
+  active: Scalars['Boolean']['output'];
+  coinId?: Maybe<Scalars['String']['output']>;
+  condition: AlertCondition;
+  createdAt: Scalars['DateTime']['output'];
+  id: Scalars['ID']['output'];
+  symbol: Scalars['String']['output'];
+  triggeredAt?: Maybe<Scalars['DateTime']['output']>;
+  value: Scalars['Float']['output'];
+}
+
 export interface AuthInput {
   email: Scalars['String']['input'];
   password: Scalars['String']['input'];
@@ -22,6 +38,7 @@ export interface AuthResponse {
   __typename?: 'AuthResponse';
   accessToken: Scalars['String']['output'];
   refreshToken: Scalars['String']['output'];
+  telegramChatId?: Maybe<Scalars['String']['output']>;
   user: UserType;
 }
 
@@ -120,11 +137,14 @@ export interface GlobalMacro {
 export interface Mutation {
   __typename?: 'Mutation';
   addNewsSource: NewsSource;
+  createAlert: AlertType;
+  deleteAlert: Scalars['Boolean']['output'];
   deleteNewsSource: Scalars['Boolean']['output'];
   login: AuthResponse;
   logout: Scalars['Boolean']['output'];
   refreshTokens: AuthResponse;
   register: AuthResponse;
+  setTelegramChatId: Scalars['Boolean']['output'];
   toggleFavorite: Scalars['Boolean']['output'];
   toggleNewsSource: NewsSource;
 }
@@ -133,6 +153,18 @@ export interface Mutation {
 export interface MutationAddNewsSourceArgs {
   name: Scalars['String']['input'];
   url: Scalars['String']['input'];
+}
+
+
+export interface MutationCreateAlertArgs {
+  coinId: Scalars['String']['input'];
+  condition: AlertCondition;
+  value: Scalars['Float']['input'];
+}
+
+
+export interface MutationDeleteAlertArgs {
+  id: Scalars['String']['input'];
 }
 
 
@@ -154,6 +186,11 @@ export interface MutationRefreshTokensArgs {
 
 export interface MutationRegisterArgs {
   input: AuthInput;
+}
+
+
+export interface MutationSetTelegramChatIdArgs {
+  chatId?: InputMaybe<Scalars['String']['input']>;
 }
 
 
@@ -182,6 +219,7 @@ export interface PaginatedCoins {
 
 export interface Query {
   __typename?: 'Query';
+  alerts: Array<AlertType>;
   askAI: Scalars['String']['output'];
   coinKlines: Array<Candle>;
   getCoins: PaginatedCoins;
@@ -218,4 +256,5 @@ export interface UserType {
   __typename?: 'UserType';
   email: Scalars['String']['output'];
   id: Scalars['String']['output'];
+  telegramChatId?: Maybe<Scalars['String']['output']>;
 }

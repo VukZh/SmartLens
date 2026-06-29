@@ -7,6 +7,7 @@ import { Cron, CronExpression } from "@nestjs/schedule";
 import dotenv from "dotenv";
 import { calculateLiquidity, calculateVolatility } from "@smartlens/shared";
 import Redis from "ioredis";
+import { AlertEvalService } from "../alert/alert-eval.service";
 
 dotenv.config();
 
@@ -21,8 +22,10 @@ export class CryptoService implements OnModuleInit {
   constructor(
     private readonly httpService: HttpService,
     private readonly db: DBService,
-    @Inject('REDIS_CLIENT'
-    ) private readonly redis: Redis) {
+    @Inject('REDIS_CLIENT',
+    ) private readonly redis: Redis,
+    private readonly alertEval: AlertEvalService,
+  ) {
   }
 
   async onModuleInit() {
@@ -158,6 +161,8 @@ export class CryptoService implements OnModuleInit {
       } catch (err) {
         this.logger.error("Error deleting old coins data from Redis", err);
       }
+
+      await this.alertEval.run();
 
     } catch (e) {
       this.logger.error("Error getting top coins data", e);

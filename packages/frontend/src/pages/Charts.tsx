@@ -1,7 +1,8 @@
-import { Container, Group, SegmentedControl, Title, Text, Center, Loader, SimpleGrid } from "@mantine/core";
+import { Container, Group, SegmentedControl, Title, Text, Center, Loader, SimpleGrid, Alert } from "@mantine/core";
 import { useState } from "react";
 import { useGetCoinsQuery } from "../generated/graphql.ts";
 import { CandleChart } from "../components/CandleChart.tsx";
+import { IconInfoCircle } from "@tabler/icons-react";
 
 const INTERVALS = [
   {value: '5m', label: '5m'},
@@ -10,9 +11,19 @@ const INTERVALS = [
   {value: '1d', label: '1d'},
 ]
 
+const getCols = (n: number) => {
+  if (n <= 1) return 1;
+  if (n === 2) return 2;
+  if (n === 3) return 3;
+  if (n === 4) return 2;
+  return 3;
+}
+
 export function Charts() {
 
   const [timeframe, setTimeframe] = useState('5m');
+
+  const [noticeClosed, setNoticeClosed] = useState(false);
 
   const {data, loading, error} = useGetCoinsQuery({
     variables: {
@@ -29,8 +40,14 @@ export function Charts() {
 
   const coins = data?.getCoins?.items || [];
 
+  const total = data?.getCoins?.totalCount ?? 0;
+
+  const cols = getCols(coins.length);
+  const rows = Math.max(Math.ceil(coins.length / cols), 1);
+  const chartHeight = `calc((100vh - ${rows === 3 ? 290 : rows === 2 ? 220 : 150}px) / ${rows})`
+
   return (
-    <Container size="xl" py="md">
+    <Container py="md" fluid>
       <Group mb="md">
         <Title order={3}>Charts · Favorites</Title>
         <SegmentedControl
@@ -46,10 +63,18 @@ export function Charts() {
 
       {!loading && !coins?.length && <Center h={300}> <Text c="dimmed">No favorites added</Text> </Center>}
 
-      <SimpleGrid cols={{base: 1, md: 2, lg: 3}} spacing="md">
+      {total > coins.length && !noticeClosed && (
+        <Alert color="yellow" icon={<IconInfoCircle size={16}/>} mb="md" py="xs" withCloseButton
+               onClose={() => setNoticeClosed(true)}>
+          Showing {coins.length} of {total} favorites — up to 9 charts are displayed at the same time.
+        </Alert>
+      )}
+
+      <SimpleGrid cols={{base: 1, sm: cols}} spacing="md">
         {
           coins.map((coin) => (
-            <CandleChart key={coin.id} symbol={coin.symbol} name={coin.name} interval={timeframe}></CandleChart>
+            <CandleChart key={coin.id} symbol={coin.symbol} name={coin.name} interval={timeframe}
+                         height={chartHeight}></CandleChart>
           ))
         }
       </SimpleGrid>

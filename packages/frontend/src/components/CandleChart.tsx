@@ -6,10 +6,11 @@ import { Card, Center, Group, Loader, Text } from "@mantine/core";
 interface Props {
   symbol: string
   name: string
-  interval: string
+  interval: string,
+  height?: number | string
 }
 
-export const CandleChart  = memo(({symbol, name, interval}: Props) => {
+export const CandleChart  = memo(({symbol, name, interval, height = 300}: Props) => {
 
   const {data, error, loading} = useCoinKlinesQuery({variables: {symbol, interval}})
 
@@ -73,7 +74,7 @@ export const CandleChart  = memo(({symbol, name, interval}: Props) => {
       <Text fw={600} size='sm'>{name}</Text>
       <Text size='xs' c='dimmed'>{symbol.toUpperCase()} · {interval}</Text>
     </Group>
-    <div style={{position: 'relative', height: '300px'}}>
+    <div style={{position: 'relative', height: typeof height === 'number' ? `${height}px` : height}}>
       <div ref={chartContainerRef} style={{height: '100%'}} />
       {loading && <Center pos='absolute' inset={0}>
         <Loader size='sm' />

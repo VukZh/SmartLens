@@ -13,6 +13,7 @@ import { FavoriteResolver } from "./coin/favorite.resolver";
 import { RedisModule } from "./redis/redis.module";
 import { MacroModule } from "./macro/macro.module";
 import { OhlcvtModule } from "./ohlcvt/ohlcvt.module";
+import { AlertResolver } from "./alert/alert.resolver";
 
 @Module({
   imports: [
@@ -34,6 +35,6 @@ import { OhlcvtModule } from "./ohlcvt/ohlcvt.module";
     }),
   ],
   controllers: [AppController],
-  providers: [AppService, CoinResolver, FavoriteResolver],
+  providers: [AppService, CoinResolver, FavoriteResolver, AlertResolver],
 })
 export class AppModule {}

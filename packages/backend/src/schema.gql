@@ -2,6 +2,22 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
+enum AlertCondition {
+  ABOVE
+  BELOW
+}
+
+type AlertType {
+  active: Boolean!
+  coinId: String
+  condition: AlertCondition!
+  createdAt: DateTime!
+  id: ID!
+  symbol: String!
+  triggeredAt: DateTime
+  value: Float!
+}
+
 input AuthInput {
   email: String!
   password: String!
@@ -110,6 +126,8 @@ type GlobalMacro {
 
 type Mutation {
   addNewsSource(name: String!, url: String!): NewsSource!
+  createAlert(coinId: String!, condition: AlertCondition!, value: Float!): AlertType!
+  deleteAlert(id: String!): Boolean!
   deleteNewsSource(id: ID!): Boolean!
   login(input: AuthInput!): AuthResponse!
   logout: Boolean!
@@ -132,6 +150,7 @@ type PaginatedCoins {
 }
 
 type Query {
+  alerts: [AlertType!]!
   askAI(coinId: String!, question: String!): String!
   coinKlines(interval: String!, symbol: String!): [Candle!]!
   getCoins(filter: CoinFilterInput, pagination: CoinPaginationInput, sort: CoinSortInput): PaginatedCoins!

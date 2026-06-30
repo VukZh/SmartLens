@@ -67,6 +67,15 @@ export type AskAiQueryVariables = Exact<{
 
 export type AskAiQuery = { askAI: string };
 
+export type CreateAlertMutationVariables = Exact<{
+  coinId: string;
+  condition: Types.AlertCondition;
+  value: number;
+}>;
+
+
+export type CreateAlertMutation = { createAlert: { id: string } };
+
 export type DeleteAlertMutationVariables = Exact<{
   id: string;
 }>;
@@ -238,6 +247,41 @@ export type AskAiQueryHookResult = ReturnType<typeof useAskAiQuery>;
 export type AskAiLazyQueryHookResult = ReturnType<typeof useAskAiLazyQuery>;
 export type AskAiSuspenseQueryHookResult = ReturnType<typeof useAskAiSuspenseQuery>;
 export type AskAiQueryResult = ApolloReactCommon.QueryResult<Types.AskAiQuery, Types.AskAiQueryVariables>;
+export const CreateAlertDocument = gql`
+    mutation CreateAlert($coinId: String!, $condition: AlertCondition!, $value: Float!) {
+  createAlert(coinId: $coinId, condition: $condition, value: $value) {
+    id
+  }
+}
+    `;
+export type CreateAlertMutationFn = ApolloReactCommon.MutationFunction<Types.CreateAlertMutation, Types.CreateAlertMutationVariables>;
+
+/**
+ * __useCreateAlertMutation__
+ *
+ * To run a mutation, you first call `useCreateAlertMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useCreateAlertMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createAlertMutation, { data, loading, error }] = useCreateAlertMutation({
+ *   variables: {
+ *      coinId: // value for 'coinId'
+ *      condition: // value for 'condition'
+ *      value: // value for 'value'
+ *   },
+ * });
+ */
+export function useCreateAlertMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<Types.CreateAlertMutation, Types.CreateAlertMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return ApolloReactHooks.useMutation<Types.CreateAlertMutation, Types.CreateAlertMutationVariables>(CreateAlertDocument, options);
+      }
+export type CreateAlertMutationHookResult = ReturnType<typeof useCreateAlertMutation>;
+export type CreateAlertMutationResult = ApolloReactCommon.MutationResult<Types.CreateAlertMutation>;
+export type CreateAlertMutationOptions = ApolloReactCommon.BaseMutationOptions<Types.CreateAlertMutation, Types.CreateAlertMutationVariables>;
 export const DeleteAlertDocument = gql`
     mutation DeleteAlert($id: String!) {
   deleteAlert(id: $id)

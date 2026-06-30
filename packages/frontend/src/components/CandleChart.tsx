@@ -1,23 +1,40 @@
-import { CoinKlinesQuery, useCoinKlinesQuery } from '../generated/graphql';
-import { memo, useEffect, useRef } from "react";
-import { CandlestickSeries, createChart, UTCTimestamp } from "lightweight-charts";
-import { Card, Center, Group, Loader, Text } from "@mantine/core";
+import { CoinKlinesQuery, useCoinKlinesQuery, useCreateAlertMutation } from '../generated/graphql';
+import { memo, useEffect, useRef, useState } from "react";
+import { CandlestickSeries, createChart, CrosshairMode, UTCTimestamp } from "lightweight-charts";
+import { Button, Card, Center, Group, Loader, NumberInput, SegmentedControl, Text } from "@mantine/core";
+import { notifications } from '@mantine/notifications';
+
 
 interface Props {
   symbol: string
   name: string
   interval: string,
-  height?: number | string
+  height?: number|string
+  coinId: string
 }
 
-export const CandleChart  = memo(({symbol, name, interval, height = 300}: Props) => {
+export const CandleChart = memo(({coinId, symbol, name, interval, height = 300}: Props) => {
 
   const {data, error, loading} = useCoinKlinesQuery({variables: {symbol, interval}})
 
   const chartContainerRef = useRef<HTMLDivElement>(null);
 
+  const [alertPrice, setAlertPrice] = useState<number|string>('');
+  const [condition, setCondition] = useState<"ABOVE"|"BELOW">('ABOVE');
+
+  const [createAlert, {loading: creating}] = useCreateAlertMutation({
+    refetchQueries: ['GetAlerts']
+  });
+
+  const candles: CoinKlinesQuery['coinKlines'] | undefined = data?.coinKlines;
+
   useEffect(() => {
-    const candles: CoinKlinesQuery['coinKlines'] = data?.coinKlines;
+    const lastPrice = candles?.at(-1)?.close;
+    if (lastPrice) setAlertPrice(prev => prev === '' ? lastPrice : prev);
+  }, [data]);
+
+  useEffect(() => {
+
     if (!chartContainerRef.current || !candles?.length) return;
 
     const chart = createChart(chartContainerRef.current, {
@@ -39,11 +56,11 @@ export const CandleChart  = memo(({symbol, name, interval, height = 300}: Props)
         timeVisible: true,
         secondsVisible: false,
         borderColor: 'rgba(255,255,255,0.1)',
-
       },
-      rightPriceScale: { borderColor: "rgba(255,255,255,0.1)" },
+      rightPriceScale: {borderColor: "rgba(255,255,255,0.1)" },
       autoSize: true,
-     });
+      crosshair: { mode: CrosshairMode.Normal },
+    });
 
     const series = chart.addSeries(CandlestickSeries, {
       upColor: '#40C057',
@@ -63,11 +80,47 @@ export const CandleChart  = memo(({symbol, name, interval, height = 300}: Props)
 
     chart.timeScale().fitContent();
 
+    chart.subscribeClick((param) => {
+      if (!param.point) return;
+      const price = series.coordinateToPrice(param.point.y);
+      if (price) setAlertPrice(Number(Number(price).toPrecision(6)));
+    });
+
     return () => {
       chart.remove();
     };
 
   }, [data]);
+
+  const handleCreateAlert = async () => {
+    const value = Number(alertPrice);
+    if (isNaN(value) || !value) {
+      notifications.show({
+        message: 'Enter a valid price',
+        color: 'red',
+      });
+      return;
+    }
+    try {
+      await createAlert({
+        variables: {
+          coinId,
+          value,
+          condition,
+        },
+      });
+      notifications.show({
+        message: `Alert: ${symbol.toUpperCase()} ${condition === "ABOVE" ? "≥" : "≤"} ${value}`,
+        color: 'green',
+      });
+    } catch (error: any) {
+      notifications.show({
+        message: error?.message ?? 'Failed to create alert',
+        color: 'red',
+      });
+    }
+
+  };
 
   return <Card withBorder padding='sm' radius='md'>
     <Group justify='space-between' mb='xs'>
@@ -75,9 +128,9 @@ export const CandleChart  = memo(({symbol, name, interval, height = 300}: Props)
       <Text size='xs' c='dimmed'>{symbol.toUpperCase()} · {interval}</Text>
     </Group>
     <div style={{position: 'relative', height: typeof height === 'number' ? `${height}px` : height}}>
-      <div ref={chartContainerRef} style={{height: '100%'}} />
+      <div ref={chartContainerRef} style={{height: '100%'}}/>
       {loading && <Center pos='absolute' inset={0}>
-        <Loader size='sm' />
+          <Loader size='sm'/>
       </Center>}
       {!loading && (error || !data?.coinKlines?.length) && (<Center pos='absolute' inset={0}>
         <Text size='sm' c='dimmed'>{
@@ -85,6 +138,25 @@ export const CandleChart  = memo(({symbol, name, interval, height = 300}: Props)
         }</Text>
       </Center>)}
     </div>
+
+      <Group gap='xs' mt={0} align='flex-end' wrap='nowrap'>
+        <NumberInput
+          size='xs'
+          value={alertPrice}
+          onChange={setAlertPrice}
+          placeholder='click chart or type'
+          style={{ flex: 1 }}
+          hideControls
+        />
+        <SegmentedControl
+          size='xs'
+          value={condition}
+          onChange={c => setCondition(c as "ABOVE" | "BELOW")}
+          data={[{ label: "≥", value: "ABOVE" }, { label: "≤", value: "BELOW" }]}
+        />
+        <Button onClick={handleCreateAlert} loading={creating} size='xs'>Add Alert</Button>
+      </Group>
+
 
   </Card>
 

@@ -1,6 +1,6 @@
 import { Container, Group, SegmentedControl, Title, Text, Center, Loader, SimpleGrid, Alert } from "@mantine/core";
 import { useState } from "react";
-import { useGetCoinsQuery } from "../generated/graphql.ts";
+import { GetCoinsQuery, useGetCoinsQuery } from "../generated/graphql.ts";
 import { CandleChart } from "../components/CandleChart.tsx";
 import { IconInfoCircle } from "@tabler/icons-react";
 
@@ -38,13 +38,13 @@ export function Charts() {
     fetchPolicy: "cache-and-network",
   })
 
-  const coins = data?.getCoins?.items || [];
+  const coins: GetCoinsQuery['getCoins']['items'] = data?.getCoins?.items || [];
 
   const total = data?.getCoins?.totalCount ?? 0;
 
   const cols = getCols(coins.length);
   const rows = Math.max(Math.ceil(coins.length / cols), 1);
-  const chartHeight = `calc((100vh - ${rows === 3 ? 290 : rows === 2 ? 220 : 150}px) / ${rows})`
+  const chartHeight = `calc((100vh - ${rows === 3 ? 380 : rows === 2 ? 280 : 180}px) / ${rows})`
 
   return (
     <Container py="md" fluid>
@@ -74,7 +74,7 @@ export function Charts() {
         {
           coins.map((coin) => (
             <CandleChart key={coin.id} symbol={coin.symbol} name={coin.name} interval={timeframe}
-                         height={chartHeight}></CandleChart>
+                         height={chartHeight} coinId={coin.id}></CandleChart>
           ))
         }
       </SimpleGrid>

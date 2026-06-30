@@ -1,6 +1,12 @@
-import { CoinKlinesQuery, useCoinKlinesQuery, useCreateAlertMutation } from '../generated/graphql';
-import { memo, useEffect, useRef, useState } from "react";
-import { CandlestickSeries, createChart, CrosshairMode, UTCTimestamp } from "lightweight-charts";
+import {
+  CoinKlinesQuery,
+  GetAlertsQuery,
+  useCoinKlinesQuery,
+  useCreateAlertMutation,
+  useGetAlertsQuery
+} from '../generated/graphql';
+import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { CandlestickSeries, createChart, CrosshairMode, LineStyle, UTCTimestamp } from "lightweight-charts";
 import { Button, Card, Center, Group, Loader, NumberInput, SegmentedControl, Text } from "@mantine/core";
 import { notifications } from '@mantine/notifications';
 
@@ -16,6 +22,7 @@ interface Props {
 export const CandleChart = memo(({coinId, symbol, name, interval, height = 300}: Props) => {
 
   const {data, error, loading} = useCoinKlinesQuery({variables: {symbol, interval}})
+  const {data: alertsData} = useGetAlertsQuery({fetchPolicy: "cache-and-network"});
 
   const chartContainerRef = useRef<HTMLDivElement>(null);
 
@@ -27,6 +34,10 @@ export const CandleChart = memo(({coinId, symbol, name, interval, height = 300}:
   });
 
   const candles: CoinKlinesQuery['coinKlines'] | undefined = data?.coinKlines;
+  const alerts: GetAlertsQuery['alerts'] = useMemo(() => {
+    const allAlerts: GetAlertsQuery['alerts'] = alertsData?.alerts ?? [];
+    return allAlerts.filter(alert => alert.active && alert.symbol === symbol);
+  }, [alertsData, symbol])
 
   useEffect(() => {
     const lastPrice = candles?.at(-1)?.close;
@@ -80,6 +91,17 @@ export const CandleChart = memo(({coinId, symbol, name, interval, height = 300}:
 
     chart.timeScale().fitContent();
 
+    alerts.forEach(alert => {
+      series.createPriceLine({
+        price: alert.value,
+        color: alert.condition === "ABOVE" ? "#40C057" : "#FA5252",
+        title: alert.condition === "ABOVE" ? "▲" : "▼",
+        lineWidth: 1,
+        lineStyle: LineStyle.Dashed,
+        axisLabelVisible: true
+      });
+    });
+
     chart.subscribeClick((param) => {
       if (!param.point) return;
       const price = series.coordinateToPrice(param.point.y);
@@ -90,7 +112,7 @@ export const CandleChart = memo(({coinId, symbol, name, interval, height = 300}:
       chart.remove();
     };
 
-  }, [data]);
+  }, [data, alerts]);
 
   const handleCreateAlert = async () => {
     const value = Number(alertPrice);

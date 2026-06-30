@@ -1,6 +1,6 @@
 import { Container, Group, SegmentedControl, Title, Text, Center, Loader, SimpleGrid, Alert } from "@mantine/core";
-import { useState } from "react";
-import { GetCoinsQuery, useGetCoinsQuery } from "../generated/graphql.ts";
+import { useEffect, useState } from "react";
+import { GetCoinsQuery, useGetAlertsQuery, useGetCoinsQuery } from "../generated/graphql.ts";
 import { CandleChart } from "../components/CandleChart.tsx";
 import { IconInfoCircle } from "@tabler/icons-react";
 
@@ -39,6 +39,16 @@ export function Charts() {
   })
 
   const coins: GetCoinsQuery['getCoins']['items'] = data?.getCoins?.items || [];
+
+  const {refetch: refetchAlerts} = useGetAlertsQuery({
+    fetchPolicy: "cache-and-network",
+  })
+
+  useEffect(() => {
+    const onFocus = () => refetchAlerts();
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
+  }, [refetchAlerts]);
 
   const total = data?.getCoins?.totalCount ?? 0;
 

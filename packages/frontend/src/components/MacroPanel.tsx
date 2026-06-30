@@ -1,4 +1,4 @@
-import { useGetMacroQuery } from '../generated/graphql';
+import { GetMacroQuery, useGetMacroQuery } from '../generated/graphql';
 import { Accordion, Badge, Center, Divider, Group, Loader, Paper, RingProgress, Stack, Text, Alert, Box } from "@mantine/core";
 import { IconCalendar, IconChartBar, IconAlertCircle } from "@tabler/icons-react";
 import { useState } from "react";
@@ -30,7 +30,7 @@ export function MacroPanel() {
   }
 
   const macro = data?.getGlobalMacro;
-  const calendar = data?.getEconomicCalendar;
+  const calendar: GetMacroQuery['getEconomicCalendar'] = data?.getEconomicCalendar;
 
   return (
     <Box ref={ref} style={{position: 'relative', zIndex: 10}}>

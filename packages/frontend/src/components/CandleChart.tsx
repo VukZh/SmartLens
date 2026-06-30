@@ -1,4 +1,4 @@
-import { useCoinKlinesQuery } from '../generated/graphql';
+import { CoinKlinesQuery, useCoinKlinesQuery } from '../generated/graphql';
 import { memo, useEffect, useRef } from "react";
 import { CandlestickSeries, createChart, UTCTimestamp } from "lightweight-charts";
 import { Card, Center, Group, Loader, Text } from "@mantine/core";
@@ -17,7 +17,7 @@ export const CandleChart  = memo(({symbol, name, interval, height = 300}: Props)
   const chartContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const candles = data?.coinKlines;
+    const candles: CoinKlinesQuery['coinKlines'] = data?.coinKlines;
     if (!chartContainerRef.current || !candles?.length) return;
 
     const chart = createChart(chartContainerRef.current, {

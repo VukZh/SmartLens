@@ -9,6 +9,7 @@ import { useCallback, useState } from "react";
 import { AiAnalyst } from "../components/AIAnalyst.tsx";
 import { useLocalStorage } from "@mantine/hooks";
 import {
+  IconBell,
   IconBrandTelegram,
   IconChartCandle,
   IconChevronDown,
@@ -22,6 +23,7 @@ import { SourceModal } from "../components/SourceModal.tsx";
 import { CoinRow } from "../components/CoinsRow.tsx";
 import { MacroPanel } from "../components/MacroPanel.tsx";
 import { TelegramModal } from "../components/TelegramModal.tsx";
+import { AlertsModal } from "../components/AlertsModal.tsx";
 
 export function TableCoins() {
 
@@ -39,6 +41,8 @@ export function TableCoins() {
   const [limit, setLimit] = useState<number>(50);
 
   const [telegramOpened, setTelegramOpened] = useState<boolean>(false);
+
+  const [alertsOpened, setAlertsOpened] = useState<boolean>(false);
 
   const [filterIsOpened, setFilterIsOpened] = useState<boolean>(false);
 
@@ -195,6 +199,10 @@ export function TableCoins() {
                 <IconSettings size="20px"></IconSettings>
               </ActionIcon>
 
+              <ActionIcon variant='subtle' c='gray' onClick={() => setAlertsOpened(true)} title="Alerts">
+                <IconBell size="20px"></IconBell>
+              </ActionIcon>
+
               <Menu shadow="md" width={200} position="bottom-end">
                 <Menu.Target>
                   <ActionIcon variant='subtle' c='gray' title="Account">
@@ -300,6 +308,7 @@ export function TableCoins() {
       }} coinId={selectedCoinId}/>
       <SourceModal opened={sourcesOpened} onClose={() => setSourcesOpened(false)}/>
       <TelegramModal opened={telegramOpened} onClose={() => setTelegramOpened(false)}/>
+      <AlertsModal opened={alertsOpened} onClose={() => setAlertsOpened(false)}/>
     </AppShell>
   );
 }

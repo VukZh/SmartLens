@@ -4,12 +4,16 @@
 type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 /** Internal type. DO NOT USE DIRECTLY. */
 export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
-import * as Types from './types';
+import type * as Types from './types';
 
 import { gql } from '@apollo/client/core';
-import * as ApolloReactCommon from '@apollo/client/react';
+import type * as ApolloReactCommon from '@apollo/client/react';
 import * as ApolloReactHooks from '@apollo/client/react';
 const defaultOptions = {} as const;
+export type AlertCondition =
+  | 'ABOVE'
+  | 'BELOW';
+
 export type AuthInput = {
   email: string;
   password: string;
@@ -63,12 +67,24 @@ export type AskAiQueryVariables = Exact<{
 
 export type AskAiQuery = { askAI: string };
 
+export type DeleteAlertMutationVariables = Exact<{
+  id: string;
+}>;
+
+
+export type DeleteAlertMutation = { deleteAlert: boolean };
+
 export type DeleteNewsSourceMutationVariables = Exact<{
   id: string | number;
 }>;
 
 
 export type DeleteNewsSourceMutation = { deleteNewsSource: boolean };
+
+export type GetAlertsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetAlertsQuery = { alerts: Array<{ id: string, symbol: string, condition: Types.AlertCondition, value: number, active: boolean, triggeredAt: unknown, createdAt: unknown }> };
 
 export type GetCoinsQueryVariables = Exact<{
   pagination?: Types.CoinPaginationInput | null | undefined;
@@ -222,6 +238,37 @@ export type AskAiQueryHookResult = ReturnType<typeof useAskAiQuery>;
 export type AskAiLazyQueryHookResult = ReturnType<typeof useAskAiLazyQuery>;
 export type AskAiSuspenseQueryHookResult = ReturnType<typeof useAskAiSuspenseQuery>;
 export type AskAiQueryResult = ApolloReactCommon.QueryResult<Types.AskAiQuery, Types.AskAiQueryVariables>;
+export const DeleteAlertDocument = gql`
+    mutation DeleteAlert($id: String!) {
+  deleteAlert(id: $id)
+}
+    `;
+export type DeleteAlertMutationFn = ApolloReactCommon.MutationFunction<Types.DeleteAlertMutation, Types.DeleteAlertMutationVariables>;
+
+/**
+ * __useDeleteAlertMutation__
+ *
+ * To run a mutation, you first call `useDeleteAlertMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useDeleteAlertMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [deleteAlertMutation, { data, loading, error }] = useDeleteAlertMutation({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useDeleteAlertMutation(baseOptions?: ApolloReactHooks.MutationHookOptions<Types.DeleteAlertMutation, Types.DeleteAlertMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return ApolloReactHooks.useMutation<Types.DeleteAlertMutation, Types.DeleteAlertMutationVariables>(DeleteAlertDocument, options);
+      }
+export type DeleteAlertMutationHookResult = ReturnType<typeof useDeleteAlertMutation>;
+export type DeleteAlertMutationResult = ApolloReactCommon.MutationResult<Types.DeleteAlertMutation>;
+export type DeleteAlertMutationOptions = ApolloReactCommon.BaseMutationOptions<Types.DeleteAlertMutation, Types.DeleteAlertMutationVariables>;
 export const DeleteNewsSourceDocument = gql`
     mutation DeleteNewsSource($id: ID!) {
   deleteNewsSource(id: $id)
@@ -253,6 +300,54 @@ export function useDeleteNewsSourceMutation(baseOptions?: ApolloReactHooks.Mutat
 export type DeleteNewsSourceMutationHookResult = ReturnType<typeof useDeleteNewsSourceMutation>;
 export type DeleteNewsSourceMutationResult = ApolloReactCommon.MutationResult<Types.DeleteNewsSourceMutation>;
 export type DeleteNewsSourceMutationOptions = ApolloReactCommon.BaseMutationOptions<Types.DeleteNewsSourceMutation, Types.DeleteNewsSourceMutationVariables>;
+export const GetAlertsDocument = gql`
+    query GetAlerts {
+  alerts {
+    id
+    symbol
+    condition
+    value
+    active
+    triggeredAt
+    createdAt
+  }
+}
+    `;
+
+/**
+ * __useGetAlertsQuery__
+ *
+ * To run a query within a React component, call `useGetAlertsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetAlertsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetAlertsQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetAlertsQuery(baseOptions?: ApolloReactHooks.QueryHookOptions<Types.GetAlertsQuery, Types.GetAlertsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return ApolloReactHooks.useQuery<Types.GetAlertsQuery, Types.GetAlertsQueryVariables>(GetAlertsDocument, options);
+      }
+export function useGetAlertsLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<Types.GetAlertsQuery, Types.GetAlertsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useLazyQuery<Types.GetAlertsQuery, Types.GetAlertsQueryVariables>(GetAlertsDocument, options);
+        }
+// @ts-ignore
+export function useGetAlertsSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<Types.GetAlertsQuery, Types.GetAlertsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<Types.GetAlertsQuery, Types.GetAlertsQueryVariables>;
+export function useGetAlertsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<Types.GetAlertsQuery, Types.GetAlertsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<Types.GetAlertsQuery | undefined, Types.GetAlertsQueryVariables>;
+export function useGetAlertsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<Types.GetAlertsQuery, Types.GetAlertsQueryVariables>) {
+          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useSuspenseQuery<Types.GetAlertsQuery, Types.GetAlertsQueryVariables>(GetAlertsDocument, options);
+        }
+export type GetAlertsQueryHookResult = ReturnType<typeof useGetAlertsQuery>;
+export type GetAlertsLazyQueryHookResult = ReturnType<typeof useGetAlertsLazyQuery>;
+export type GetAlertsSuspenseQueryHookResult = ReturnType<typeof useGetAlertsSuspenseQuery>;
+export type GetAlertsQueryResult = ApolloReactCommon.QueryResult<Types.GetAlertsQuery, Types.GetAlertsQueryVariables>;
 export const GetCoinsDocument = gql`
     query GetCoins($pagination: CoinPaginationInput, $filter: CoinFilterInput, $sort: CoinSortInput) {
   getCoins(pagination: $pagination, filter: $filter, sort: $sort) {

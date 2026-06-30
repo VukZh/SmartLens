@@ -1,4 +1,5 @@
 import {
+  GetNewsSourcesQuery,
   useAddNewsSourceMutation,
   useDeleteNewsSourceMutation,
   useGetNewsSourcesQuery,
@@ -30,6 +31,8 @@ export function SourceModal(
   });
 
   const [toggleNewsSource] = useToggleNewsSourceMutation();
+
+  const sources: GetNewsSourcesQuery['getNewsSources'] = data?.getNewsSources ?? [];
 
   return (
     <Modal opened={opened} onClose={onClose}
@@ -76,7 +79,7 @@ export function SourceModal(
               <Table.Tbody>
 
                 {
-                  data?.getNewsSources.map((source) => (
+                  sources.map((source) => (
                     <Table.Tr key={source.id}>
                       <Table.Td>
                         <Text size='sm' fw={500}>

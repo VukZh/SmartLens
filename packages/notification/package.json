@@ -1,0 +1,19 @@
+{
+  "name": "@smartlens/notification",
+  "version": "1.0.0",
+  "description": "Consumes alerts queue and sends Telegram notifications",
+  "private": true,
+  "scripts": {
+    "build": "nest build",
+    "start": "nest start",
+    "start:dev": "nest start --watch"
+  },
+  "dependencies": {
+    "@nestjs/bullmq": "^11.0.4",
+    "@nestjs/common": "^11.1.24",
+    "@nestjs/core": "^11.1.24",
+    "bullmq": "^5.78.0",
+    "ioredis": "^5.11.0",
+    "reflect-metadata": "^0.2.2"
+  }
+}

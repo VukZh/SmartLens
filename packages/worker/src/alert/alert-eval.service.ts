@@ -36,6 +36,13 @@ export class AlertEvalService {
           condition: alert.condition,
           value: alert.value,
           price,
+        }, {
+          attempts: 3,
+          backoff: {
+            type: 'exponential',
+            delay: 2000,
+          },
+          removeOnComplete: true,
         });
       } else {
         this.logger.warn(`No telegram chat id for ${alert.id}`);

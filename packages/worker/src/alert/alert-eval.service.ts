@@ -1,7 +1,8 @@
-import { Injectable, Logger } from "@nestjs/common";
+import { Inject, Injectable, Logger } from "@nestjs/common";
 import { DBService } from "../db/db.service";
 import { InjectQueue } from "@nestjs/bullmq";
 import { Queue } from "bullmq";
+import Redis from "ioredis";
 
 @Injectable()
 export class AlertEvalService {
@@ -10,6 +11,7 @@ export class AlertEvalService {
   constructor(
     private readonly db: DBService,
     @InjectQueue("notifications") private readonly notifications: Queue,
+    @Inject('REDIS_CLIENT') private readonly redis: Redis,
   ) {
   }
 
@@ -29,6 +31,15 @@ export class AlertEvalService {
         data: {triggeredAt: new Date(), active: false},
       });
       if (updated.count === 0) continue;
+
+      await this.redis.publish('alerts:fired', JSON.stringify({
+        userId: alert.userId,
+        symbol: alert.symbol,
+        condition: alert.condition,
+        value: alert.value,
+        price,
+      }));
+
       if (alert.user?.telegramChatId) {
         await this.notifications.add("alert", {
           telegramChatId: alert.user.telegramChatId,

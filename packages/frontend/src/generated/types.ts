@@ -17,6 +17,14 @@ export type AlertCondition =
   | 'ABOVE'
   | 'BELOW';
 
+export interface AlertFired {
+  __typename?: 'AlertFired';
+  condition: Scalars['String']['output'];
+  price: Scalars['Float']['output'];
+  symbol: Scalars['String']['output'];
+  value: Scalars['Float']['output'];
+}
+
 export interface AlertType {
   __typename?: 'AlertType';
   active: Scalars['Boolean']['output'];
@@ -251,6 +259,11 @@ export interface QueryGetCoinsArgs {
 export type SortOrder =
   | 'ASC'
   | 'DESC';
+
+export interface Subscription {
+  __typename?: 'Subscription';
+  alertFired: AlertFired;
+}
 
 export interface UserType {
   __typename?: 'UserType';

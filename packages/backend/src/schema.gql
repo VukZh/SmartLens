@@ -7,6 +7,13 @@ enum AlertCondition {
   BELOW
 }
 
+type AlertFired {
+  condition: String!
+  price: Float!
+  symbol: String!
+  value: Float!
+}
+
 type AlertType {
   active: Boolean!
   coinId: String
@@ -165,6 +172,10 @@ type Query {
 enum SortOrder {
   ASC
   DESC
+}
+
+type Subscription {
+  alertFired: AlertFired!
 }
 
 type UserType {

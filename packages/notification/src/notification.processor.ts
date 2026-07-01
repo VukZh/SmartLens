@@ -37,7 +37,7 @@ export class NotificationProcessor extends WorkerHost {
       this.logger.error(`Telegram HTTP ${res.status}: ${data}`);
       throw new Error(`Telegram HTTP ${res.status}: ${data}`);
     }
-    this.logger.log(`Telegram message sent: ${text} to ${telegramChatId}`);
+    this.logger.log(`Telegram message sent: ${text}`);
 
   }
 }

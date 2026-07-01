@@ -17,6 +17,7 @@ import { AlertResolver } from './alert/alert.resolver';
 import AlertBridgeService from './alert/alert-bridge.service';
 import { AlertSubscriptionResolver } from './alert/alert-subscription.resolver';
 import { PubSub } from "graphql-subscriptions";
+import * as jwt from 'jsonwebtoken';
 
 @Module({
   imports: [
@@ -33,8 +34,25 @@ import { PubSub } from "graphql-subscriptions";
       sortSchema: true,
       playground: true,
       subscriptions: {
-        'graphql-ws': true,
+        'graphql-ws': {
+          onConnect: (context: any) => {
+            const params = context.connectionParams ?? {};
+            const raw = params.Authorization || params.authorization || '';
+            const token = raw.replace('Bearer ', '');
+            if (!token) throw new Error('Unauthorized: No token provided');
+            try {
+              const payload: any = jwt.verify(token, process.env.JWT_SECRET!);
+              context.extra.user = {
+                id: payload.sub,
+              }
+            } catch (error) {
+              throw new Error('Unauthorized: Invalid token');
+            }
+
+          },
+        },
       },
+      context: (ctx: any) => ctx
     }),
   ],
   controllers: [AppController],

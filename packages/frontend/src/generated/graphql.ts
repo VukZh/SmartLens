@@ -59,6 +59,11 @@ export type AddNewsSourceMutationVariables = Exact<{
 
 export type AddNewsSourceMutation = { addNewsSource: { id: string } };
 
+export type AlertFiredSubscriptionVariables = Exact<{ [key: string]: never; }>;
+
+
+export type AlertFiredSubscription = { alertFired: { symbol: string, price: number, value: number, condition: string } };
+
 export type AskAiQueryVariables = Exact<{
   question: string;
   coinId: string;
@@ -205,6 +210,38 @@ export function useAddNewsSourceMutation(baseOptions?: ApolloReactHooks.Mutation
 export type AddNewsSourceMutationHookResult = ReturnType<typeof useAddNewsSourceMutation>;
 export type AddNewsSourceMutationResult = ApolloReactCommon.MutationResult<Types.AddNewsSourceMutation>;
 export type AddNewsSourceMutationOptions = ApolloReactCommon.BaseMutationOptions<Types.AddNewsSourceMutation, Types.AddNewsSourceMutationVariables>;
+export const AlertFiredDocument = gql`
+    subscription AlertFired {
+  alertFired {
+    symbol
+    price
+    value
+    condition
+  }
+}
+    `;
+
+/**
+ * __useAlertFiredSubscription__
+ *
+ * To run a query within a React component, call `useAlertFiredSubscription` and pass it any options that fit your needs.
+ * When your component renders, `useAlertFiredSubscription` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the subscription, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useAlertFiredSubscription({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useAlertFiredSubscription(baseOptions?: ApolloReactHooks.SubscriptionHookOptions<Types.AlertFiredSubscription, Types.AlertFiredSubscriptionVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return ApolloReactHooks.useSubscription<Types.AlertFiredSubscription, Types.AlertFiredSubscriptionVariables>(AlertFiredDocument, options);
+      }
+export type AlertFiredSubscriptionHookResult = ReturnType<typeof useAlertFiredSubscription>;
+export type AlertFiredSubscriptionResult = ApolloReactCommon.SubscriptionResult<Types.AlertFiredSubscription>;
 export const AskAiDocument = gql`
     query AskAI($question: String!, $coinId: String!) {
   askAI(question: $question, coinId: $coinId)

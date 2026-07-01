@@ -7,6 +7,7 @@ import { Center, Loader } from "@mantine/core";
 import { useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
 import { Charts } from "./pages/Charts.tsx";
+import { AlertListener } from "./components/AlertListener.tsx";
 
 
 function App() {
@@ -41,10 +42,14 @@ function App() {
 
 
   return (
-    <Routes>
+    <>
+      <AlertListener />
+      <Routes>
       <Route path="/" element={<TableCoins/>}/>
       <Route path="/charts" element={<Charts/>}/>
     </Routes>
+    </>
+
   )
 
 }

@@ -1,9 +1,15 @@
 import { ApolloClient, ApolloLink, HttpLink, InMemoryCache, Observable } from '@apollo/client';
 import { useAuthStore } from "../store/authStore";
 import { REFRESH_TOKEN } from "../gqlApi/refreshToken.graphql.ts";
+import { GraphQLWsLink } from "@apollo/client/link/subscriptions";
+import { createClient } from 'graphql-ws';
+import { getMainDefinition } from "@apollo/client/utilities";
+
+const WS_URL = import.meta.env.VITE_WS_URL;
+const GQL_URL = import.meta.env.VITE_GQL_URL;
 
 const httpLink = new HttpLink({
-  uri: 'http://localhost:3000/graphql',
+  uri: GQL_URL,
 });
 
 const authLink = new ApolloLink((operation, forward) => {
@@ -112,7 +118,31 @@ const errorLink = new ApolloLink((operation, forward) => {
   });
 });
 
+const wsLink = new GraphQLWsLink(createClient({
+  url: WS_URL,
+  connectionParams: () => {
+    const token = useAuthStore.getState().accessToken;
+    return {
+      Authorization: token ? `Bearer ${token}` : '',
+    };
+  }
+}));
+
+const httpChain = ApolloLink.from([authLink, errorLink, httpLink]);
+
+const splitLink = ApolloLink.split(
+  ({ query }) => {
+    const definition = getMainDefinition(query);
+    return (
+      definition.kind === 'OperationDefinition' &&
+      definition.operation === 'subscription'
+    );
+  },
+  wsLink,
+  httpChain,
+);
+
 export const apolloClient: any = new ApolloClient({
-  link: ApolloLink.from([authLink, errorLink, httpLink]),
+  link: splitLink,
   cache: new InMemoryCache(),
 });

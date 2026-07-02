@@ -15,8 +15,9 @@ import {
   LineStyle,
   UTCTimestamp
 } from "lightweight-charts";
-import { Button, Card, Center, Group, Loader, NumberInput, SegmentedControl, Text } from "@mantine/core";
+import { ActionIcon, Button, Card, Center, Group, Loader, NumberInput, SegmentedControl, Text } from "@mantine/core";
 import { notifications } from '@mantine/notifications';
+import { IconZoomReset } from "@tabler/icons-react";
 
 
 interface Props {
@@ -181,6 +182,13 @@ export const CandleChart = memo(({coinId, symbol, name, interval, height = 300}:
 
   };
 
+  const resetView = () => {
+    const chart = chartRef.current;
+    if (!chart) return;
+    chart.timeScale().fitContent();
+    chart.priceScale('right').applyOptions({ autoScale: true });
+  };
+
   return <Card withBorder padding='sm' radius='md'>
     <Group justify='space-between' mb='xs'>
       <Text fw={600} size='sm'>{name}</Text>
@@ -216,6 +224,10 @@ export const CandleChart = memo(({coinId, symbol, name, interval, height = 300}:
         }]}
       />
       <Button onClick={handleCreateAlert} loading={creating} size='xs'>Add Alert</Button>
+      <ActionIcon variant='light' color='gray' size={30} title='Fit view'
+                  onClick={resetView}>
+        <IconZoomReset size={16}/>
+      </ActionIcon>
     </Group>
 
 

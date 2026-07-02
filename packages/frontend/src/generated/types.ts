@@ -229,6 +229,7 @@ export interface Query {
   __typename?: 'Query';
   alerts: Array<AlertType>;
   askAI: Scalars['String']['output'];
+  chartableSymbols: Array<Scalars['String']['output']>;
   coinKlines: Array<Candle>;
   getCoins: PaginatedCoins;
   getEconomicCalendar: Array<EconomicEvent>;
@@ -241,6 +242,11 @@ export interface Query {
 export interface QueryAskAiArgs {
   coinId: Scalars['String']['input'];
   question: Scalars['String']['input'];
+}
+
+
+export interface QueryChartableSymbolsArgs {
+  symbols: Array<Scalars['String']['input']>;
 }
 
 

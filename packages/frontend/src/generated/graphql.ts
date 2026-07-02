@@ -72,6 +72,13 @@ export type AskAiQueryVariables = Exact<{
 
 export type AskAiQuery = { askAI: string };
 
+export type ChartableSymbolsQueryVariables = Exact<{
+  symbols: Array<string> | string;
+}>;
+
+
+export type ChartableSymbolsQuery = { chartableSymbols: Array<string> };
+
 export type CreateAlertMutationVariables = Exact<{
   coinId: string;
   condition: Types.AlertCondition;
@@ -284,6 +291,47 @@ export type AskAiQueryHookResult = ReturnType<typeof useAskAiQuery>;
 export type AskAiLazyQueryHookResult = ReturnType<typeof useAskAiLazyQuery>;
 export type AskAiSuspenseQueryHookResult = ReturnType<typeof useAskAiSuspenseQuery>;
 export type AskAiQueryResult = ApolloReactCommon.QueryResult<Types.AskAiQuery, Types.AskAiQueryVariables>;
+export const ChartableSymbolsDocument = gql`
+    query ChartableSymbols($symbols: [String!]!) {
+  chartableSymbols(symbols: $symbols)
+}
+    `;
+
+/**
+ * __useChartableSymbolsQuery__
+ *
+ * To run a query within a React component, call `useChartableSymbolsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useChartableSymbolsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useChartableSymbolsQuery({
+ *   variables: {
+ *      symbols: // value for 'symbols'
+ *   },
+ * });
+ */
+export function useChartableSymbolsQuery(baseOptions: ApolloReactHooks.QueryHookOptions<Types.ChartableSymbolsQuery, Types.ChartableSymbolsQueryVariables> & ({ variables: Types.ChartableSymbolsQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return ApolloReactHooks.useQuery<Types.ChartableSymbolsQuery, Types.ChartableSymbolsQueryVariables>(ChartableSymbolsDocument, options);
+      }
+export function useChartableSymbolsLazyQuery(baseOptions?: ApolloReactHooks.LazyQueryHookOptions<Types.ChartableSymbolsQuery, Types.ChartableSymbolsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useLazyQuery<Types.ChartableSymbolsQuery, Types.ChartableSymbolsQueryVariables>(ChartableSymbolsDocument, options);
+        }
+// @ts-ignore
+export function useChartableSymbolsSuspenseQuery(baseOptions?: ApolloReactHooks.SuspenseQueryHookOptions<Types.ChartableSymbolsQuery, Types.ChartableSymbolsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<Types.ChartableSymbolsQuery, Types.ChartableSymbolsQueryVariables>;
+export function useChartableSymbolsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<Types.ChartableSymbolsQuery, Types.ChartableSymbolsQueryVariables>): ApolloReactHooks.UseSuspenseQueryResult<Types.ChartableSymbolsQuery | undefined, Types.ChartableSymbolsQueryVariables>;
+export function useChartableSymbolsSuspenseQuery(baseOptions?: ApolloReactHooks.SkipToken | ApolloReactHooks.SuspenseQueryHookOptions<Types.ChartableSymbolsQuery, Types.ChartableSymbolsQueryVariables>) {
+          const options = baseOptions === ApolloReactHooks.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return ApolloReactHooks.useSuspenseQuery<Types.ChartableSymbolsQuery, Types.ChartableSymbolsQueryVariables>(ChartableSymbolsDocument, options);
+        }
+export type ChartableSymbolsQueryHookResult = ReturnType<typeof useChartableSymbolsQuery>;
+export type ChartableSymbolsLazyQueryHookResult = ReturnType<typeof useChartableSymbolsLazyQuery>;
+export type ChartableSymbolsSuspenseQueryHookResult = ReturnType<typeof useChartableSymbolsSuspenseQuery>;
+export type ChartableSymbolsQueryResult = ApolloReactCommon.QueryResult<Types.ChartableSymbolsQuery, Types.ChartableSymbolsQueryVariables>;
 export const CreateAlertDocument = gql`
     mutation CreateAlert($coinId: String!, $condition: AlertCondition!, $value: Float!) {
   createAlert(coinId: $coinId, condition: $condition, value: $value) {

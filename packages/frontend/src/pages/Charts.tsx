@@ -1,8 +1,9 @@
 import { Container, Group, SegmentedControl, Title, Text, Center, Loader, SimpleGrid, Alert } from "@mantine/core";
-import { useEffect, useState } from "react";
-import { GetCoinsQuery, useGetAlertsQuery, useGetCoinsQuery } from "../generated/graphql.ts";
+import { useEffect, useMemo, useState } from "react";
+import { GetCoinsQuery, useChartableSymbolsQuery, useGetAlertsQuery, useGetCoinsQuery } from "../generated/graphql.ts";
 import { CandleChart } from "../components/CandleChart.tsx";
 import { IconInfoCircle } from "@tabler/icons-react";
+import { notifications } from "@mantine/notifications";
 
 const INTERVALS = [
   {value: '5m', label: '5m'},
@@ -19,26 +20,55 @@ const getCols = (n: number) => {
   return 3;
 }
 
+type FavCoin = GetCoinsQuery['getCoins']['items'][number];
+
 export function Charts() {
 
   const [timeframe, setTimeframe] = useState('5m');
 
   const [noticeClosed, setNoticeClosed] = useState(false);
 
-  const {data, loading, error} = useGetCoinsQuery({
+  const {data: coinsData, loading, error} = useGetCoinsQuery({
     variables: {
       filter: {
         onlyFavorites: true,
       },
       pagination: {
         page: 1,
-        limit: 9,
+        limit: 30,
       },
     },
     fetchPolicy: "cache-and-network",
   })
 
-  const coins: GetCoinsQuery['getCoins']['items'] = data?.getCoins?.items || [];
+  const favorites: FavCoin[] = coinsData?.getCoins?.items || [];
+
+  const {data: chartableData, loading: checking} = useChartableSymbolsQuery({
+    variables: {
+      symbols: favorites.map((favorite) => favorite.symbol),
+    },
+    skip: favorites.length === 0
+  })
+
+  const chartable = useMemo(() => new Set(chartableData?.chartableSymbols ?? []), [chartableData])
+
+  const chartableFavorites = useMemo(() => favorites.filter(
+    (favorite) => chartable.has(favorite.symbol)
+  ), [favorites, chartable])
+
+  const shown = useMemo(() => chartableFavorites.slice(0, 9), [chartableFavorites]);
+
+  const excluded = useMemo(() => favorites.filter((favorite) => !chartable.has(favorite.symbol)), [chartable, favorites])
+
+  useEffect(() => {
+    if (chartableData && excluded.length) {
+      notifications.show({
+        color: 'orange',
+        title: 'Not on Binance',
+        message: excluded.map((coin) => coin.symbol.toUpperCase()).join(', '),
+      })
+    }
+  }, [chartableData]);
 
   const {refetch: refetchAlerts} = useGetAlertsQuery({
     fetchPolicy: "cache-and-network",
@@ -50,10 +80,8 @@ export function Charts() {
     return () => window.removeEventListener('focus', onFocus);
   }, [refetchAlerts]);
 
-  const total = data?.getCoins?.totalCount ?? 0;
-
-  const cols = getCols(coins.length);
-  const rows = Math.max(Math.ceil(coins.length / cols), 1);
+  const cols = getCols(shown.length);
+  const rows = Math.max(Math.ceil(shown.length / cols), 1);
   const chartHeight = `calc((100vh - ${rows === 3 ? 380 : rows === 2 ? 280 : 180}px) / ${rows})`
 
   return (
@@ -69,20 +97,30 @@ export function Charts() {
 
       {error && <Text c="red" mb="md">Error: {error.message}</Text>}
 
-      {loading && coins?.length === 0 && <Center h={300}> <Loader/> </Center>}
+      {(loading || checking) && shown.length === 0 && (
+        <Center h={300}><Loader/></Center>
+      )}
 
-      {!loading && !coins?.length && <Center h={300}> <Text c="dimmed">No favorites added</Text> </Center>}
+      {!loading && !checking && shown.length === 0 && (
+        <Center h={300}>
+          <Text c="dimmed">
+            {favorites.length === 0
+              ? 'No favorites added'
+              : 'None of your favorites are on Binance'}
+          </Text>
+        </Center>
+      )}
 
-      {total > coins.length && !noticeClosed && (
+      {chartableFavorites.length > shown.length && !noticeClosed && (
         <Alert color="yellow" icon={<IconInfoCircle size={16}/>} mb="md" py="xs" withCloseButton
                onClose={() => setNoticeClosed(true)}>
-          Showing {coins.length} of {total} favorites — up to 9 charts are displayed at the same time.
+          Showing {shown.length} of {chartableFavorites.length} chartable favorites — up to 9 charts at a time.
         </Alert>
       )}
 
       <SimpleGrid cols={{base: 1, sm: cols}} spacing="md">
         {
-          coins.map((coin) => (
+          shown.map((coin) => (
             <CandleChart key={coin.id} symbol={coin.symbol} name={coin.name} interval={timeframe}
                          height={chartHeight} coinId={coin.id}></CandleChart>
           ))

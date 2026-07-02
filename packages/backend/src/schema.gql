@@ -161,6 +161,7 @@ type PaginatedCoins {
 type Query {
   alerts: [AlertType!]!
   askAI(coinId: String!, question: String!): String!
+  chartableSymbols(symbols: [String!]!): [String!]!
   coinKlines(interval: String!, symbol: String!): [Candle!]!
   getCoins(filter: CoinFilterInput, pagination: CoinPaginationInput, sort: CoinSortInput): PaginatedCoins!
   getEconomicCalendar: [EconomicEvent!]!

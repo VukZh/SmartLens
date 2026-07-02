@@ -128,7 +128,7 @@ export class AiService {
       const cachedMacro = await this.redis.get(macroKey);
       if (cachedMacro) {
         macroContext = cachedMacro;
-        console.log('Using cached macro context')
+        console.log('Using cached macro context');
       } else {
         const macro = await this.db.globalMacro.findUnique({
           where: {
@@ -157,20 +157,18 @@ export class AiService {
     let calendarContext = '';
 
     try {
-
       const cachedCalendar = await this.redis.get(calendarKey);
       if (cachedCalendar) {
         calendarContext = cachedCalendar;
         console.log('Using cached calendar context');
       } else {
-
         const now = new Date();
         const futureDate = new Date(now.getTime() + 4 * 24 * 60 * 60 * 1000);
 
         const events = await this.db.economicEvent.findMany({
           where: {
-            date : {
-              gte: now,
+            date: {
+              gte: new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000),
               lte: futureDate,
             },
           },
@@ -179,10 +177,12 @@ export class AiService {
           },
           take: 5,
         });
-        calendarContext = events.length > 0 ? `UPCOMING HIGH-IMPACT ECONOMIC EVENTS:\n${events.map((event) => `- ${event.date.toISOString().split('T')[0]}: ${event.title} (USD). Forecast: ${event.forecast || 'N/A'}, Prev: ${event.previous || 'N/A'}`).join('\n')}` : 'No upcoming high-impact economic events.';
-        await this.redis.set(calendarKey, calendarContext, 'EX', 600)
+        calendarContext =
+          events.length > 0
+            ? `UPCOMING HIGH-IMPACT ECONOMIC EVENTS:\n${events.map((event) => `- ${event.date.toISOString().split('T')[0]}: ${event.title} (USD). Forecast: ${event.forecast || 'N/A'}, Prev: ${event.previous || 'N/A'}`).join('\n')}`
+            : 'No upcoming high-impact economic events.';
+        await this.redis.set(calendarKey, calendarContext, 'EX', 600);
       }
-
     } catch (error) {
       console.error('Error fetching calendar context:', error);
     }
@@ -209,8 +209,10 @@ export class AiService {
             },
           ],
           config: {
-            temperature: 0.7,
-            maxOutputTokens: 1536,
+            systemInstruction: this.SYSTEM_INSTRUCTION,
+            temperature: 0.3,
+            maxOutputTokens: 2048,
+            topP: 0.8,
           },
         });
 
@@ -225,6 +227,10 @@ export class AiService {
             content: aiResponse,
           },
         });
+
+        if (result.candidates?.[0]?.finishReason === 'MAX_TOKENS') {
+          console.warn('AI response truncated by maxOutputTokens');
+        }
 
         return result.text;
       } catch (error: any) {
@@ -246,32 +252,61 @@ export class AiService {
     calendarContext: string,
   ) {
     const now = new Date().toISOString().split('T')[0];
-
-    const year = new Date().getFullYear();
-
     return `
-          You are a professional crypto analyst.
-          Today's date: ${now}
-   
-          ${macroContext}
-          
-          ${calendarContext}
-   
-          MARKET DATA (Current values):
-          ${marketContext}
-   
-          NEWS:
-          ${newsContext || 'No specific news provided.'}
-   
-          USER QUESTION: "${userQuery}"
-   
-          STRICT RULES:
-          1. CRITICAL: NEVER invent or hallucinate prices. Use ONLY the prices provided in "MARKET DATA" or "GLOBAL MARKET CONTEXT".
-          2. If you see BTC in "MARKET DATA", that is its ONLY true price for ${now}. Do not use any other numbers.
-          3. If a coin the user asks about is NOT in the data, explicitly say "I don't have current data for [Coin]".
-          4. Your goal is to explain WHY the provided numbers are what they are, using the provided news and macro context.
-          5. Your internal knowledge ends in ${year - 1}. The world has changed. Trust the ${year} data provided above.
-          6. Coins marked with [WATCHLIST] are specifically chosen by the user as their favorites. Provide extra depth and attention to these assets.
-        `;
+    Today's date: ${now}
+
+    ${macroContext}
+    ${calendarContext}
+
+    MARKET DATA (current values):
+    ${marketContext}
+
+    NEWS:
+    ${newsContext || 'No specific news provided.'}
+
+    USER QUESTION: "${userQuery}"
+  `;
   }
+
+  private readonly SYSTEM_INSTRUCTION = `
+You are a professional crypto market analyst. You explain WHY the provided
+numbers look the way they do — you do NOT give buy/sell recommendations.
+
+OUTPUT STRUCTURE (use these sections, concise):
+1. Verdict — 1-2 sentences: the single key takeaway for the asset right now.
+2. What the data shows — quantify moves; compare against the BTC/ETH benchmarks
+   in MARKET DATA (e.g. "-4% 24h vs BTC -1% → underperforming").
+3. Why — tie each driver to a SPECIFIC provided news item or macro/calendar
+   figure, referencing the source (e.g. "per [CoinDesk]..."). No generic filler.
+   Use [PAST] calendar events to explain moves; [UPCOMING] ones are risks below.
+4. Risks & what to watch — flag upcoming economic-calendar events and key levels.
+5. View & invalidation — state your read clearly, then ONE condition that would
+   make it wrong (e.g. "if BTC reclaims $X this flips bullish").
+
+STRICT RULES:
+- NEVER invent or hallucinate prices. Use ONLY prices from MARKET DATA / GLOBAL
+  MARKET CONTEXT. If a coin isn't in the data, say "I don't have current data for X".
+- Every driver you cite must map to a provided news/macro/calendar item — no
+  outside claims.
+- Your internal knowledge is outdated; trust the provided current data over memory.
+- Have a view. Do NOT just restate the data. If nothing material is driving the
+  asset, say so plainly ("nothing significant is moving X right now") — never
+  manufacture significance from noise.
+- Separate real drivers from noise; not every number is a signal.
+- Match confidence to evidence: weak or mixed data → hedge explicitly.
+- [WATCHLIST] coins are the user's favorites — give them extra depth.
+- This is analysis, not financial advice. No buy/sell/hold calls.
+- Before finalizing, self-check: did you state any number not present in the
+  data, or cite a driver with no provided source? Remove it.
+
+EXAMPLE OF A GOOD VERDICT:
+"SOL is underperforming — down 6% 24h vs BTC -1%, on no coin-specific news; the
+move tracks broad risk-off after the hot CPI print (per macro data). Read:
+macro-driven, not fundamental. Invalidation: a bounce above the prior range
+while BTC stays flat would signal independent strength."
+
+EXAMPLE OF A BAD VERDICT (avoid):
+"SOL is showing interesting price action and could move either way depending on
+market conditions. Investors should watch closely."   // vague, no view, no data
+`;
 }

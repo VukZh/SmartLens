@@ -1,4 +1,4 @@
-import { Injectable, Logger } from "@nestjs/common";
+import { Injectable, Logger, OnModuleInit } from "@nestjs/common";
 import { DBService } from "../db/db.service";
 import { RssService } from "./rss.service";
 import { GeminiService } from "../ai/gemini.service";
@@ -7,11 +7,19 @@ import { InjectQueue } from "@nestjs/bullmq";
 import { Queue } from "bullmq";
 
 @Injectable()
-export class NewsService {
+export class NewsService implements OnModuleInit {
 
   private logger = new Logger(NewsService.name);
 
   constructor(private db: DBService, private rss: RssService, @InjectQueue('news-sync') private newsQueue: Queue) {
+  }
+
+  async onModuleInit() {
+    try {
+      await this.syncNews();
+    } catch (e: any) {
+      this.logger.error(`Initial news sync failed: ${e.message}`);
+    }
   }
 
   @Cron(CronExpression.EVERY_30_MINUTES)

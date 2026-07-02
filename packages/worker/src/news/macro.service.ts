@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import YahooFinance from 'yahoo-finance2';
 import { DBService } from '../db/db.service';
 
@@ -11,17 +11,25 @@ dotenv.config()
 const fngUrl = process.env.FNG_URL || '';
 
 @Injectable()
-export class MacroService {
+export class MacroService implements OnModuleInit {
   private readonly logger = new Logger(MacroService.name);
 
   constructor(private db: DBService) {
+  }
+
+  async onModuleInit() {
+    try {
+      await this.updateMacroData();
+    } catch (e: any) {
+      this.logger.error(`Initial macro sync failed: ${e.message}`);
+    }
   }
 
   @Cron(CronExpression.EVERY_2_HOURS)
   async updateMacroData() {
     this.logger.log('🚀 Starting macro data update...');
 
-    let fngValue = 0;
+    let fngValue: number | null = null;
     const marketData: any = {};
 
     try {
@@ -84,23 +92,30 @@ export class MacroService {
     }
 
     try {
-      if (Object.keys(marketData).length === 0 && fngValue === 0) {
+
+      const fngOk = fngValue !== null && !Number.isNaN(fngValue);
+
+      if (Object.keys(marketData).length === 0 && !fngOk) {
         this.logger.warn('No data fetched, skipping DB update.');
         return;
+      }
+
+      const updatedData = {
+        ...marketData,
+        updatedAt: new Date(),
+      };
+
+      if (fngOk) {
+        updatedData.fearAndGreedIndex = fngValue;
       }
 
       this.logger.log('Saving to DB...');
       await this.db.globalMacro.upsert({
         where: {id: 'singleton'},
-        update: {
-          fearAndGreedIndex: fngValue,
-          ...marketData,
-          updatedAt: new Date(),
-        },
+        update: updatedData,
         create: {
           id: 'singleton',
-          fearAndGreedIndex: fngValue,
-          ...marketData,
+          ...updatedData,
         },
       });
       this.logger.log('✨ All macro data synchronized successfully.');

@@ -33,7 +33,7 @@ export class CryptoService implements OnModuleInit {
     await this.getTopCoins();
   }
 
-  @Cron(CronExpression.EVERY_5_MINUTES)
+  @Cron(CronExpression.EVERY_MINUTE)
   async getTopCoins() {
     try {
       this.logger.log("Getting top coins from CoinGecko API");

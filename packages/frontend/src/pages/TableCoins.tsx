@@ -269,8 +269,7 @@ export function TableCoins() {
                   </Group>
 
                 </Table.Th>
-                <SortableHeader label="Circ. Supply" sortKey="circulatingSupplyPercentage" currentSortKey={sortKey}
-                                sortOrder={sortOrder} onSort={handleSort}/>
+                <Table.Th>Circ. Supply</Table.Th>
                 <Table.Th><HeaderInfo label="Market Health" info={ci.health}/></Table.Th>
               </Table.Tr>
             </Table.Thead>

@@ -97,6 +97,7 @@ export interface CoinFilterInput {
   maxChange24h?: InputMaybe<Scalars['Float']['input']>;
   maxLiquidity?: InputMaybe<Scalars['Float']['input']>;
   maxMarketCap?: InputMaybe<Scalars['Float']['input']>;
+  maxMarketCapChange?: InputMaybe<Scalars['Float']['input']>;
   maxVolatility?: InputMaybe<Scalars['Float']['input']>;
   maxVolume24h?: InputMaybe<Scalars['Float']['input']>;
   minChange1h?: InputMaybe<Scalars['Float']['input']>;
@@ -104,6 +105,7 @@ export interface CoinFilterInput {
   minChange24h?: InputMaybe<Scalars['Float']['input']>;
   minLiquidity?: InputMaybe<Scalars['Float']['input']>;
   minMarketCap?: InputMaybe<Scalars['Float']['input']>;
+  minMarketCapChange?: InputMaybe<Scalars['Float']['input']>;
   minVolatility?: InputMaybe<Scalars['Float']['input']>;
   minVolume24h?: InputMaybe<Scalars['Float']['input']>;
   onlyFavorites?: InputMaybe<Scalars['Boolean']['input']>;

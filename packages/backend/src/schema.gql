@@ -84,6 +84,7 @@ input CoinFilterInput {
   maxChange24h: Float
   maxLiquidity: Float
   maxMarketCap: Float
+  maxMarketCapChange: Float
   maxVolatility: Float
   maxVolume24h: Float
   minChange1h: Float
@@ -91,6 +92,7 @@ input CoinFilterInput {
   minChange24h: Float
   minLiquidity: Float
   minMarketCap: Float
+  minMarketCapChange: Float
   minVolatility: Float
   minVolume24h: Float
   onlyFavorites: Boolean

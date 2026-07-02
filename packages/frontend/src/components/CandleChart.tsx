@@ -17,7 +17,7 @@ import {
 } from "lightweight-charts";
 import { ActionIcon, Button, Card, Center, Group, Loader, NumberInput, SegmentedControl, Text } from "@mantine/core";
 import { notifications } from '@mantine/notifications';
-import { IconZoomReset } from "@tabler/icons-react";
+import { IconMathEqualGreater, IconMathEqualLower, IconZoomReset } from "@tabler/icons-react";
 
 
 interface Props {
@@ -219,8 +219,12 @@ export const CandleChart = memo(({coinId, symbol, name, interval, height = 300}:
         size='xs'
         value={condition}
         onChange={c => setCondition(c as "ABOVE"|"BELOW")}
-        data={[{label: (<div style={{fontWeight: 700, color: 'green'}}>≥</div>), value: "ABOVE"}, {
-          label: (<div style={{fontWeight: 700, color: 'red'}}>≤</div>), value: "BELOW"
+        data={[{label: (<div style={{color: 'lightgreen', marginTop: '2px'}}>
+          <IconMathEqualGreater size={12} stroke={6}/>
+          </div>), value: "ABOVE"}, {
+          label: (<div style={{color: 'lightsalmon', marginTop: '2px'}}>
+          <IconMathEqualLower size={12} stroke={6}/>
+          </div>), value: "BELOW"
         }]}
       />
       <Button onClick={handleCreateAlert} loading={creating} size='xs'>Add Alert</Button>

@@ -109,7 +109,7 @@ export const CoinRow = React.memo(({coin, onToggle, onAnalyse}: any) => {
       </Table.Td>
 
       <Table.Td>
-        <Text size='sm' fw={700}>{(coin?.liquidityIndex || 0).toFixed(4)}</Text>
+        <Text size='sm' fw={700}>{((coin?.liquidityIndex || 0) * 100).toFixed(2)}</Text>
         <Text size='xs' c='dimmed'>Vol: {formatNumber(coin?.volume24h)}</Text>
       </Table.Td>
 

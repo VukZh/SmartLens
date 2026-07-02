@@ -5,7 +5,7 @@ import {
   SegmentedControl, ActionIcon, Tooltip, Select, Menu
 } from "@mantine/core";
 import { useAuthStore } from "../store/authStore.ts";
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { AiAnalyst } from "../components/AIAnalyst.tsx";
 import { useLocalStorage } from "@mantine/hooks";
 import {
@@ -24,6 +24,7 @@ import { CoinRow } from "../components/CoinsRow.tsx";
 import { MacroPanel } from "../components/MacroPanel.tsx";
 import { TelegramModal } from "../components/TelegramModal.tsx";
 import { AlertsModal } from "../components/AlertsModal.tsx";
+import { ColumnFilter } from "../components/columnFilter.tsx";
 
 export function TableCoins() {
 
@@ -44,30 +45,27 @@ export function TableCoins() {
 
   const [alertsOpened, setAlertsOpened] = useState<boolean>(false);
 
-  const [filterIsOpened, setFilterIsOpened] = useState<boolean>(false);
-
-  const [minMarketCap, setMinMarketCap] = useState<number|null>(null);
-  const [maxMarketCap, setMaxMarketCap] = useState<number|null>(null);
-  const [minChange1h, setMinChange1h] = useState<number|null>(null);
-  const [maxChange1h, setMaxChange1h] = useState<number|null>(null);
-  const [minChange24h, setMinChange24h] = useState<number|null>(null);
-  const [maxChange24h, setMaxChange24h] = useState<number|null>(null);
-  const [minChange7d, setMinChange7d] = useState<number|null>(null);
-  const [maxChange7d, setMaxChange7d] = useState<number|null>(null);
-  const [minVolume24h, setMinVolume24h] = useState<number|null>(null);
-  const [maxVolume24h, setMaxVolume24h] = useState<number|null>(null);
-  const [minVolatility, setMinVolatility] = useState<number|null>(null);
-  const [maxVolatility, setMaxVolatility] = useState<number|null>(null);
   const [minLiquidity, setMinLiquidity] = useState<number|null>(null);
   const [maxLiquidity, setMaxLiquidity] = useState<number|null>(null);
-  const [onlyFavorites, setOnlyFavorites] = useState<boolean>(false);
+  const [minMarketCapChange, setMinMarketCapChange] = useState<number|null>(null);
+  const [maxMarketCapChange, setMaxMarketCapChange] = useState<number|null>(null);
 
   const handleLimitChange = (newLimit: number) => {
     setLimit(newLimit);
     setPage(1);
   }
 
-  const {data, loading, error} = useGetCoinsQuery({
+  const filter = useMemo(() => {
+    const f: any = {};
+    if (showFavorite) f.onlyFavorites = true;
+    if (minMarketCapChange != null) f.minMarketCapChange = minMarketCapChange;
+    if (maxMarketCapChange != null) f.maxMarketCapChange = maxMarketCapChange;
+    if (minLiquidity != null) f.minLiquidity = minLiquidity / 100;
+    if (maxLiquidity != null) f.maxLiquidity = maxLiquidity / 100;
+    return f;
+  }, [showFavorite, minMarketCapChange, maxMarketCapChange, minLiquidity, maxLiquidity]);
+
+  const {data, previousData, loading, error} = useGetCoinsQuery({
     variables: {
       pagination: {
         page,
@@ -77,31 +75,16 @@ export function TableCoins() {
         field: sortKey,
         order: sortOrder === 'asc' ? 'ASC' : 'DESC'
       },
-      filter: {
-        onlyFavorites: showFavorite || onlyFavorites || null,
-        minMarketCap,
-        maxMarketCap,
-        minChange1h,
-        maxChange1h,
-        minChange24h,
-        maxChange24h,
-        minChange7d,
-        maxChange7d,
-        minVolume24h,
-        maxVolume24h,
-        minVolatility,
-        maxVolatility,
-        minLiquidity,
-        maxLiquidity,
-      },
+      filter,
     },
     pollInterval: 60000,
     fetchPolicy: "cache-and-network",
   });
 
 
-  const coins = data?.getCoins?.items || [];
-  const totalCoins = data?.getCoins?.totalCount ?? 0;
+  const shown = data ?? previousData;
+  const coins = shown?.getCoins?.items || [];
+  const totalCoins = shown?.getCoins?.totalCount ?? 0;
 
   const [handleToggleFavorite] = useToggleFavoriteMutation({
     optimisticResponse: (vars: {coinId: string}) => ({
@@ -141,7 +124,7 @@ export function TableCoins() {
     setPage(1);
   }
 
-  if (loading && !data) return <Center h="100vh"><Loader size="xl"/></Center>;
+  if (loading && !data && !previousData) return <Center h="100vh"><Loader size="xl"/></Center>;
   if (error && !data) return <Center h="100vh"><Text c="red">Error: {error.message}</Text></Center>;
 
   const rows = (coins ?? []).map((coin: {id: string}) => {
@@ -237,13 +220,13 @@ export function TableCoins() {
               <col style={{width: '50px'}}/>
               <col style={{width: '180px'}}/>
               <col style={{width: '140px'}}/>
-              <col style={{width: '130px'}}/>
+              <col style={{width: '210px'}}/>
               <col style={{width: '130px'}}/>
               <col style={{width: '100px'}}/>
               <col style={{width: '100px'}}/>
               <col style={{width: '100px'}}/>
               <col style={{width: '160px'}}/>
-              <col style={{width: '160px'}}/>
+              <col style={{width: '175px'}}/>
               <col style={{width: '120px'}}/>
               <col style={{width: '160px'}}/>
             </colgroup>
@@ -253,7 +236,20 @@ export function TableCoins() {
                                 onSort={handleSort}/>
                 <Table.Th>Asset</Table.Th>
                 <Table.Th>Last 7 Days</Table.Th>
-                <Table.Th>Market Cap Change (24h)</Table.Th>
+                <Table.Th>
+
+                  Market Cap Change (24h
+                    <ColumnFilter min={minMarketCapChange}
+                                  max={maxMarketCapChange}
+                                  onApply={(min, max) => {
+                                    setMinMarketCapChange(min);
+                                    setMaxMarketCapChange(max);
+                                    setPage(1);
+                                  }} suffix="%"/>
+
+
+
+                </Table.Th>
                 <Table.Th>Price</Table.Th>
                 <SortableHeader label="1h Change" sortKey="priceChangePercentage1h" currentSortKey={sortKey}
                                 sortOrder={sortOrder} onSort={handleSort}/>
@@ -262,7 +258,17 @@ export function TableCoins() {
                 <SortableHeader label="7d Change" sortKey="priceChangePercentage7d" currentSortKey={sortKey}
                                 sortOrder={sortOrder} onSort={handleSort}/>
                 <Table.Th><HeaderInfo label="Market Cap / FDV" info={ci.mcap}/></Table.Th>
-                <Table.Th><HeaderInfo label="Liquidity / Vol" info={ci.liquidity}/></Table.Th>
+                <Table.Th>
+                  <Group gap="xs">
+                    <HeaderInfo label="Liquidity / Vol" info={ci.liquidity}/>
+                    <ColumnFilter min={minLiquidity} max={maxLiquidity} onApply={(min, max) => {
+                      setMinLiquidity(min);
+                      setMaxLiquidity(max);
+                      setPage(1);
+                    }} suffix="%"/>
+                  </Group>
+
+                </Table.Th>
                 <SortableHeader label="Circ. Supply" sortKey="circulatingSupplyPercentage" currentSortKey={sortKey}
                                 sortOrder={sortOrder} onSort={handleSort}/>
                 <Table.Th><HeaderInfo label="Market Health" info={ci.health}/></Table.Th>

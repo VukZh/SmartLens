@@ -78,6 +78,12 @@ class CoinFilterInput {
   @Field(() => Float, { nullable: true })
   maxLiquidity?: number;
 
+  @Field(() => Float, { nullable: true })
+  minMarketCapChange?: number;
+
+  @Field(() => Float, { nullable: true })
+  maxMarketCapChange?: number;
+
   @Field(() => Boolean, { nullable: true })
   onlyFavorites?: boolean;
 }
@@ -219,33 +225,63 @@ export class CoinResolver {
 
     const where: any = {};
     if (filter) {
-      if (filter.minMarketCap || filter.maxMarketCap) {
-        where.marketCap = { gte: filter.minMarketCap, lte: filter.maxMarketCap };
+      if (filter.minMarketCap != null || filter.maxMarketCap != null) {
+        where.marketCap = {
+          ...(filter.minMarketCap != null ? { gte: filter.minMarketCap } : {}),
+          ...(filter.maxMarketCap != null ? { lte: filter.maxMarketCap } : {}),
+        };
       }
 
-      if (filter.minChange1h || filter.maxChange1h) {
-        where.priceChangePercentage1h = { gte: filter.minChange1h, lte: filter.maxChange1h };
+      if (filter.minChange1h != null || filter.maxChange1h != null) {
+        where.priceChangePercentage1h = {
+          ...(filter.minChange1h != null ? { gte: filter.minChange1h } : {}),
+          ...(filter.maxChange1h != null ? { lte: filter.maxChange1h } : {}),
+        };
       }
 
-      if (filter.minChange24h || filter.maxChange24h) {
-        where.priceChangePercentage24h = { gte: filter.minChange24h, lte: filter.maxChange24h };
+      if (filter.minChange24h != null || filter.maxChange24h != null) {
+        where.priceChangePercentage24h = {
+          ...(filter.minChange24h != null ? { gte: filter.minChange24h } : {}),
+          ...(filter.maxChange24h != null ? { lte: filter.maxChange24h } : {}),
+        };
       }
 
-      if (filter.minChange7d || filter.maxChange7d) {
-        where.priceChangePercentage7d = { gte: filter.minChange7d, lte: filter.maxChange7d };
+      if (filter.minChange7d != null || filter.maxChange7d != null) {
+        where.priceChangePercentage7d = {
+          ...(filter.minChange7d != null ? { gte: filter.minChange7d } : {}),
+          ...(filter.maxChange7d != null ? { lte: filter.maxChange7d } : {}),
+        };
       }
 
-      if (filter.minVolume24h || filter.maxVolume24h) {
-        where.volume24h = { gte: filter.minVolume24h, lte: filter.maxVolume24h };
+      if (filter.minVolume24h != null || filter.maxVolume24h != null) {
+        where.volume24h = {
+          ...(filter.minVolume24h != null ? { gte: filter.minVolume24h } : {}),
+          ...(filter.maxVolume24h != null ? { lte: filter.maxVolume24h } : {}),
+        };
       }
 
-      if (filter.minLiquidity || filter.maxLiquidity) {
-        where.liquidityIndex = { gte: filter.minLiquidity, lte: filter.maxLiquidity };
+      if (filter.minLiquidity != null || filter.maxLiquidity != null) {
+        where.liquidityIndex = {
+          ...(filter.minLiquidity != null ? { gte: filter.minLiquidity } : {}),
+          ...(filter.maxLiquidity != null ? { lte: filter.maxLiquidity } : {}),
+        };
       }
 
-      if (filter.minVolatility || filter.maxVolatility) {
-        where.volatility = { gte: filter.minVolatility, lte: filter.maxVolatility };
+      if (filter.minVolatility != null || filter.maxVolatility != null) {
+        where.volatility = {
+          ...(filter.minVolatility != null ? { gte: filter.minVolatility } : {}),
+          ...(filter.maxVolatility != null ? { lte: filter.maxVolatility } : {}),
+        };
       }
+
+      if (filter.minMarketCapChange !== null || filter.maxMarketCapChange !== null) {
+        where.marketCapChangePercentage24h = {
+          ...(filter.minMarketCapChange != null ? { gte: filter.minMarketCapChange } : {}),
+          ...(filter.maxMarketCapChange != null ? { lte: filter.maxMarketCapChange } : {}),
+        };
+      }
+
+
 
       if (filter.onlyFavorites && user) {
         where.favorites = {
@@ -265,7 +301,7 @@ export class CoinResolver {
     const coins = await this.db.coin.findMany({
       where,
       orderBy: sort ? {
-        [sort.field]: sort.order,
+        [sort.field]: { sort: sort.order, nulls: 'last' },
       } : { marketCapRank: 'asc' },
       skip,
       take: limit,

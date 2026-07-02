@@ -25,6 +25,7 @@ export type CoinFilterInput = {
   maxChange24h?: number | null | undefined;
   maxLiquidity?: number | null | undefined;
   maxMarketCap?: number | null | undefined;
+  maxMarketCapChange?: number | null | undefined;
   maxVolatility?: number | null | undefined;
   maxVolume24h?: number | null | undefined;
   minChange1h?: number | null | undefined;
@@ -32,6 +33,7 @@ export type CoinFilterInput = {
   minChange24h?: number | null | undefined;
   minLiquidity?: number | null | undefined;
   minMarketCap?: number | null | undefined;
+  minMarketCapChange?: number | null | undefined;
   minVolatility?: number | null | undefined;
   minVolume24h?: number | null | undefined;
   onlyFavorites?: boolean | null | undefined;

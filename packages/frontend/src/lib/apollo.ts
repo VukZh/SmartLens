@@ -27,7 +27,7 @@ let pendingRefreshPromise: Promise<any>|null = null;
 
 const errorLink = new ApolloLink((operation, forward) => {
 
-  if (operation.operationName === 'RefreshToken') {
+  if (operation.operationName && ['RefreshToken', 'Login', 'Register'].includes(operation.operationName)) {
     return forward(operation);
   }
 

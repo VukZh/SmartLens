@@ -95,6 +95,7 @@ export function TableCoins() {
         maxLiquidity,
       },
     },
+    pollInterval: 60000,
     fetchPolicy: "cache-and-network",
   });
 
@@ -140,8 +141,8 @@ export function TableCoins() {
     setPage(1);
   }
 
-  if (loading) return <Center h="100vh"><Loader size="xl"/></Center>;
-  if (error) return <Center h="100vh"><Text c="red">Error: {error.message}</Text></Center>;
+  if (loading && !data) return <Center h="100vh"><Loader size="xl"/></Center>;
+  if (error && !data) return <Center h="100vh"><Text c="red">Error: {error.message}</Text></Center>;
 
   const rows = (coins ?? []).map((coin: {id: string}) => {
     return <CoinRow

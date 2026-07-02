@@ -19,7 +19,7 @@ export function AlertListener() {
       message: `${alert.symbol.toUpperCase()} ${alert.condition === 'ABOVE' ? '≥' : '≤'} ${alert.value} (now ${alert.price})`,
       autoClose: 30000,
       styles: {
-        root: { backgroundColor: 'var(--mantine-color-orange-0)' },
+        root: { backgroundColor: 'var(--mantine-color-red-0)' },
         title: { color: 'var(--mantine-color-dark-8)' },
         description: { color: 'var(--mantine-color-dark-6)' },
         closeButton: { color: 'var(--mantine-color-dark-6)' },

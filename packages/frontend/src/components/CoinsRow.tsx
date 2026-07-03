@@ -1,0 +1,144 @@
+import React from "react";
+import {
+  ActionIcon,
+  Badge,
+  Group,
+  Image,
+  Progress,
+  Stack,
+  Table,
+  Text,
+  Tooltip
+} from "@mantine/core";
+import { IconStar, IconStarFilled } from '@tabler/icons-react';
+import {
+  ColorText,
+  formatNumber,
+  getScoreColor,
+  getVolColor,
+  getLiquidityScore,
+  getVolatility,
+  getVolatilityScore,
+  formatPrice
+} from "../lib/utils.tsx";
+import { SparkTrend } from "./SparkTrend.tsx";
+
+
+export const CoinRow = React.memo(({coin, onToggle, onAnalyse}: any) => {
+
+  const volValue = getVolatility(
+    coin?.high24h || 0,
+    coin?.low24h || 0,
+    coin?.currentPrice || 0
+  );
+  const liq = coin?.liquidityIndex || 0;
+  const liqScore = getLiquidityScore(liq);
+  const volScore = getVolatilityScore(volValue);
+
+  return (
+    <Table.Tr>
+      <Table.Td>
+        <Text size='sm' c='dimmed' fw={700}>{coin?.marketCapRank || '-'}</Text>
+      </Table.Td>
+      <Table.Td style={{minWidth: '300px'}}>
+        <Group gap="sm">
+          <ActionIcon
+            variant='subtle'
+            color={coin.isFavorite ? 'yellow' : 'gray'}
+            onClick={() => onToggle({variables: {coinId: coin.id}})}
+          >
+            {coin.isFavorite ? <IconStarFilled size={18}/> : <IconStar size={18}/>}
+          </ActionIcon>
+
+          <Image
+            src={coin.image || ''}
+            w={24} h={24}
+            fallbackSrc="https://placehold.co/24"
+          />
+
+          <Stack gap={0}>
+            <Text size="sm" fw={500}>{coin.name}</Text>
+            <Text size="xs" c="dimmed">{coin.symbol.toUpperCase()}</Text>
+          </Stack>
+
+          <Tooltip label="AI Analyse" position="right" openDelay={300} color="green">
+            <ActionIcon
+              variant='light'
+              color='teal'
+              onClick={() => onAnalyse(coin.name, coin.id)}
+            >
+              ✨
+            </ActionIcon>
+          </Tooltip>
+        </Group>
+      </Table.Td>
+
+      <Table.Td>
+        <SparkTrend data={coin?.sparkline || []} color={coin?.priceChangePercentage7d > 0 ? 'green' : 'red'}/>
+      </Table.Td>
+
+      <Table.Td>
+        <ColorText num={coin?.marketCapChangePercentage24h}/>
+      </Table.Td>
+
+      <Table.Td>
+        <Text fw={700}>
+          {formatPrice(coin?.currentPrice)}
+        </Text>
+      </Table.Td>
+
+      <Table.Td>
+        <ColorText num={coin?.priceChangePercentage1h}/>
+      </Table.Td>
+
+      <Table.Td>
+        <ColorText num={coin?.priceChangePercentage24h}/>
+      </Table.Td>
+
+      <Table.Td>
+        <ColorText num={coin?.priceChangePercentage7d}/>
+      </Table.Td>
+
+      <Table.Td>
+        <Tooltip label={`Exact: $${coin?.marketCap?.toLocaleString() || '0.00'}`}>
+          <Text size='sm'>
+            {formatNumber(coin?.marketCap)}
+          </Text>
+        </Tooltip>
+        <Text size='xs' c='dimmed'>FDV: {formatNumber(coin?.fdv)}</Text>
+      </Table.Td>
+
+      <Table.Td>
+        <Text size='sm' fw={700}>{((coin?.liquidityIndex || 0) * 100).toFixed(2)}</Text>
+        <Text size='xs' c='dimmed'>Vol: {formatNumber(coin?.volume24h)}</Text>
+      </Table.Td>
+
+      <Table.Td>
+        <Badge variant="light" color={coin?.circulatingSupplyPercentage === 100 ? "gray" : "blue"}>
+          {coin?.circulatingSupplyPercentage?.toFixed(1) || '0.0'}%
+        </Badge>
+      </Table.Td>
+
+      <Table.Td style={{minWidth: '150px'}}>
+          <Stack gap={4}>
+            <div>
+              <Group justify="space-between" mb={2}>
+                <Text size="10px" fw={700} c="dimmed">LIQUIDITY</Text>
+                <Text size="10px" fw={700}>{liqScore.toFixed(0)}%</Text>
+              </Group>
+              <Progress value={liqScore} color={getScoreColor(liqScore)} size="sm" radius="xl"/>
+            </div>
+            <div>
+              <Progress value={volScore} color={getVolColor(volScore)} size="sm" radius="xl"/>
+              <Group justify="space-between" mt={2}>
+                <Text size="10px" fw={700} c="dimmed">VOLATILITY</Text>
+                <Text size="10px" fw={700}>{volValue.toFixed(1)}%</Text>
+              </Group>
+            </div>
+          </Stack>
+        {/*</Tooltip>*/}
+      </Table.Td>
+    </Table.Tr>
+  );
+});
+

@@ -1,0 +1,17 @@
+node_modules/
+
+dist/
+.next/
+out/
+
+*.log
+.eslintcache
+.tsbuildinfo
+
+.env
+.env.*
+!.env.example
+
+.idea/
+.vscode/
+*.swp

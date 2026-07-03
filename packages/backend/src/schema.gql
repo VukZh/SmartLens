@@ -1,0 +1,188 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+enum AlertCondition {
+  ABOVE
+  BELOW
+}
+
+type AlertFired {
+  condition: String!
+  price: Float!
+  symbol: String!
+  value: Float!
+}
+
+type AlertType {
+  active: Boolean!
+  coinId: String
+  condition: AlertCondition!
+  createdAt: DateTime!
+  id: ID!
+  symbol: String!
+  triggeredAt: DateTime
+  value: Float!
+}
+
+input AuthInput {
+  email: String!
+  password: String!
+}
+
+type AuthResponse {
+  accessToken: String!
+  refreshToken: String!
+  telegramChatId: String
+  user: UserType!
+}
+
+type Candle {
+  close: Float!
+  high: Float!
+  low: Float!
+  open: Float!
+  time: Float!
+  volume: Float!
+}
+
+type Coin {
+  ath: Float
+  atl: Float
+  circulatingSupply: Float
+
+  """How many % currently in circulation"""
+  circulatingSupplyPercentage: Float
+  currentPrice: Float
+  fdv: Float
+  high24h: Float
+  id: ID!
+  image: String
+  isFavorite: Boolean
+
+  """Volume to market cap ratio"""
+  liquidityIndex: Float
+  low24h: Float
+  marketCap: Float
+  marketCapChangePercentage24h: Float
+  marketCapRank: Float
+  maxSupply: Float
+  name: String!
+  priceChangePercentage1h: Float
+  priceChangePercentage7d: Float
+  priceChangePercentage24h: Float
+  sparkline: [Float!]
+  symbol: String!
+  totalSupply: Float
+  volatility: Float
+  volume24h: Float
+}
+
+input CoinFilterInput {
+  maxChange1h: Float
+  maxChange7d: Float
+  maxChange24h: Float
+  maxLiquidity: Float
+  maxMarketCap: Float
+  maxMarketCapChange: Float
+  maxVolatility: Float
+  maxVolume24h: Float
+  minChange1h: Float
+  minChange7d: Float
+  minChange24h: Float
+  minLiquidity: Float
+  minMarketCap: Float
+  minMarketCapChange: Float
+  minVolatility: Float
+  minVolume24h: Float
+  onlyFavorites: Boolean
+}
+
+input CoinPaginationInput {
+  limit: Int! = 50
+  page: Int! = 1
+}
+
+input CoinSortInput {
+  field: String!
+  order: SortOrder!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type EconomicEvent {
+  country: String!
+  date: DateTime!
+  forecast: String
+  id: ID!
+  impact: String!
+  previous: String
+  title: String!
+}
+
+type GlobalMacro {
+  dxy: Float
+  fearAndGreedIndex: Int
+  gold: Float
+  nasdaq: Float
+  oil: Float
+  russell: Float
+  sp500: Float
+  updatedAt: DateTime!
+}
+
+type Mutation {
+  addNewsSource(name: String!, url: String!): NewsSource!
+  createAlert(coinId: String!, condition: AlertCondition!, value: Float!): AlertType!
+  deleteAlert(id: String!): Boolean!
+  deleteNewsSource(id: ID!): Boolean!
+  login(input: AuthInput!): AuthResponse!
+  logout: Boolean!
+  refreshTokens(refreshToken: String!, userId: String!): AuthResponse!
+  register(input: AuthInput!): AuthResponse!
+  setTelegramChatId(chatId: String): Boolean!
+  toggleFavorite(coinId: String!): Boolean!
+  toggleNewsSource(id: ID!): NewsSource!
+}
+
+type NewsSource {
+  id: ID!
+  isActive: Boolean!
+  name: String!
+  url: String!
+}
+
+type PaginatedCoins {
+  items: [Coin!]!
+  totalCount: Int!
+}
+
+type Query {
+  alerts: [AlertType!]!
+  askAI(coinId: String!, question: String!): String!
+  chartableSymbols(symbols: [String!]!): [String!]!
+  coinKlines(interval: String!, symbol: String!): [Candle!]!
+  getCoins(filter: CoinFilterInput, pagination: CoinPaginationInput, sort: CoinSortInput): PaginatedCoins!
+  getEconomicCalendar: [EconomicEvent!]!
+  getGlobalMacro: GlobalMacro!
+  getNewsSources: [NewsSource!]!
+  me: UserType!
+}
+
+enum SortOrder {
+  ASC
+  DESC
+}
+
+type Subscription {
+  alertFired: AlertFired!
+}
+
+type UserType {
+  email: String!
+  id: String!
+  telegramChatId: String
+}

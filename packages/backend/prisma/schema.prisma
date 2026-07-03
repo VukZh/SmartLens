@@ -1,0 +1,188 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider        = "prisma-client"
+  output          = "../../shared/src/generated/prisma"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  extensions = [pgvector(map: "vector")]
+}
+
+model User {
+  id               String        @id @default(uuid())
+  email            String        @unique
+  password         String
+  favorites        Favorite[]
+  alerts           Alert[]
+  createdAt        DateTime      @default(now())
+  refreshTokenHash String?
+  chatMessages     ChatMessage[]
+  telegramChatId   String?
+}
+
+model Coin {
+  id                           String                       @id
+  symbol                       String
+  name                         String
+  currentPrice                 Float?
+  priceChangePercentage24h     Float?
+  priceChangePercentage7d      Float?
+  priceChangePercentage1h      Float?
+  fdv                          Float?
+  marketCap                    Float?
+  high24h                      Float?
+  low24h                       Float?
+  volume24h                    Float?
+  description                  String?
+  image                        String?
+  embeddings                   Unsupported("vector(1536)")?
+  favorites                    Favorite[]
+  alerts                       Alert[]
+  createdAt                    DateTime                     @default(now())
+  updatedAt                    DateTime                     @updatedAt
+  ohlcvs                       Ohlcv[]
+  totalSupply                  Float?
+  maxSupply                    Float?
+  circulatingSupply            Float?
+  marketCapRank                Int?
+  ath                          Float?
+  atl                          Float?
+  marketDatas                  MarketData[]
+  chatMessages                 ChatMessage[]
+  marketCapChangePercentage24h Float?
+  sparkline                    Float[]
+  volatility                   Float?
+  liquidityIndex               Float?
+}
+
+model Favorite {
+  userId String
+  coinId String
+  user   User   @relation(fields: [userId], references: [id])
+  coin   Coin   @relation(fields: [coinId], references: [id])
+
+  @@id([userId, coinId])
+}
+
+model Alert {
+  id          String         @id @default(uuid())
+  userId      String
+  symbol      String
+  condition   AlertCondition
+  value       Float
+  active      Boolean        @default(true)
+  triggeredAt DateTime?
+  user        User           @relation(fields: [userId], references: [id])
+  coin        Coin?          @relation(fields: [coinId], references: [id])
+  coinId      String?
+  createdAt   DateTime       @default(now())
+}
+
+model News {
+  id          String                       @id @default(uuid())
+  title       String
+  content     String
+  url         String                       @unique
+  source      String
+  publishedAt DateTime
+  embeddings  Unsupported("vector(1536)")?
+}
+
+model Ohlcv {
+  id       String   @id @default(uuid())
+  coinId   String
+  coin     Coin?    @relation(fields: [coinId], references: [id], onDelete: Cascade)
+  time     DateTime
+  interval String
+  open     Float
+  high     Float
+  low      Float
+  close    Float
+  volume   Float
+
+  @@unique([coinId, time, interval])
+  @@index([time])
+}
+
+model MarketData {
+  id                       String   @id @default(uuid())
+  coinId                   String
+  coin                     Coin?    @relation(fields: [coinId], references: [id], onDelete: Cascade)
+  price                    Float
+  marketCap                Float?
+  fdv                      Float?
+  volume24h                Float?
+  openInterest             Float?
+  buyVolume                Float?
+  sellVolume               Float?
+  timestamp                DateTime @default(now())
+  priceChange24h           Float?
+  priceChangePercentage24h Float?
+  priceChangePercentage7d  Float?
+  priceChangePercentage1h  Float?
+  marketCapRank            Int?
+  high24h                  Float?
+  low24h                   Float?
+
+  @@index([coinId, timestamp])
+}
+
+model NewsSource {
+  id        String   @id @default(uuid())
+  name      String
+  url       String   @unique
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ChatMessage {
+  id        String   @id @default(uuid())
+  userId    String
+  coinId    String?
+  role      String?
+  content   String
+  user      User?    @relation(fields: [userId], references: [id])
+  coin      Coin?    @relation(fields: [coinId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@index([userId, coinId])
+}
+
+model GlobalMacro {
+  id                String   @id @default("singleton")
+  fearAndGreedIndex Int?
+  sp500             Float?
+  nasdaq            Float?
+  russell           Float?
+  dxy               Float?
+  gold              Float?
+  oil               Float?
+  updatedAt         DateTime @updatedAt
+}
+
+model EconomicEvent {
+  id        String   @id @default(uuid())
+  title     String
+  country   String
+  date      DateTime
+  impact    String
+  forecast  String?
+  previous  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([title, date])
+  @@index([date])
+}
+
+enum AlertCondition {
+  ABOVE
+  BELOW
+}

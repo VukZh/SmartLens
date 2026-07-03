@@ -1,0 +1,12 @@
+-- AlterTable
+ALTER TABLE "Coin" ADD COLUMN     "ath" DOUBLE PRECISION,
+ADD COLUMN     "atl" DOUBLE PRECISION,
+ADD COLUMN     "circulatingSupply" DOUBLE PRECISION,
+ADD COLUMN     "totalSupply" DOUBLE PRECISION;
+
+-- AlterTable
+ALTER TABLE "MarketData" ADD COLUMN     "high24h" DOUBLE PRECISION,
+ADD COLUMN     "low24h" DOUBLE PRECISION,
+ADD COLUMN     "marketCapRank" INTEGER,
+ADD COLUMN     "priceChange24h" DOUBLE PRECISION,
+ADD COLUMN     "priceChangePercentage24h" DOUBLE PRECISION;
